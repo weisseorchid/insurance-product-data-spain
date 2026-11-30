@@ -176,11 +176,15 @@ def test_install_and_counts(wheel_path: Path) -> tuple[bool, str, dict]:
                 "print(f'{len(companies)},{len(distributors)},{len(branches)},{len(products)}')\n"
             )
 
+            # -I and a cwd outside the repo keep the checkout off sys.path,
+            # otherwise `import insurance_product_data_sp` loads the source tree
+            # (which has no bundled database in CI) instead of the installed wheel.
             result = subprocess.run(
-                [str(venv_path / "bin" / "python"), "-c", test_script],
+                [str(venv_path / "bin" / "python"), "-I", "-c", test_script],
                 check=True,
                 capture_output=True,
                 text=True,
+                cwd=tmpdir,
             )
 
             counts = result.stdout.strip().split(",")
