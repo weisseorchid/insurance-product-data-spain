@@ -146,6 +146,9 @@ def _insert_companies(session: Session) -> list[dict]:
             CompanyTable(
                 company_key=company.company_key,
                 nif=company.nif,
+                denomination=company.denomination,
+                status=company.status,
+                province=company.province,
                 details_json=company.model_dump(mode="json"),
             )
         )
@@ -176,6 +179,10 @@ def _insert_distributors(session: Session) -> list[dict]:
         session.add(
             DistributorTable(
                 distributor_key=distributor.distributor_key,
+                name=distributor.name,
+                status=distributor.status,
+                province=distributor.province,
+                mediator_class=distributor.mediator_class,
                 details_json=distributor.model_dump(mode="json"),
             )
         )
@@ -199,6 +206,9 @@ def _insert_branches(session: Session) -> list[dict]:
         session.add(
             BranchTable(
                 code=branch.code,
+                category=branch.category,
+                name_es=branch.name_es,
+                name_en=branch.name_en,
                 details_json=branch.model_dump(mode="json"),
             )
         )

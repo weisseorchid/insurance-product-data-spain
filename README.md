@@ -20,9 +20,11 @@ print(company.denomination)
 # Get a company by NIF
 company = companies.get(nif="A28007748")
 
-# Search companies
+# Search companies and distributors
 active = companies.search(status="Activa")
 print(f"Found {len(active)} active companies")
+madrid = distributors.search(province="Madrid")
+print(f"Found {len(madrid)} distributors in Madrid")
 
 # Iterate over all companies
 for company in companies:
@@ -60,14 +62,27 @@ company = companies.get(company_key="C0001")
 # Lookup by indexed field (raises KeyError if not found)
 company = companies.lookup(company_key="C0001")
 
-# Search by field (returns list)
+# Search by field (returns every match)
 results = companies.search(status="Activa")
+madrid = distributors.search(province="Madrid")
 
 # Iteration, length, membership
 for company in companies: ...
 len(companies)
 "C0001" in companies  # True
 ```
+
+`get()`, `lookup()`, and `search()` accept the searchable fields listed below.
+`search()` returns every match; `get()` and `lookup()` return a single record
+(the first match if the field is not unique). An unknown field name raises
+`ValueError` listing the valid fields for that store.
+
+| Store | Searchable fields |
+|-------|-------------------|
+| `companies` | `company_key`, `denomination`, `nif`, `province`, `status` |
+| `distributors` | `distributor_key`, `mediator_class`, `name`, `province`, `status` |
+| `branches` | `category`, `code`, `name_en`, `name_es` |
+| `products` | `company_key`, `fetched_at`, `product_id`, `product_name` |
 
 ### Store-Specific Methods
 
