@@ -98,26 +98,38 @@ from insurance_product_data_sp import companies, distributors, branches, product
 ### Updating Data
 
 ```bash
-# Install sync dependencies
-pip install insurance-product-data-sp[sync]
+# Install pipeline dependencies (fetchers, PDF conversion, LLM clients)
+pip install insurance-product-data-sp[pipeline]
 
 # Sync regulatory data and rebuild database
 uv run python -m scripts.sync_data
 ```
 
-See [docs/GENERATING_PRODUCT_POOL.md](docs/GENERATING_PRODUCT_POOL.md) for adding product documentation.
+Narrower extras (`[sync]`, `[ai]`) remain available if you only need part of the pipeline.
+
+See [docs/GENERATING_PRODUCT_POOL.md](https://github.com/weisseorchid/insurance-product-data-spain/blob/main/docs/GENERATING_PRODUCT_POOL.md) for adding product documentation.
 
 ## Development
 
 ```bash
-git clone https://github.com/weisseorchid/insurance-product-data-SP.git
-cd insurance-product-data-SP
+git clone https://github.com/weisseorchid/insurance-product-data-spain.git
+cd insurance-product-data-spain
 uv sync --extra dev
 
+uv run python -m scripts.build_db
 uv run pytest
 uv run ruff check .
 uv run ruff format .
 ```
+
+## Data sources and attribution
+
+Company, distributor and authorised-branch records come from the public
+insurance registry of the Dirección General de Seguros y Fondos de Pensiones
+(DGSFP). Product analyses are AI-generated summaries of insurer documents,
+not the insurers' official documents. See
+[NOTICE](https://github.com/weisseorchid/insurance-product-data-spain/blob/main/NOTICE)
+for the full attribution and disclaimer.
 
 ## License
 

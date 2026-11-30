@@ -1,0 +1,18 @@
+Insurance Product Data — Spain
+
+Company, distributor and authorised-branch records in this package are derived
+from the public insurance registry of the Dirección General de Seguros y Fondos
+de Pensiones (DGSFP, Ministerio de Economía, Comercio y Empresa, Spain):
+
+    https://rrpp.dgsfp.mineco.es/
+
+This package is not an official DGSFP product and is not endorsed by the DGSFP
+or the Ministry. Registry data may have changed since the snapshot was taken;
+consult the official registry for the current record.
+
+Product analyses included in the package are AI-generated summaries derived
+from insurer documentation. They are not the insurers' official documents and
+must not be treated as a substitute for the original policy terms, information
+documents, or any other materials published by the insurer.
+
+Insurer names and trademarks are the property of their respective owners.

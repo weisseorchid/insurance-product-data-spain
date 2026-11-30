@@ -1,7 +1,9 @@
 """Prepare for package build by ensuring database exists.
 
-This script checks if the database exists and is valid, and provides
-instructions if it doesn't. Run this before `uv build`.
+This script checks if the database exists and builds it if missing.
+The hatch hook in ``scripts/hatch_build.py`` now does the same during
+``uv build``, so this script is optional for package builds. It is still
+useful before editable installs and local tests, which do not run the hook.
 """
 
 from __future__ import annotations

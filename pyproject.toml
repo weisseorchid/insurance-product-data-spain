@@ -1,5 +1,9 @@
 [build-system]
-requires = ["hatchling"]
+requires = [
+    "hatchling",
+    "pydantic>=2.0.0",
+    "sqlmodel>=0.0.22",
+]
 build-backend = "hatchling.build"
 
 [project]
@@ -26,14 +30,24 @@ classifiers = [
     "Typing :: Typed",
 ]
 
-# Core dependencies
+# The published library only needs these. Pipeline tools (PDF conversion, HTTP
+# fetchers, LLM clients) live in the optional `pipeline` extra.
 dependencies = [
-    "markitdown[pdf]>=0.1.4",
     "pydantic>=2.0.0",
     "sqlmodel>=0.0.22",
 ]
 
 [project.optional-dependencies]
+pipeline = [
+    "markitdown[pdf]>=0.1.4",
+    "requests>=2.32.5",
+    "beautifulsoup4>=4.12.0",
+    "loguru>=0.7.3",
+    "google-genai>=1.0.0",
+    "mistralai>=3.9.0",
+    "python-dotenv>=1.0.0",
+]
+# Narrower extras kept for existing install commands.
 sync = [
     "requests>=2.32.5",
     "beautifulsoup4>=4.12.0",
@@ -45,14 +59,12 @@ ai = [
     "python-dotenv>=1.0.0",
 ]
 dev = [
+    "insurance-product-data-sp[pipeline]",
     "pytest>=7.0.0",
     "pytest-cov>=4.0.0",
     "ruff>=0.1.0",
     "ty>=0.0.13",
     "pre-commit>=3.0.0",
-    "requests>=2.32.5",
-    "beautifulsoup4>=4.12.0",
-    "loguru>=0.7.3",
 ]
 docs = [
     "sphinx>=7.0.0",
@@ -60,11 +72,15 @@ docs = [
 ]
 
 [project.urls]
-Repository = "https://github.com/weisseorchid/insurance-product-data-SP"
-Issues = "https://github.com/weisseorchid/insurance-product-data-SP/issues"
+Homepage = "https://github.com/weisseorchid/insurance-product-data-spain"
+Repository = "https://github.com/weisseorchid/insurance-product-data-spain"
+Issues = "https://github.com/weisseorchid/insurance-product-data-spain/issues"
 
 [tool.hatch.version]
 path = "insurance_product_data_sp/__version__.py"
+
+[tool.hatch.build.hooks.custom]
+path = "scripts/hatch_build.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["insurance_product_data_sp"]
@@ -72,12 +88,20 @@ artifacts = [
     "insurance_product_data_sp/data/*.db",
 ]
 
+[tool.hatch.build.targets.wheel.force-include]
+"NOTICE" = "insurance_product_data_sp/NOTICE"
+
 [tool.hatch.build.targets.sdist]
 include = [
     "insurance_product_data_sp/**/*.py",
     "insurance_product_data_sp/py.typed",
+    "NOTICE",
     "data/*.jsonl",
+    "data/products_by_insurance_company/**",
     "scripts/**/*.py",
+]
+exclude = [
+    "data/runs.jsonl",
 ]
 
 [tool.ruff]
