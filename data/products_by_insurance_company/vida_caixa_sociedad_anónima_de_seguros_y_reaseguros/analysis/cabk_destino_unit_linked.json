@@ -1,0 +1,252 @@
+{
+  "product_id": "urn:C0611-02",
+  "company_key": "C0611",
+  "product_name": "cabk_destino_unit_linked",
+  "branches": [
+    "00"
+  ],
+  "source_url": "https://www.caixabank.es/particular/seguros/mybox-jubilacion.html",
+  "document_references": [],
+  "analysis_path": null,
+  "fetched_at": null,
+  "metadata": {
+    "analyzed_at": "2026-11-30T09:21:42.600896+00:00",
+    "analyzer_version": "1.0.0",
+    "quality_flags": {
+      "has_known_quality_issues": false,
+      "untrusted": false,
+      "incomplete_inputs": false
+    },
+    "analysis_provenance": {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "schema_version": "1.0",
+      "input_hash": "f039161424e1f026efc6a107ac018662f65fcf3af1546c61563bd9db737aa5b0",
+      "markdown_hashes": {
+        "FICHA_AFI0000000000000000158000_ES_001_M.md": "1f46e83421d3a32fdb9b078193df4756d4483be6e07f6d0861c90768c65f0ef6",
+        "FICHA_AFI0000000000000000159000_ES_001_M.md": "c7c3ff27a56bcfa00b913408547e7645d6a757691e7c56b3738594e87f4fbb40",
+        "FICHA_AFI0000000000000000160000_ES_001_M.md": "ae2d1d5d7fe05959ab67ed97c5cead9df2d890d21c91776716314d07d47746a4",
+        "FICHA_AFI0000000000000000161000_ES_001_M.md": "f7de07fe0491baa76c54dfd6fc3a1194ceb4eb01df8b827680c9ead5150971b7",
+        "FICHA_AFI0000000000000000162000_ES_001_M.md": "f1e2e6b6e55f12730ab215d52f3e474d36aa196a122988f3c005de114c5cd3be"
+      },
+      "markdown_files": [
+        "FICHA_AFI0000000000000000158000_ES_001_M.md",
+        "FICHA_AFI0000000000000000159000_ES_001_M.md",
+        "FICHA_AFI0000000000000000160000_ES_001_M.md",
+        "FICHA_AFI0000000000000000161000_ES_001_M.md",
+        "FICHA_AFI0000000000000000162000_ES_001_M.md"
+      ]
+    }
+  },
+  "analysis": {
+    "product_summary": {
+      "product_type": "Seguro de vida vitalicio tipo unit linked",
+      "target_audience": "Clientes de perfil previsor que buscan ahorro a largo plazo con disposición a asumir riesgos de inversión",
+      "description_es": "Seguro de vida vitalicio tipo unit linked en el que el tomador asume el riesgo de la inversión. El producto permite el ahorro a largo plazo mediante aportaciones periódicas o prima única, invirtiendo en una cartera diversificada compuesta por activos de renta fija (hasta 50% en activos con calidad crediticia inferior a BBB-), renta variable (máximo 30% en el horizonte temporal del producto), y activos alternativos. La exposición a renta variable se reduce progresivamente hasta alcanzar el límite máximo del 30% en los años 2030, 2035, 2040, 2050 y 2060 según el producto específico. La rentabilidad no está garantizada y depende del valor de la inversión vinculada. El producto incluye una cobertura básica de fallecimiento con capital no garantizado. VidaCaixa orienta las inversiones para promover características ambientales o sociales (artículo 8 del Reglamento (UE) 2019/2088).",
+      "description_en": "Whole life unit-linked life insurance where the policyholder assumes the investment risk. The product allows long-term savings through periodic contributions or single premium, investing in a diversified portfolio composed of fixed income assets (up to 50% in assets with credit quality below BBB-), variable income (maximum 30% in the product's time horizon), and alternative assets. Exposure to variable income is progressively reduced to reach a maximum limit of 30% in the years 2030, 2035, 2040, 2050, and 2060 depending on the specific product. The return is not guaranteed and depends on the value of the linked investment. The product includes a basic death coverage with a non-guaranteed capital. VidaCaixa directs investments to promote environmental or social characteristics (Article 8 of Regulation (EU) 2019/2088).",
+      "key_benefits": [
+        "Ahorro a largo plazo con flexibilidad en aportaciones (periódicas o prima única)",
+        "Diversificación de inversiones en activos de renta fija, variable y alternativos",
+        "Cobertura básica de fallecimiento con capital no garantizado",
+        "Posibilidad de rescate total o parcial en cualquier momento",
+        "Orientación de inversiones hacia criterios ambientales y sociales (artículo 8 SFDR)",
+        "Sin garantía de rentabilidad mínima, pero con potencial de crecimiento según evolución del mercado",
+        "Posibilidad de primas extraordinarias autorizadas por VidaCaixa"
+      ],
+      "insurance_company": "VIDA-CAIXA, SOCIEDAD ANÓNIMA DE SEGUROS Y REASEGUROS",
+      "administrative_code": "00"
+    },
+    "coverages": [
+      {
+        "name": "Cobertura de fallecimiento",
+        "category": "basic",
+        "description": "El seguro cubre el fallecimiento del asegurado con una prestación cuyo importe se determina a partir del valor de las participaciones asignadas al contrato en la fecha de notificación del fallecimiento, valoradas a dicha fecha, incrementado en un importe adicional fijado en contrato (3% del valor de las participaciones) y deducidos los gastos de realización. El capital resultante está limitado a un máximo de 600,00€ adicional por fallecimiento.",
+        "covered_events": [
+          "Fallecimiento del asegurado durante la vigencia del contrato"
+        ],
+        "benefits": [
+          "Pago de un capital no garantizado a los beneficiarios designados, calculado en función del valor de mercado de las participaciones en la fecha del siniestro"
+        ],
+        "capital_or_limit": "Hasta 600,00€ adicionales al valor de las participaciones (límite por evento)",
+        "waiting_period_days": null,
+        "conditions": [
+          "El capital se calcula en la fecha de notificación del fallecimiento",
+          "Se deducen los gastos de realización correspondientes",
+          "El importe adicional de capital de fallecimiento es del 3% del valor de las participaciones asignadas al contrato en la fecha de notificación del fallecimiento, con un límite máximo de 600,00€"
+        ]
+      },
+      {
+        "name": "Rescate total o parcial",
+        "category": "basic",
+        "description": "Durante la vigencia del seguro, el tomador puede solicitar el rescate total o parcial del valor de las participaciones asignadas al contrato. El rescate total produce la cancelación del contrato, mientras que el rescate parcial reduce el valor del seguro pero mantiene el contrato vigente.",
+        "covered_events": [
+          "Solicitud expresa del tomador para rescate total o parcial"
+        ],
+        "benefits": [
+          "Obtención de un capital no garantizado, que puede ser mayor o inferior a la prima aportada, en función del valor de mercado de las participaciones en el momento del rescate"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "No se aplican costes de salida en la actualidad, pero VidaCaixa podría imponerlos en cualquier momento (hasta un 3% sobre el valor de las participaciones rescatadas)",
+          "El valor de rescate depende del valor liquidativo de las participaciones en la fecha de solicitud"
+        ]
+      }
+    ],
+    "exclusions": [
+      {
+        "description": "No existe garantía de rentabilidad mínima ni de capital asegurado, por lo que el tomador asume el riesgo de pérdida total o parcial de la inversión en caso de salida anticipada o mala evolución del mercado.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "No existen programas de compensación o garantía para seguros más allá del proceso de liquidación realizado por el Consorcio de Compensación de Seguros. VidaCaixa no garantiza el pago en caso de insolvencia, aunque está sujeta a normativa de solvencia nacional y europea.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "El producto no cubre pérdidas derivadas de la evolución negativa de los mercados financieros, incluyendo riesgos de mercado, crédito, país, liquidez y derivados.",
+        "category": "Específico a cobertura de inversión",
+        "legal_reference": null
+      },
+      {
+        "description": "No se garantiza el pago de un capital mínimo en caso de rescate o fallecimiento; el importe depende exclusivamente del valor de mercado de las participaciones en el momento del evento.",
+        "category": "Específico a cobertura de fallecimiento y rescate",
+        "legal_reference": null
+      },
+      {
+        "description": "VidaCaixa puede cancelar automáticamente el contrato si el valor de las participaciones asignadas es inferior a 20,00€.",
+        "category": "Condición contractual",
+        "legal_reference": null
+      },
+      {
+        "description": "No se aplican comisiones de rendimiento al producto, pero VidaCaixa podría incrementar las comisiones de gestión y otros costes administrativos hasta un límite máximo del 3% anual en el futuro, bajo condiciones objetivas ajenas a su voluntad.",
+        "category": "Costes y comisiones",
+        "legal_reference": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "coverage_name": "Cobertura de fallecimiento",
+        "limit_type": "maximum_amount",
+        "limit_value": "600,00€ adicionales al valor de las participaciones (límite por evento)",
+        "conditions": "El importe adicional de capital de fallecimiento es del 3% del valor de las participaciones asignadas al contrato en la fecha de notificación del fallecimiento, con un límite máximo de 600,00€"
+      },
+      {
+        "coverage_name": "Cobertura de fallecimiento",
+        "limit_type": "capital_dependent",
+        "limit_value": "Valor de las participaciones en la fecha de notificación del fallecimiento",
+        "conditions": "El capital se calcula en función del valor de mercado de las participaciones en la fecha del siniestro, sin garantía de mínimo"
+      },
+      {
+        "coverage_name": "Rescate total o parcial",
+        "limit_type": "minimum_participation_value",
+        "limit_value": "20,00€",
+        "conditions": "VidaCaixa puede cancelar automáticamente el contrato si el valor de las participaciones asignadas es inferior a 20,00€"
+      },
+      {
+        "coverage_name": "Costes de entrada",
+        "limit_type": "percentage",
+        "limit_value": "Hasta 3% sobre cada prima aportada",
+        "conditions": "VidaCaixa podría aplicar este coste en cualquier momento, aunque actualmente no lo hace"
+      },
+      {
+        "coverage_name": "Costes de salida",
+        "limit_type": "percentage",
+        "limit_value": "Hasta 3% sobre el valor de las participaciones rescatadas",
+        "conditions": "VidaCaixa podría imponer este coste en cualquier momento, aunque actualmente no lo aplica"
+      },
+      {
+        "coverage_name": "Comisiones de gestión y costes administrativos",
+        "limit_type": "annual_percentage",
+        "limit_value": "Hasta 3% anual",
+        "conditions": "Podría incrementarse en el futuro bajo condiciones objetivas ajenas a la voluntad de VidaCaixa"
+      }
+    ],
+    "obligations": {
+      "general_obligations": [
+        "Realizar aportaciones periódicas o prima única según lo acordado en el contrato",
+        "Asumir el riesgo de la inversión vinculada y comprender que la rentabilidad no está garantizada",
+        "Notificar a VidaCaixa cualquier cambio en la situación personal o financiera que pueda afectar al contrato",
+        "Cumplir con el test de idoneidad previo a la contratación para evaluar la tolerancia al riesgo y capacidad de soportar pérdidas",
+        "Comprender y aceptar las características, riesgos y costes del producto antes de contratarlo",
+        "Facilitar información veraz y completa en el cuestionario de salud o idoneidad si aplica"
+      ],
+      "claim_notification_deadline_days": null,
+      "claim_obligations": [
+        "Notificar el fallecimiento del asegurado a VidaCaixa lo antes posible para el cálculo del capital correspondiente",
+        "Presentar la documentación requerida por VidaCaixa para la liquidación del siniestro (ej. certificado de defunción, documentación de beneficiarios)",
+        "En caso de rescate, solicitarlo formalmente y cumplir con los requisitos establecidos en las condiciones particulares"
+      ]
+    },
+    "contract_terms": {
+      "duration": "Vitalicio (sin fecha de vencimiento), con horizonte temporal de la cartera vinculada hasta los años 2030, 2035, 2040, 2050 o 2060 según el producto específico",
+      "renewal_type": "automatic",
+      "cancellation_notice_days_policyholder": 0,
+      "cancellation_notice_days_insurer": null,
+      "termination_causes": [
+        "Cancelación automática por valor de participaciones inferior a 20,00€",
+        "Rescate total por solicitud del tomador",
+        "Incumplimiento de obligaciones contractuales por parte del tomador",
+        "Fallecimiento del asegurado (cobertura básica)",
+        "VidaCaixa puede cancelar el contrato en caso de incumplimiento de normativa o insolvencia"
+      ],
+      "payment_method": "Transferencia bancaria, domiciliación bancaria o pago único según lo acordado en el contrato",
+      "payment_frequency": [
+        "mensual",
+        "trimestral",
+        "anual",
+        "prima única"
+      ]
+    },
+    "pricing": {
+      "base_premium": null,
+      "copay_info": null,
+      "pricing_factors": [
+        "Edad del asegurado en el momento de la contratación",
+        "Horizonte temporal del producto (2030, 2035, 2040, 2050, 2060)",
+        "Nivel de riesgo de la cartera vinculada (clasificación de riesgo 2 o 3 según el producto)",
+        "Prima de riesgo de fallecimiento (variable según edad y capital asegurado)",
+        "Comisiones de gestión y costes administrativos (hasta 3% anual)",
+        "Costes de operación (compra/venta de activos subyacentes)",
+        "Prima aportada (periódica o única)",
+        "Evolución del mercado financiero"
+      ],
+      "discounts": [
+        "Posibilidad de primas extraordinarias autorizadas por VidaCaixa (sujeto a aprobación)"
+      ]
+    },
+    "geographic_coverage": {
+      "primary_territory": "España",
+      "worldwide_coverage": null,
+      "special_conditions_abroad": "No se mencionan condiciones especiales para cobertura en el extranjero. El producto está orientado a inversiones en mercados OCDE y emergentes, pero no se garantiza cobertura fuera de España."
+    },
+    "source_documents": [
+      {
+        "filename": "FICHA_AFI0000000000000000158000_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_AFI0000000000000000159000_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_AFI0000000000000000160000_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_AFI0000000000000000161000_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_AFI0000000000000000162000_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      }
+    ]
+  }
+}

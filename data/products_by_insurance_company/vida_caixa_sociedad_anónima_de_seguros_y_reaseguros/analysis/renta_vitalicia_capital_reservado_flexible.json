@@ -1,0 +1,333 @@
+{
+  "product_id": "urn:C0611-10",
+  "company_key": "C0611",
+  "product_name": "renta_vitalicia_capital_reservado_flexible",
+  "branches": [
+    "00"
+  ],
+  "source_url": "https://www.caixabank.es/particular/ahorro/renta-vitalicia.html",
+  "document_references": [],
+  "analysis_path": null,
+  "fetched_at": null,
+  "metadata": {
+    "analyzed_at": "2026-11-30T09:29:05.192251+00:00",
+    "analyzer_version": "1.0.0",
+    "quality_flags": {
+      "has_known_quality_issues": false,
+      "untrusted": false,
+      "incomplete_inputs": false
+    },
+    "analysis_provenance": {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "schema_version": "1.0",
+      "input_hash": "93234ef87d9c7a2ac1d289fb93e682cb349d61a52952d21d7dc6265d7c2199b9",
+      "markdown_hashes": {
+        "FICHA_TAV0000000000000000318702_ES_001_M.md": "be7d822f9cc03f60c84f8d92ac22d98e1687d8bad6469e3a20b87837d2d82644",
+        "FICHA_TAV0000000000000000318703_ES_001_M.md": "5f9a65f073d461936cb679229fb136a6f8ea718515dc76b6770306bda514d1ab",
+        "FICHA_TAV0000000000000000318704_ES_001_M.md": "14dae7655ac198f7cdc740bfed2bfcefe2ee45dabde08d8c90b4a461d1fb7728",
+        "FICHA_TAV0000000000000000318705_ES_001_M.md": "3d13edba1113a74eeef493e16500f6c501360adfa0431fa4daf1d765faf0ff6c",
+        "FICHA_TAV0000000000000000318706_ES_001_M.md": "85f278479899aa13f495dc5e7ecfadb74f8b8974def109d0372a5c9c5166d567",
+        "FICHA_TAV0000000000000000318707_ES_001_M.md": "c3b882e0309be5ab7f57af86256c0dee59b085c690a2af3253d59c9338b95c60",
+        "FICHA_TAV0000000000000000318708_ES_001_M.md": "83610e18e258c972d695eca5447f95ff4108b9288a1bb882af0b5e8adb111348",
+        "FICHA_TAV0000000000000000318709_ES_001_M.md": "703023cd3f81ae967c8a648034d6bf10f45d513c410a18eccd8df4b702e773c0",
+        "FICHA_TAV0000000000000000318710_ES_001_M.md": "2232590ffae223118cdc7e1a03a1424a3712f263dcf481375a7b9c455ebcd778"
+      },
+      "markdown_files": [
+        "FICHA_TAV0000000000000000318702_ES_001_M.md",
+        "FICHA_TAV0000000000000000318703_ES_001_M.md",
+        "FICHA_TAV0000000000000000318704_ES_001_M.md",
+        "FICHA_TAV0000000000000000318705_ES_001_M.md",
+        "FICHA_TAV0000000000000000318706_ES_001_M.md",
+        "FICHA_TAV0000000000000000318707_ES_001_M.md",
+        "FICHA_TAV0000000000000000318708_ES_001_M.md",
+        "FICHA_TAV0000000000000000318709_ES_001_M.md",
+        "FICHA_TAV0000000000000000318710_ES_001_M.md"
+      ]
+    }
+  },
+  "analysis": {
+    "product_summary": {
+      "product_type": "Seguro de vida ahorro modalidad renta vitalicia",
+      "target_audience": "Clientes con capital disponible que desean complementar sus ingresos con una renta mensual vitalicia garantizada y asegurar un capital para sus beneficiarios en caso de fallecimiento. Público objetivo: personas nacidas entre 1925 y 1969 (segmentado por rangos de edad en diferentes documentos).",
+      "description_es": "Seguro de vida ahorro en modalidad de renta vitalicia con capital reservado flexible. El producto garantiza el pago de una renta mensual vitalicia al titular mientras viva, así como un capital garantizado para sus beneficiarios en caso de fallecimiento. Se contrata mediante el pago de una prima única. El titular puede optar por reasignación de prestaciones tras un periodo de carencia, recalculando las prestaciones para incrementar la renta mensual vitalicia hasta un máximo del 50% de la prima inicial, reduciendo proporcionalmente el capital de fallecimiento. El valor de rescate puede ser inferior a la prima aportada, especialmente en salidas anticipadas. El producto está diseñado para ser mantenido de por vida, aunque permite rescates totales o parciales en cualquier momento. No existe un rendimiento mínimo garantizado y los resultados dependen de la evolución del mercado. El producto está sujeto a riesgos de mercado, crédito, país y liquidez.",
+      "description_en": "Life savings insurance in flexible reserved capital annuity mode. The product guarantees the payment of a lifelong monthly income to the policyholder while alive, as well as a guaranteed capital for beneficiaries in case of death. It is contracted by paying a single premium. The policyholder can opt for benefit reallocation after a waiting period, recalculating benefits to increase the monthly lifelong income by up to a maximum of 50% of the initial premium, proportionally reducing the death capital. The surrender value may be lower than the premium paid, especially in early exits. The product is designed to be held for life, although it allows full or partial surrenders at any time. There is no guaranteed minimum return and results depend on market performance. The product is subject to market, credit, country, and liquidity risks.",
+      "key_benefits": [
+        "Renta mensual vitalicia garantizada mientras viva el titular",
+        "Capital garantizado para beneficiarios en caso de fallecimiento",
+        "Opción de reasignación de prestaciones para incrementar la renta mensual",
+        "Flexibilidad para rescates totales o parciales",
+        "Sin comisiones de entrada ni salida",
+        "Producto supervisado por la DGSFP y sujeto a normativa de solvencia europea",
+        "Posibilidad de integración de factores ASG en la inversión"
+      ],
+      "insurance_company": "VIDA-CAIXA, SOCIEDAD ANÓNIMA DE SEGUROS Y REASEGUROS",
+      "administrative_code": "00"
+    },
+    "coverages": [
+      {
+        "name": "Renta vitalicia mensual garantizada",
+        "category": "basic",
+        "description": "Pago de una renta mensual vitalicia al titular mientras viva, determinada en el momento de la contratación según el interés técnico garantizado. La renta se calcula en función de la prima única aportada, la edad del titular y las tablas de mortalidad aplicables.",
+        "covered_events": [
+          "Supervivencia del titular"
+        ],
+        "benefits": [
+          "Pago mensual de renta vitalicia garantizada",
+          "Cálculo de la renta basado en interés técnico garantizado y tablas de mortalidad"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "La renta se paga mensualmente mientras el titular esté vivo",
+          "El importe de la renta se determina en la contratación y puede recalcularse en caso de reasignación de prestaciones"
+        ]
+      },
+      {
+        "name": "Capital garantizado por fallecimiento",
+        "category": "basic",
+        "description": "Pago de un capital garantizado a los beneficiarios designados en caso de fallecimiento del titular. El capital se determina en el momento de la contratación y puede recalcularse en caso de reasignación de prestaciones.",
+        "covered_events": [
+          "Fallecimiento del titular"
+        ],
+        "benefits": [
+          "Pago de capital garantizado a beneficiarios",
+          "Cálculo del capital basado en interés técnico garantizado y tablas de mortalidad"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "El capital se paga a los beneficiarios designados",
+          "El importe del capital se determina en la contratación y puede recalcularse en caso de reasignación de prestaciones"
+        ]
+      },
+      {
+        "name": "Reasignación de prestaciones",
+        "category": "optional",
+        "description": "Opción de solicitar reasignación de prestaciones tras el periodo de carencia previsto en el contrato. Esto implica recalcular las prestaciones para obtener un incremento del importe de la renta mensual vitalicia, disminuyendo el capital de fallecimiento como máximo hasta en un 50% de la prima inicial.",
+        "covered_events": [
+          "Solicitud expresa del tomador"
+        ],
+        "benefits": [
+          "Incremento de la renta mensual vitalicia",
+          "Reducción proporcional del capital de fallecimiento (hasta un 50% de la prima inicial)"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "Solo aplicable tras el periodo de carencia previsto",
+          "El incremento de la renta no puede superar el límite del 50% de la prima inicial"
+        ]
+      },
+      {
+        "name": "Rescate total",
+        "category": "optional",
+        "description": "Opción de cancelar el contrato en cualquier momento mediante el rescate total, obteniendo un capital que puede ser superior o inferior a la prima aportada. El valor de rescate se calcula como el valor actual de las prestaciones pendientes (rentas futuras y capital de fallecimiento esperados) según las tablas de mortalidad y la TIR de referencia.",
+        "covered_events": [
+          "Solicitud expresa del tomador"
+        ],
+        "benefits": [
+          "Devolución de un capital calculado en función de las prestaciones pendientes"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "El valor de rescate puede ser inferior a la prima aportada, especialmente en salidas anticipadas",
+          "El cálculo considera tablas de mortalidad y TIR de referencia"
+        ]
+      },
+      {
+        "name": "Rescate parcial",
+        "category": "optional",
+        "description": "Opción de rescatar parcialmente el valor del rescate total, sin cancelar el contrato pero reduciendo las prestaciones futuras.",
+        "covered_events": [
+          "Solicitud expresa del tomador"
+        ],
+        "benefits": [
+          "Reducción de las prestaciones futuras (renta y capital)"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "Solo se rescata una parte del valor del rescate total",
+          "El contrato no se cancela pero las prestaciones se reducen"
+        ]
+      }
+    ],
+    "exclusions": [
+      {
+        "description": "No existen programas de compensación o garantía para seguros más allá del proceso de liquidación realizado por el Consorcio de Compensación de Seguros.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "El titular asume el riesgo de que el valor de rescate pueda resultar inferior a la prima aportada, especialmente en salidas anticipadas.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "No hay un rendimiento mínimo garantizado. Podría perder parte o la totalidad de la inversión.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Riesgo de mercado: posibilidad de sufrir pérdidas en rentabilidades futuras debido a la evolución incierta de los mercados.",
+        "category": "Riesgo de inversión",
+        "legal_reference": null
+      },
+      {
+        "description": "Riesgo de crédito: relativo a que el emisor de los activos en los que se invierte no pueda hacer frente al pago.",
+        "category": "Riesgo de inversión",
+        "legal_reference": null
+      },
+      {
+        "description": "Riesgo país: vinculado a la solvencia del país emisor de los activos.",
+        "category": "Riesgo de inversión",
+        "legal_reference": null
+      },
+      {
+        "description": "Riesgo de liquidez: posibilidad de que las inversiones no puedan convertirse en efectivo rápidamente.",
+        "category": "Riesgo de inversión",
+        "legal_reference": null
+      },
+      {
+        "description": "Riesgo de tipo de interés: riesgo asociado a la variación de los tipos de interés que afecta al valor de los activos.",
+        "category": "Riesgo de inversión",
+        "legal_reference": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "coverage_name": "Renta vitalicia mensual garantizada",
+        "limit_type": "capital_dependent",
+        "limit_value": "Depende de la prima única aportada, edad del titular y tablas de mortalidad aplicables",
+        "conditions": "El importe de la renta se calcula en función de la prima única, la edad del titular y el interés técnico garantizado en el momento de la contratación."
+      },
+      {
+        "coverage_name": "Capital garantizado por fallecimiento",
+        "limit_type": "capital_dependent",
+        "limit_value": "Depende de la prima única aportada, edad del titular y tablas de mortalidad aplicables",
+        "conditions": "El capital se calcula en función de la prima única, la edad del titular y el interés técnico garantizado en el momento de la contratación."
+      },
+      {
+        "coverage_name": "Reasignación de prestaciones",
+        "limit_type": "percentage_of_premium",
+        "limit_value": "Hasta un 50% de la prima inicial",
+        "conditions": "El incremento de la renta mensual no puede superar el límite del 50% de la prima inicial, reduciendo proporcionalmente el capital de fallecimiento."
+      },
+      {
+        "coverage_name": "Rescate total",
+        "limit_type": "market_dependent",
+        "limit_value": "Puede ser superior o inferior a la prima aportada",
+        "conditions": "El valor de rescate se calcula como el valor actual de las prestaciones pendientes según tablas de mortalidad y TIR de referencia. En caso de que el importe calculado sea mayor que el capital por fallecimiento, el valor de rescate será el capital por fallecimiento más el 75% de la diferencia entre ambos importes."
+      },
+      {
+        "coverage_name": "Rescate parcial",
+        "limit_type": "partial_surrender",
+        "limit_value": "Solo se rescata una parte del valor del rescate total",
+        "conditions": "El contrato no se cancela pero las prestaciones futuras se reducen proporcionalmente."
+      }
+    ],
+    "obligations": {
+      "general_obligations": [
+        "Comprender las características del seguro, los riesgos asociados y la naturaleza de la inversión vinculada antes de contratar.",
+        "Realizar una aportación única de prima para la contratación del seguro.",
+        "Mantener el producto durante el periodo de tenencia recomendado para optimizar los resultados (vitalicio, aunque con flexibilidad para rescates).",
+        "Notificar cualquier cambio en la situación personal o financiera que pueda afectar al contrato.",
+        "Cumplir con las obligaciones fiscales derivadas del producto según la normativa aplicable."
+      ],
+      "claim_notification_deadline_days": null,
+      "claim_obligations": [
+        "Presentar reclamaciones ante el Servicio de Atención al Cliente de CaixaBank antes de acudir a la vía judicial.",
+        "Acreditar la presentación de reclamación previa ante el Servicio de Atención al Cliente si se desea presentar una reclamación ante el Servicio de Reclamaciones de la DGSFP.",
+        "Conservar toda la documentación relacionada con el contrato y las prestaciones para gestionar posibles reclamaciones o rescates."
+      ]
+    },
+    "contract_terms": {
+      "duration": "Vitalicia (sin fecha de vencimiento)",
+      "renewal_type": "manual",
+      "cancellation_notice_days_policyholder": null,
+      "cancellation_notice_days_insurer": null,
+      "termination_causes": [
+        "Fallecimiento del titular",
+        "Rescate total por parte del tomador",
+        "Incumplimiento de obligaciones por parte del tomador",
+        "Disolución o liquidación de la aseguradora (VidaCaixa)",
+        "Fuerza mayor o causas legales que impidan la continuidad del contrato"
+      ],
+      "payment_method": "Prima única",
+      "payment_frequency": [
+        "única"
+      ]
+    },
+    "pricing": {
+      "base_premium": null,
+      "copay_info": null,
+      "pricing_factors": [
+        "Edad del titular en el momento de la contratación",
+        "Prima única aportada",
+        "Tabla de mortalidad aplicable",
+        "Interés técnico garantizado",
+        "Riesgo de mercado y evolución de los activos subyacentes",
+        "Costes de gestión y operación del producto",
+        "Prima de riesgo para cubrir el capital en riesgo por fallecimiento"
+      ],
+      "discounts": [
+        "No se aplican comisiones de entrada ni salida",
+        "No se aplican comisiones de rendimiento"
+      ]
+    },
+    "geographic_coverage": {
+      "primary_territory": "España",
+      "worldwide_coverage": null,
+      "special_conditions_abroad": "No aplicable (el producto está diseñado para operar en España y no contempla cobertura en el extranjero)"
+    },
+    "source_documents": [
+      {
+        "filename": "FICHA_TAV0000000000000000318702_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000318703_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000318704_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000318705_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000318706_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000318707_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000318708_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000318709_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000318710_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      }
+    ]
+  }
+}

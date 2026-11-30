@@ -1,0 +1,463 @@
+{
+  "schema_version": "1.0",
+  "processed_at": "2026-11-30T09:19:42.112786+00:00",
+  "processor": {
+    "name": "process_pdfs",
+    "version": "1.0.0",
+    "converter": "markitdown[pdf]"
+  },
+  "company_key": "C0611",
+  "summary": {
+    "total_files": 70,
+    "successful": 70,
+    "failed": 0
+  },
+  "products": [
+    {
+      "product_name": "cabk_destino_pias",
+      "total_files": 6,
+      "successful": 6,
+      "failed": 0,
+      "files": [
+        {
+          "file_name": "52dcb9e404a7516fd35ac0e65a17f53466c73e31cdd99b7ff650fdf3888e8923.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "16c25889c241d124ec2e8eab65c9e7b49d6210a2bd4921bc1d3c79e44f0dbff9.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "64440456e36761565aa0f5dd6ab59ba555f5ac6c62817d7194d5beccf29098bd.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "cd6236560899c130db5423dfeef07d5f4fbc3774fdf1fea848310fa00d1a2c7b.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "c82b2fdb1291828927a678573185b797b84f057acc82747f5e3f760a5cfce666.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "70ecb6820b4ac44dffa1797e15986f25bd5dff9fef1d31fa8fa1588f9229efdf.pdf",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "product_name": "cabk_destino_unit_linked",
+      "total_files": 5,
+      "successful": 5,
+      "failed": 0,
+      "files": [
+        {
+          "file_name": "67e71f4904a1afa9fa9f4e2ad8cfdb79a70c4779b7f84946c24c27734b4df41e.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "af7fb915e847566ab77f45fe3471584135475db23e92e2477360b0df69f90109.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "3d1abd430e455478285869f257f24d44531b30ee9b8c3656001a3e39db4955b7.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "50f073c27887fd46da94e547949f1ff1b7fef4b4b17bf7e6e6e5a64629a673b5.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "b747015659bac04dcb644dcb125c9aeaafc832ef42e5a9017b16f98ed8b939b9.pdf",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "product_name": "generacion_futuro_unit_linked",
+      "total_files": 7,
+      "successful": 7,
+      "failed": 0,
+      "files": [
+        {
+          "file_name": "f6236cc2edf6b8e295bdeea2f9bf3b26eaf69cfa01f7961e71bf454e81975ad9.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "1195a92cf5f9ad8e357a289c642cfafd12c87a9ddcad24c32f3caf1942c0b7a4.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "19531c6925376e2cfb3efea8b96c6cd106a7c00753a03ee91a96660ce59b40a2.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "f7f08e5545d36325fd85b47bce67e7b3c0fb4d34dc96b4a589c7f456a98b4e6d.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "d137ac11582cd08c0748265bb5f876f969c6bfd1bfaa3f902f1179aaac02bd38.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "883766d83946c2911b6dae7eb520eb18936e6a2c629fb9d7316bcedb757db66d.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "80a1ca2ef43f02c22dc43de1d096c586729f4ba0069cca35ba4183d5e3ae666b.pdf",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "product_name": "renta_pias_capital_decreciente",
+      "total_files": 5,
+      "successful": 5,
+      "failed": 0,
+      "files": [
+        {
+          "file_name": "a6fe6e5827f932b2f03d738ddd956ff0101258ce6989054ff83fece5ad6513e3.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "efdd88f271b4c20c678d3e51ea9bd972dfeb3fe8175551e69b5a634eb898f34f.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "2a07cbb95269be4ce1c6c489f951111b0e0116d161a64b601721383b81114655.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "1eebad484317195211c1807434eed6401475988094d1de4814744cebeae14004.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "95bd9628fca1833404312533213bf5928bb3995b339df16551e524e072f45730.pdf",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "product_name": "renta_pias_inversion_flexible_plus",
+      "total_files": 6,
+      "successful": 6,
+      "failed": 0,
+      "files": [
+        {
+          "file_name": "0b7b9647a7831800a7d4a68ec4737877595d9d5d3f608571d335d1b85c2a9ce6.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "437713bfdd4c0e0045f83a9e0e903833be95af445f92074a01a72bf876deeb00.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "341fabe9660cf40c288e1404daae045ff5dd7f8867a20bca2e74a09e1903fd83.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "9d8e898f1e8f1b45ba7bdee5e34755c1a4a5d3a113e2ca4a19f02dec2b33ac71.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "0c988fe0eb2fe3470261c345453c535a6200b3506d8d656f148b4cc3671b58a1.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "31701abe3a8c518fc8c980e51a9f423e24a69e7027908cc795e27f201ce87914.pdf",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "product_name": "renta_vitalicia_capital_decreciente_reinversion",
+      "total_files": 5,
+      "successful": 5,
+      "failed": 0,
+      "files": [
+        {
+          "file_name": "656aee8b5589aa310cd4e1d1b3097b2cd8a7caf4be00feed1a7c02e8e4bcab96.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "83cfd75e7cb7e5b61e0d933f773ec646dbd2727a66c34da6a9ec9377106c8893.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "6def04b8b9abaee03098cf796fa3b49e1be6cb111cc343e32dfb73d273a860e2.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "04f873d8406a335a8798f8c0100aa7575440dd42841b88c3667d061dac8fdf9d.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "220fc42eb861a70c8a1d436538e6b64372a77c95df626097bdf9f4ec342cb497.pdf",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "product_name": "renta_vitalicia_capital_reservado_flexible",
+      "total_files": 9,
+      "successful": 9,
+      "failed": 0,
+      "files": [
+        {
+          "file_name": "180a84d638192e3fc89884f7e3e4bf48e6d7d504f5b6007ea3801c1259ff44c9.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "7939065c88eb5355a345b0531b36bedadf025f329a6fb62e9361966aed2ca072.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "0480f0b016f6a7eff32ccf596f3a2e8141540224b7bd73065700a06fc0beb071.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "c00dd111c491f078a4aeb77470b16e01e9fd8db5ce22e41a904a18fbbc728251.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "37a09cf9cdf5e07d6ca72b721280421cfbe0f973f3dd5ddfc7b5639fd11c16e5.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "ec3146b2d464ae41359a2d23524d204b872990a2e321dbfefe1c8c60cfdff3a1.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "77457abe7b37fb00664fa0b545f6cc0274dcd481ef6c74f8ba87723913e542be.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "e9ee536bb4ed26be0139e47770a95f0bfa8b9341e31692a2adeebb9dce859372.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "714a44b280c18f9ca668785898d86127ab490dc9b6014231f65c5f06531c8a49.pdf",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "product_name": "renta_vitalicia_inversion_flexible_plus",
+      "total_files": 6,
+      "successful": 6,
+      "failed": 0,
+      "files": [
+        {
+          "file_name": "8b8c18b1adf25b396a2584d812ada55851f0476cb5a660a01e1e19e3bae1ecd2.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "3cd5313b55e301b8340fdc028562a8136c98b90c58cf81182c126e44d3bc62ae.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "07a55824a482dcf95d03b16b6c48d04bd9661f353ef8027434d4119eee2121f5.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "71473450d443593159e5133ef0a04ba881af1bb11430b90e1204549d1a186463.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "1ae90279cd35fb6ccb4c31a122892b9881c41699d3ff5232021b6cb2933a01f8.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "4ea8bde94215726e008caa0a8f5dbb653fd53ea8032c0d5ee78d9fb50360ee8f.pdf",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "product_name": "renta_vitalicia_tranquilidad",
+      "total_files": 3,
+      "successful": 3,
+      "failed": 0,
+      "files": [
+        {
+          "file_name": "6d709938b689b8dfdd20b46b527dd7784c1887bcd2a8a0152160a344e0bdbe1f.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "2a4ecb108781fdcb5f397e3b188c7db055443d232f6cb759b45cc5f70ef43ba0.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "49aa96c535ec2570b5e3b2ab1996716a50fe98538ca4ec4bc302033212bed709.pdf",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "product_name": "renta_vitalicia_tranquilidad_flexible",
+      "total_files": 3,
+      "successful": 3,
+      "failed": 0,
+      "files": [
+        {
+          "file_name": "551600fe04bc66fa67ed5b423cecbb1f81639d43dca69c284f073b18b03cc405.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "885bf158422bf1460c128ccad70637149daeaafdfdfb210a8030e9f8044b9343.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "607f08076ffad1338ca08e1bb5fffc4c39f0a7152eb1a9076e8f42f0dcbf3bbe.pdf",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "product_name": "valor_activo_unit_linked",
+      "total_files": 8,
+      "successful": 8,
+      "failed": 0,
+      "files": [
+        {
+          "file_name": "f8caf04b0e3ae9f1bc9a2cfcb1ceeaacb0aaac1de918aa1b0c13ac6ce20ea690.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "d4877bf763b3033e7c882b87b0fbaa6d4981b0ad36865b444e31cedced69c046.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "173c6d77685a8783332d0bc5aa37a7b785a3b13b4e228a6489980ddbc6db475d.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "a4d9f453f5b0734718073298ce29fb324b2c4da6658c8053ebac7642719b1cf0.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "16f45eb77312559b569490518a1012c1efedd302e077b37129f170c0f67c954c.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "a91cd407584722cb0efe31057b9750731b89ccf5cbec98ccfb7a78b68a744f16.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "260e450519054381a9bd66688de991bf322d5c1724e47e7ff320fab937c131bf.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "bad878b803493eae187b4f379f1dccd39ab17203398bd3e57e0cbc34c2484d89.pdf",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "product_name": "valor_futuro_10_unit_linked",
+      "total_files": 7,
+      "successful": 7,
+      "failed": 0,
+      "files": [
+        {
+          "file_name": "cabcc2b6ccaf459707d0ecd5c365efaa22234df85a1f33a2dd69125da632015a.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "a48753aa22bda58bd3236b6cec2c7ce41eb888f46f92709888710a74ab09cc7b.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "9544d337d8c4de1bc994eea29adae4b6c4f08acd634487d270eeb8bc6b37009f.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "6134ef97c8aa698ee496616d98f45e2ba8f5992b2c631483fc24d3ff816959e3.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "82d01c7793db13e154f06a7bf3e82984c032917ed987abdd19d1ecb279cd4553.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "580d16077e17a3a60ced3a00854f1ef91e22a2865dcee760cb4973c8f8fb6641.pdf",
+          "success": true,
+          "error": null
+        },
+        {
+          "file_name": "b11f2b88328ced6ac7f95ab5797c398b1c04d8d1fc323268d3c30568533a2221.pdf",
+          "success": true,
+          "error": null
+        }
+      ]
+    }
+  ]
+}
