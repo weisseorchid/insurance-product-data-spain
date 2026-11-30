@@ -14,8 +14,6 @@ sys.path.insert(0, str(project_root))
 def _isolate_runs_log(tmp_path, monkeypatch):
     """Never let a test append to the real data/runs.jsonl."""
     import scripts.utils.run_log
-    import scripts.utils.run_logging
 
     isolated = tmp_path / "isolated-data"
     monkeypatch.setattr(scripts.utils.run_log, "BASE_STORAGE_PATH", isolated)
-    monkeypatch.setattr(scripts.utils.run_logging, "RUNS_LOG_PATH", isolated / "runs.jsonl")

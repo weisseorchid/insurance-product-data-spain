@@ -28,7 +28,7 @@ The pipeline includes comprehensive validation at each stage:
    - Magic bytes check (must be real PDF)
    - Block page detection (Cloudflare, captcha pages)
    - Empty/near-empty markdown rejection
-   - Validation failures logged to `data/runs.jsonl`
+   - Each run appends one `data/runs.jsonl` record (`script`, `started_at`, counts and validation failures)
 
 2. **Analysis Validation** (`analyze_products`):
    - Pydantic v2 schema validation
@@ -154,7 +154,7 @@ Validates each PDF and its markdown output:
 - Rejects non-PDF files (magic bytes check)
 - Rejects block pages (Cloudflare, captcha)
 - Rejects empty/near-empty markdown (< 100 chars by default)
-- Logs failures to `data/runs.jsonl`
+- Logs one run entry (counts and validation failures) to `data/runs.jsonl`
 - Does not save invalid markdown
 
 ### analyze_products Options
@@ -203,11 +203,12 @@ produced by the fallback is not re-run (and re-billed) on the next `auto` run. U
 ### data/runs.jsonl
 
 Append-only log (JSONL, checked by CI for `script` and `started_at`):
-- `fetch_product_documents` and `analyze_products` append one run entry each, with `counts`,
-  `model` and `details`. For `analyze_products`, `counts` has `analyzed`, `skipped`, `failed`,
+- `fetch_product_documents`, `analyze_products` and `process_pdfs` each append one run entry,
+  with `counts` and `details`. For `analyze_products`, `counts` has `analyzed`, `skipped`, `failed`,
   `by_provider_<provider>` and `fallbacks`; `details` has `provider_mode`, the provider chain,
-  `failures` (product and error) and `fallbacks` (from, to, reason).
-- `process_pdfs` still appends `validation_failure` events (`timestamp`/`event_type` format).
+  `failures` (product and error) and `fallbacks` (from, to, reason). For `process_pdfs`, `counts`
+  has `processed`, `successful`, `failed` and `validation_failed`; `details` has `company_key`,
+  `source` (`cache` or `sources`) and `failures` (file, product, reason).
 
 ### Analysis Provenance
 

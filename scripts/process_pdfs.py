@@ -24,8 +24,10 @@ from scripts.utils.document_cache import DocumentCache
 from scripts.utils.document_store import convert_cached_pdf, load_documents, save_documents
 from scripts.utils.document_validation import is_known_or_block_page_hash, load_known_block_page_hashes
 from scripts.utils.pdf_processing import PDFConversionResult, convert_pdf_to_markdown
-from scripts.utils.run_logging import log_validation_failure
+from scripts.utils.run_log import append_run_log
 from scripts.utils.storage import ensure_directory, save_json
+
+SCRIPT_NAME = "process_pdfs"
 
 
 def find_company_folder(company_key: str) -> Path | None:
@@ -125,15 +127,6 @@ def process_product_folder(
 
             logger.info(f"Saved markdown to: {md_path}")
         elif result.validation_failed:
-            # Log validation failures
-            log_validation_failure(
-                script_name="process_pdfs",
-                file_path=result.source_path,
-                reason=result.error or "Unknown validation error",
-                company_key=company_key,
-                product_name=product_name,
-                markdown_sha256=result.markdown_sha256,
-            )
             logger.warning(f"Skipped saving markdown for {pdf_file.name} due to validation failure")
 
     return {product_name: results}
@@ -160,45 +153,53 @@ def process_company_pdfs(
     Returns:
         Dictionary with product names as keys and lists of conversion results as values
     """
-    # Find company folder
-    company_folder = find_company_folder(company_key)
-    if not company_folder:
-        return {}
+    started_at = datetime.now(timezone.utc)
+    results: dict[str, list[PDFConversionResult]] = {}
+    used_source = "cache" if source != "sources" else "sources"
+    error: str | None = None
 
-    use_sources = source == "sources" or (source == "auto" and (company_folder / "sources").exists())
-    if not use_sources:
-        all_cached = process_cached_documents(company_folder, company_key=company_key, force=force)
+    try:
+        company_folder = find_company_folder(company_key)
+        if not company_folder:
+            error = f"Company folder not found for {company_key}"
+            return results
+
+        use_sources = source == "sources" or (source == "auto" and (company_folder / "sources").exists())
+        if not use_sources:
+            used_source = "cache"
+            results = process_cached_documents(company_folder, company_key=company_key, force=force)
+            if save_summary:
+                _save_summary(company_folder, generate_processing_summary(company_key, results))
+            return results
+
+        used_source = "sources"
+        sources_dir = get_sources_directory(company_folder)
+        if not sources_dir:
+            error = f"No sources directory found for company {company_key}"
+            logger.warning(error)
+            return results
+
+        product_folders = [d for d in sources_dir.iterdir() if d.is_dir()]
+        if not product_folders:
+            error = f"No product folders found in {sources_dir}"
+            logger.warning(error)
+            return results
+
+        logger.info(f"Found {len(product_folders)} product folders for {company_key}")
+
+        out_path = Path(output_dir) if output_dir else None
+        for product_folder in product_folders:
+            results.update(process_product_folder(product_folder, out_path, company_key=company_key))
+
         if save_summary:
-            _save_summary(company_folder, generate_processing_summary(company_key, all_cached))
-        return all_cached
+            _save_summary(company_folder, generate_processing_summary(company_key, results))
 
-    # Legacy: sources/{product}/*.pdf
-    sources_dir = get_sources_directory(company_folder)
-    if not sources_dir:
-        logger.warning(f"No sources directory found for company {company_key}")
-        return {}
-
-    # Get all product folders
-    product_folders = [d for d in sources_dir.iterdir() if d.is_dir()]
-    if not product_folders:
-        logger.warning(f"No product folders found in {sources_dir}")
-        return {}
-
-    logger.info(f"Found {len(product_folders)} product folders for {company_key}")
-
-    # Process each product folder
-    all_results: dict[str, list[PDFConversionResult]] = {}
-    out_path = Path(output_dir) if output_dir else None
-
-    for product_folder in product_folders:
-        results = process_product_folder(product_folder, out_path, company_key=company_key)
-        all_results.update(results)
-
-    # Generate and save summary
-    if save_summary:
-        _save_summary(company_folder, generate_processing_summary(company_key, all_results))
-
-    return all_results
+        return results
+    except Exception as exc:
+        error = str(exc)
+        raise
+    finally:
+        _append_process_run_log(company_key, results, started_at, source=used_source, error=error)
 
 
 def _save_summary(company_folder: Path, summary: dict) -> None:
@@ -207,6 +208,58 @@ def _save_summary(company_folder: Path, summary: dict) -> None:
     summary_path = metadata_folder / "processing_summary.json"
     save_json(summary, summary_path)
     logger.info(f"Saved processing summary to: {summary_path}")
+
+
+def _append_process_run_log(
+    company_key: str,
+    results: dict[str, list[PDFConversionResult]],
+    started_at: datetime,
+    source: str,
+    error: str | None = None,
+) -> None:
+    """Append one runs.jsonl entry (started_at/script format checked by CI) for this process_pdfs run."""
+    failures: list[dict[str, str]] = []
+    processed = 0
+    successful = 0
+    failed = 0
+    validation_failed = 0
+    for product_name, product_results in results.items():
+        for result in product_results:
+            processed += 1
+            if result.success:
+                successful += 1
+                continue
+            failed += 1
+            if result.validation_failed:
+                validation_failed += 1
+            failure: dict[str, str] = {
+                "file_path": str(result.source_path),
+                "reason": result.error or "Unknown error",
+                "product_name": product_name,
+            }
+            if result.markdown_sha256:
+                failure["markdown_sha256"] = result.markdown_sha256
+            failures.append(failure)
+    try:
+        append_run_log(
+            script=SCRIPT_NAME,
+            started_at=started_at,
+            finished_at=datetime.now(timezone.utc),
+            counts={
+                "processed": processed,
+                "successful": successful,
+                "failed": failed,
+                "validation_failed": validation_failed,
+            },
+            details={
+                "company_key": company_key,
+                "source": source,
+                "failures": failures,
+            },
+            error=error,
+        )
+    except Exception as exc:  # the run log must never break a processing run
+        logger.warning(f"Could not append process_pdfs run log: {exc}")
 
 
 def process_cached_documents(
@@ -268,15 +321,6 @@ def process_cached_documents(
                     validation_failed=outcome.validation_failed,
                 )
             )
-            if not outcome.success and outcome.validation_failed:
-                log_validation_failure(
-                    script_name="process_pdfs",
-                    file_path=str(record.get("filename")),
-                    reason=outcome.error or "Unknown validation error",
-                    company_key=company_key,
-                    product_name=product_name,
-                    markdown_sha256=outcome.markdown_sha256,
-                )
         new_md, validation_failed = converted[pdf_sha]
         if new_md is None and md_sha and validation_failed:
             # Validation failed (block page / empty): do not keep a stale markdown hash.
