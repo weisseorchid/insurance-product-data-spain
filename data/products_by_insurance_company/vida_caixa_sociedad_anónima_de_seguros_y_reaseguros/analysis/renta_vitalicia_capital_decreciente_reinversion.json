@@ -1,0 +1,271 @@
+{
+  "product_id": "urn:C0611-09",
+  "company_key": "C0611",
+  "product_name": "renta_vitalicia_capital_decreciente_reinversion",
+  "branches": [
+    "00"
+  ],
+  "source_url": "https://www.caixabank.es/particular/ahorro/renta-vitalicia.html",
+  "document_references": [],
+  "analysis_path": null,
+  "fetched_at": null,
+  "metadata": {
+    "analyzed_at": "2026-11-30T09:23:32.517268+00:00",
+    "analyzer_version": "1.0.0",
+    "quality_flags": {
+      "has_known_quality_issues": false,
+      "untrusted": false,
+      "incomplete_inputs": false
+    },
+    "analysis_provenance": {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "schema_version": "1.0",
+      "input_hash": "4849af3ceeec3cc4483f1b6f52f94a36dca75d7feffc5863f0324bbea577cb63",
+      "markdown_hashes": {
+        "FICHA_TAV0000000000000000391001_ES_001_M.md": "321b0675617fc4a55e7854c5cb7948f33ef816ffb30d33e22f21e0c7ea36ff14",
+        "FICHA_TAV0000000000000000391002_ES_001_M.md": "82ae565f9f20f992f937bf795bfe9115516b85b08babcba0c674eff9fa0457ea",
+        "FICHA_TAV0000000000000000391003_ES_001_M.md": "742b2058bb59e324655beaca54b804d929b0cc8b4d0f2492348d49da217b3bff",
+        "FICHA_TAV0000000000000000391004_ES_001_M.md": "fb65547f2f014cf7c7e4ae0c64b7a25d7c4d01a1450e5d15fc2ab9440eabdb55",
+        "FICHA_TAV0000000000000000391005_ES_001_M.md": "393ec7dcffa203153116659689bee1889930417ec6b5b26d6c43d78c564095ca"
+      },
+      "markdown_files": [
+        "FICHA_TAV0000000000000000391001_ES_001_M.md",
+        "FICHA_TAV0000000000000000391002_ES_001_M.md",
+        "FICHA_TAV0000000000000000391003_ES_001_M.md",
+        "FICHA_TAV0000000000000000391004_ES_001_M.md",
+        "FICHA_TAV0000000000000000391005_ES_001_M.md"
+      ]
+    }
+  },
+  "analysis": {
+    "product_summary": {
+      "product_type": "Seguro de vida ahorro modalidad renta vitalicia",
+      "target_audience": "Clientes entre 65 y 95 años que buscan complementar sus ingresos con una renta mensual vitalicia y dejar un capital decreciente a sus beneficiarios, con incentivo fiscal de exención de ganancias patrimoniales por reinversión en rentas vitalicias para mayores de 65 años",
+      "description_es": "Seguro por el que, a cambio del pago de una prima única, VidaCaixa se compromete a abonar una renta mensual asegurada mientras el asegurado viva y, en caso de fallecimiento, un capital que decrecerá durante los primeros 8 años de vigencia del contrato hasta un importe mínimo del 50% de la prima. La renta y el capital de fallecimiento se determinan en el momento de la contratación según el interés técnico garantizado. El producto cumple los requisitos fiscales para la exención de ganancias patrimoniales por reinversión en rentas vitalicias para mayores de 65 años. El rescate total o parcial implica la pérdida de la exención fiscal.",
+      "description_en": "Life insurance savings product in the form of a decreasing capital annuity. In exchange for a single premium, VidaCaixa guarantees a monthly lifetime annuity and, in case of death, a capital that decreases during the first 8 years of the contract to a minimum of 50% of the premium. The annuity and death capital are determined at the time of contracting based on the guaranteed technical interest. The product meets tax requirements for exemption from capital gains tax through reinvestment in lifetime annuities for individuals over 65. Full or partial surrender results in the loss of the tax exemption.",
+      "key_benefits": [
+        "Renta mensual vitalicia asegurada de por vida",
+        "Capital decreciente en los primeros 8 años hasta un mínimo del 50% de la prima",
+        "Exención fiscal de ganancias patrimoniales por reinversión en rentas vitalicias para mayores de 65 años",
+        "Posibilidad de rescate total o parcial (con pérdida de exención fiscal)",
+        "Sin comisiones de entrada ni salida",
+        "Clasificación de riesgo 2 (bajo riesgo) en una escala de 7"
+      ],
+      "insurance_company": "VIDA-CAIXA, SOCIEDAD ANÓNIMA DE SEGUROS Y REASEGUROS",
+      "administrative_code": "00"
+    },
+    "coverages": [
+      {
+        "name": "Renta vitalicia mensual",
+        "category": "basic",
+        "description": "Pago de una renta mensual asegurada de por vida al asegurado mientras viva, calculada en el momento de la contratación según el interés técnico garantizado.",
+        "covered_events": [
+          "Supervivencia del asegurado"
+        ],
+        "benefits": [
+          "Renta mensual vitalicia garantizada"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "La renta se determina en el momento de la contratación según el interés técnico garantizado",
+          "No hay rendimiento mínimo garantizado",
+          "El valor de rescate puede ser inferior a la prima pagada"
+        ]
+      },
+      {
+        "name": "Capital decreciente de fallecimiento",
+        "category": "basic",
+        "description": "Pago de un capital a los beneficiarios en caso de fallecimiento del asegurado, que decrece durante los primeros 8 años de vigencia del contrato hasta un importe mínimo del 50% de la prima.",
+        "covered_events": [
+          "Fallecimiento del asegurado"
+        ],
+        "benefits": [
+          "Capital decreciente en los primeros 8 años hasta un mínimo del 50% de la prima"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "El capital decrece durante los primeros 8 años hasta un mínimo del 50% de la prima",
+          "El capital se determina en el momento de la contratación según el interés técnico garantizado"
+        ]
+      },
+      {
+        "name": "Rescate total",
+        "category": "included_service",
+        "description": "Derecho del asegurado a cancelar anticipadamente el contrato mediante el rescate total, obteniendo un capital que será igual al importe menor entre el capital de fallecimiento y el valor del seguro calculado en función de la inversión vinculada.",
+        "covered_events": [
+          "Solicitud de rescate total por parte del asegurado"
+        ],
+        "benefits": [
+          "Devolución de un capital calculado según el valor de mercado de la inversión vinculada",
+          "Cancelación del contrato a todos los efectos"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "El valor de rescate puede ser inferior a la prima pagada",
+          "El rescate total implica la pérdida de la exención fiscal de ganancias patrimoniales",
+          "Si el valor de rescate es mayor que la provisión matemática, se considerará la provisión matemática más el 75% de la diferencia entre este valor y la provisión matemática"
+        ]
+      },
+      {
+        "name": "Rescate parcial",
+        "category": "included_service",
+        "description": "Derecho del asegurado a rescatar parcialmente el valor del seguro, reduciendo las prestaciones futuras sin cancelar el contrato.",
+        "covered_events": [
+          "Solicitud de rescate parcial por parte del asegurado"
+        ],
+        "benefits": [
+          "Rescate de una parte del valor del seguro",
+          "Reducción de las prestaciones futuras"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "El rescate parcial implica la pérdida de la exención fiscal de ganancias patrimoniales",
+          "El contrato no se cancela, pero se produce una reducción en las prestaciones"
+        ]
+      }
+    ],
+    "exclusions": [
+      {
+        "description": "No existe un rendimiento mínimo garantizado. Podría perder parte o la totalidad de la inversión.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "El rescate total o parcial conlleva la pérdida de la exención fiscal de ganancias patrimoniales por reinversión en renta vitalicia.",
+        "category": "Fiscal",
+        "legal_reference": null
+      },
+      {
+        "description": "Si VidaCaixa no pudiera realizar un pago, el asegurado podría perder parte o la totalidad de su inversión, ya que no existen programas de compensación o garantía para seguros más allá del proceso de liquidación del Consorcio de Compensación de Seguros.",
+        "category": "Insolvencia",
+        "legal_reference": null
+      },
+      {
+        "description": "Riesgo de mercado: riesgo de carácter general existente por invertir en cualquier tipo de activo, destacando el riesgo de tipo de interés.",
+        "category": "Inversión",
+        "legal_reference": null
+      },
+      {
+        "description": "Riesgo de crédito: relativo a que el emisor no pueda hacer frente al pago.",
+        "category": "Inversión",
+        "legal_reference": null
+      },
+      {
+        "description": "Riesgo país: vinculado a la solvencia del país emisor.",
+        "category": "Inversión",
+        "legal_reference": null
+      },
+      {
+        "description": "Riesgo de liquidez: que puede privar de liquidez a las inversiones.",
+        "category": "Inversión",
+        "legal_reference": null
+      },
+      {
+        "description": "Riesgo por inversión en instrumentos financieros derivados: posibilidad de que haya una correlación imperfecta entre el movimiento de los contratos de derivados y los elementos objeto de cobertura.",
+        "category": "Inversión",
+        "legal_reference": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "coverage_name": "Capital decreciente de fallecimiento",
+        "limit_type": "minimum_amount",
+        "limit_value": "50% de la prima",
+        "conditions": "El capital decrece durante los primeros 8 años hasta un mínimo del 50% de la prima"
+      },
+      {
+        "coverage_name": "Rescate total",
+        "limit_type": "value_calculation",
+        "limit_value": "Importe menor entre el capital de fallecimiento y el valor del seguro calculado en función de la inversión vinculada",
+        "conditions": "Si este valor es mayor que la provisión matemática, se considerará la provisión matemática más el 75% de la diferencia entre este valor y la provisión matemática"
+      },
+      {
+        "coverage_name": "Renta vitalicia mensual",
+        "limit_type": "no_guaranteed_minimum",
+        "limit_value": "No hay rendimiento mínimo garantizado",
+        "conditions": null
+      }
+    ],
+    "obligations": {
+      "general_obligations": [
+        "Pagar la prima única en el momento de la contratación",
+        "Comprender las características del seguro y los riesgos asociados",
+        "Conocer que el valor de rescate puede ser inferior a la prima pagada",
+        "Entender que el rescate total o parcial implica la pérdida de la exención fiscal",
+        "Mantener el producto durante el periodo de tenencia recomendado (variable según edad) para optimizar la rentabilidad"
+      ],
+      "claim_notification_deadline_days": null,
+      "claim_obligations": [
+        "Presentar reclamaciones previas ante el Servicio de Atención al Cliente de CaixaBank antes de acudir al Servicio de Reclamaciones de la DGSFP",
+        "Acreditar la presentación de reclamación previa ante el Servicio de Atención al Cliente y que la misma ha sido desestimada, no admitida o que ha transcurrido el plazo de dos meses sin resolución"
+      ]
+    },
+    "contract_terms": {
+      "duration": "Vitalicia (sin fecha de vencimiento)",
+      "renewal_type": "manual",
+      "cancellation_notice_days_policyholder": null,
+      "cancellation_notice_days_insurer": null,
+      "termination_causes": [
+        "Rescate total por parte del asegurado",
+        "Rescate parcial por parte del asegurado",
+        "Fallecimiento del asegurado (pago del capital decreciente a beneficiarios)",
+        "Incumplimiento de obligaciones por parte del asegurado (ej. no pago de primas, aunque en este producto se paga una prima única)",
+        "Resolución unilateral por parte del asegurado dentro del plazo fijado"
+      ],
+      "payment_method": "Prima única",
+      "payment_frequency": [
+        "única"
+      ]
+    },
+    "pricing": {
+      "base_premium": "Prima única (ejemplo: 10.000,00€ en los documentos)",
+      "copay_info": null,
+      "pricing_factors": [
+        "Edad del asegurado (periodo de tenencia recomendado varía: 27 años para 65 años, 22 años para 70 años, 17 años para 75 años, 13 años para 80 años, 9 años para 85 años)",
+        "Rentabilidad esperada según escenarios de mercado (mínimo, tensión, desfavorable, moderado, favorable)",
+        "Costes de gestión y operación (aunque no se detallan comisiones específicas)",
+        "Prima de riesgo (0,00€ en los ejemplos, reduciendo la rentabilidad)"
+      ],
+      "discounts": [
+        "Exención fiscal de ganancias patrimoniales por reinversión en rentas vitalicias para mayores de 65 años (sujeto a normativa fiscal aplicable)"
+      ]
+    },
+    "geographic_coverage": {
+      "primary_territory": "España",
+      "worldwide_coverage": null,
+      "special_conditions_abroad": null
+    },
+    "source_documents": [
+      {
+        "filename": "FICHA_TAV0000000000000000391001_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000391002_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000391003_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000391004_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000391005_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      }
+    ]
+  }
+}

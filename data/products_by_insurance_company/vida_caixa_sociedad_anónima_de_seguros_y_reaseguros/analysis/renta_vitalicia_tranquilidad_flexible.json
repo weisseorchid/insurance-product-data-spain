@@ -1,0 +1,254 @@
+{
+  "product_id": "urn:C0611-07",
+  "company_key": "C0611",
+  "product_name": "renta_vitalicia_tranquilidad_flexible",
+  "branches": [
+    "00"
+  ],
+  "source_url": "https://www.caixabank.es/particular/ahorro/renta-vitalicia.html",
+  "document_references": [],
+  "analysis_path": null,
+  "fetched_at": null,
+  "metadata": {
+    "analyzed_at": "2026-11-30T09:22:54.776358+00:00",
+    "analyzer_version": "1.0.0",
+    "quality_flags": {
+      "has_known_quality_issues": false,
+      "untrusted": false,
+      "incomplete_inputs": false
+    },
+    "analysis_provenance": {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "schema_version": "1.0",
+      "input_hash": "2a335dbb06fa303e62c329fe4f804c84070d01de87315265746d798ef2ae51cc",
+      "markdown_hashes": {
+        "FICHA_TAV0000000000000000199011_ES_001_M.md": "c939c3d017f24fca96dfcb6d17a91638fa6572a5e7f4ffeab0291c2bb3bdfa2d",
+        "FICHA_TAV0000000000000000199012_ES_001_M.md": "8d62e117a3e2c12b47cae6156f08639721d4b991ca71a99972b03f99afd88087",
+        "FICHA_TAV0000000000000000199013_ES_001_M.md": "7d8166ecc2abce56b377064b93273d4bbfe7042d13e654b5834b243ba70d3f1d"
+      },
+      "markdown_files": [
+        "FICHA_TAV0000000000000000199011_ES_001_M.md",
+        "FICHA_TAV0000000000000000199012_ES_001_M.md",
+        "FICHA_TAV0000000000000000199013_ES_001_M.md"
+      ]
+    }
+  },
+  "analysis": {
+    "product_summary": {
+      "product_type": "Seguro de vida ahorro modalidad renta vitalicia",
+      "target_audience": "Clientes entre 60 y 79 años que desean complementar sus ingresos con una renta mensual asegurada de por vida, asumiendo riesgos de inversión a cambio de una rentabilidad potencialmente superior",
+      "description_es": "Seguro por el que a cambio de una prima única, VidaCaixa se compromete a pagarle una renta mensual asegurada durante toda la vida y un capital de fallecimiento no asegurado. La prima única se distribuye en dos carteras de referencia: Cartera Renta Fija (90% de la prima, orientada a determinar la renta mensual asegurada) y Cartera Gestionada (10% de la prima, orientada a la revalorización del patrimonio con mayor riesgo). La rentabilidad en caso de rescate o fallecimiento depende del valor de la inversión asignada sin garantía de interés o rentabilidad mínima. El producto está diseñado para clientes que no requieren un capital fijo en caso de fallecimiento y están dispuestos a asumir riesgos de mercado.",
+      "description_en": "Life savings insurance in the form of a flexible lifetime annuity. In exchange for a single premium, VidaCaixa commits to paying a guaranteed monthly income for life and an unsecured death benefit. The single premium is allocated to two reference portfolios: Fixed Income Portfolio (90% of the premium, aimed at determining the guaranteed monthly income) and Managed Portfolio (10% of the premium, aimed at asset appreciation with higher risk). The return in case of surrender or death depends on the value of the assigned investment without a guaranteed interest or minimum return. The product is designed for clients who do not require a fixed capital in case of death and are willing to assume market risks.",
+      "key_benefits": [
+        "Renta mensual asegurada de por vida",
+        "Capital de fallecimiento no garantizado (puede ser inferior a la prima pagada o incluso cero)",
+        "Flexibilidad para rescate total o parcial tras seis meses de contratación",
+        "Distribución de la prima en dos carteras con diferentes perfiles de riesgo y rentabilidad",
+        "Sin comisión de entrada ni salida",
+        "Sin comisión de rendimiento"
+      ],
+      "insurance_company": "VIDA-CAIXA, SOCIEDAD ANÓNIMA DE SEGUROS Y REASEGUROS",
+      "administrative_code": "00"
+    },
+    "coverages": [
+      {
+        "name": "Renta mensual vitalicia asegurada",
+        "category": "basic",
+        "description": "Pago de una renta mensual asegurada durante toda la vida del asegurado, calculada en función del valor de las carteras de referencia asignadas al contrato. La renta se garantiza independientemente de la evolución del mercado.",
+        "covered_events": [
+          "Supervivencia del asegurado"
+        ],
+        "benefits": [
+          "Renta mensual garantizada de por vida",
+          "Cálculo basado en el valor de las carteras de referencia (90% en Cartera Renta Fija y 10% en Cartera Gestionada)"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "La prima única se distribuye entre las dos carteras de referencia (90% en Cartera Renta Fija y 10% en Cartera Gestionada)",
+          "El importe de la renta depende del valor de las participaciones asignadas al contrato",
+          "No hay garantía de rentabilidad mínima en caso de rescate anticipado"
+        ]
+      },
+      {
+        "name": "Capital de fallecimiento no garantizado",
+        "category": "basic",
+        "description": "Pago de un capital a los beneficiarios en caso de fallecimiento del asegurado, cuyo importe se determina a partir del valor de las participaciones asignadas al contrato en la fecha de notificación del fallecimiento, valoradas al día siguiente hábil. El capital no está garantizado y puede ser inferior a la prima pagada o incluso cero.",
+        "covered_events": [
+          "Fallecimiento del asegurado"
+        ],
+        "benefits": [
+          "Capital no garantizado a los beneficiarios",
+          "Importe basado en el valor de las carteras de referencia en la fecha de notificación del fallecimiento"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "El capital se incrementa en un importe adicional fijado en el contrato",
+          "El valor se determina a partir de las participaciones asignadas al contrato en la fecha de notificación del fallecimiento",
+          "No hay garantía de que el capital sea igual o superior a la prima pagada"
+        ]
+      },
+      {
+        "name": "Rescate total",
+        "category": "basic",
+        "description": "Posibilidad de cancelar anticipadamente el seguro mediante el rescate total, cuyo importe estará en función del valor de las carteras de referencia asignadas al contrato. El rescate total produce la cancelación del contrato a todos los efectos.",
+        "covered_events": [
+          "Solicitud de rescate total por parte del titular"
+        ],
+        "benefits": [
+          "Obtención de un capital que puede ser mayor, igual o inferior a la prima pagada",
+          "Posibilidad de rescate total desde la contratación del seguro"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": 180,
+        "conditions": [
+          "El importe del rescate se determina a partir del valor de las participaciones asignadas en las carteras al contrato",
+          "El rescate total produce la cancelación del contrato",
+          "No se aplican comisiones de salida"
+        ]
+      },
+      {
+        "name": "Rescate parcial",
+        "category": "basic",
+        "description": "Posibilidad de solicitar el rescate parcial transcurridos seis meses desde la contratación. El importe del rescate parcial se determina a partir del valor de las participaciones asignadas en las carteras al contrato. El contrato no queda extinguido, pero se produce una reducción en las coberturas y el valor del mismo.",
+        "covered_events": [
+          "Solicitud de rescate parcial por parte del titular"
+        ],
+        "benefits": [
+          "Obtención de un capital parcial sin cancelar el contrato",
+          "Reducción proporcional de las coberturas y el valor del seguro"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": 180,
+        "conditions": [
+          "El importe del rescate parcial se determina a partir del valor de las participaciones asignadas en las carteras al contrato",
+          "El contrato no queda extinguido, pero se reduce su valor y coberturas",
+          "No se aplican comisiones de salida"
+        ]
+      }
+    ],
+    "exclusions": [
+      {
+        "description": "No existe garantía de rentabilidad mínima ni de capital en caso de rescate anticipado o fallecimiento. El valor de rescate o capital de fallecimiento puede ser inferior a la prima pagada o incluso cero.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "No existen programas de compensación o garantía para seguros más allá del proceso de liquidación realizado por el Consorcio de Compensación de Seguros. VidaCaixa no garantiza el pago en caso de insolvencia, aunque está sujeta a normativa de solvencia nacional y europea.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "El producto no garantiza un rendimiento mínimo en ningún escenario. Los cálculos e importes previstos son orientativos y se basan en hipótesis de mercado que pueden no cumplirse.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "El capital de fallecimiento no está garantizado y puede ser inferior a la prima pagada o incluso cero, dependiendo de la evolución del mercado.",
+        "category": "Específico a cobertura Capital de fallecimiento",
+        "legal_reference": null
+      },
+      {
+        "description": "En caso de salida anticipada (rescate total o parcial antes del periodo de mantenimiento recomendado), el titular puede perder parte o la totalidad de su inversión debido a fluctuaciones del mercado.",
+        "category": "General",
+        "legal_reference": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "coverage_name": "Renta mensual vitalicia asegurada",
+        "limit_type": "maximum_amount",
+        "limit_value": "Depende del valor de las carteras de referencia asignadas al contrato (no hay límite fijo, pero depende de la prima pagada y la evolución del mercado)",
+        "conditions": "El importe de la renta se calcula en función del valor de las participaciones asignadas al contrato y puede variar según la evolución del mercado"
+      },
+      {
+        "coverage_name": "Capital de fallecimiento no garantizado",
+        "limit_type": "maximum_amount",
+        "limit_value": "Depende del valor de las carteras de referencia asignadas al contrato en la fecha de notificación del fallecimiento (puede ser inferior a la prima pagada o incluso cero)",
+        "conditions": "El capital se determina a partir del valor de las participaciones asignadas al contrato en la fecha de notificación del fallecimiento, valoradas al día siguiente hábil"
+      },
+      {
+        "coverage_name": "Rescate total",
+        "limit_type": "waiting_period",
+        "limit_value": "180 días (6 meses)",
+        "conditions": "El rescate total puede solicitarse desde la contratación del seguro, pero se recomienda mantener el producto durante el periodo de mantenimiento recomendado (17, 22 o 32 años según la edad del asegurado)"
+      },
+      {
+        "coverage_name": "Rescate parcial",
+        "limit_type": "waiting_period",
+        "limit_value": "180 días (6 meses)",
+        "conditions": "El rescate parcial puede solicitarse transcurridos seis meses desde la contratación"
+      }
+    ],
+    "obligations": {
+      "general_obligations": [
+        "Comprender la naturaleza, riesgos, costes y beneficios potenciales del producto antes de contratarlo",
+        "Realizar una declaración veraz y completa de su situación financiera y objetivos de inversión",
+        "Asumir los riesgos de inversión vinculados al contrato, incluyendo riesgos de mercado, crédito, país, liquidez y derivados",
+        "Notificar cualquier cambio relevante en su situación personal o financiera que pueda afectar al contrato",
+        "Cumplir con los plazos y condiciones establecidos para la contratación y gestión del seguro"
+      ],
+      "claim_notification_deadline_days": null,
+      "claim_obligations": [
+        "Presentar reclamaciones ante el Servicio de Atención al Cliente de CaixaBank o el Servicio de Reclamaciones de la DGSFP, siguiendo el procedimiento establecido",
+        "Acreditar la formulación de reclamación previa ante el Servicio de Atención al Cliente y que la misma ha sido desestimada, no admitida o que ha transcurrido el plazo de dos meses sin resolución para presentar reclamación ante la DGSFP"
+      ]
+    },
+    "contract_terms": {
+      "duration": "Vitalicia (sin fecha de vencimiento)",
+      "renewal_type": "No aplicable (producto vitalicio)",
+      "cancellation_notice_days_policyholder": null,
+      "cancellation_notice_days_insurer": null,
+      "termination_causes": [
+        "Fallecimiento del asegurado",
+        "Rescate total del seguro por parte del titular",
+        "Incumplimiento de obligaciones por parte del tomador o asegurado",
+        "Insolvencia o liquidación de VidaCaixa (sin garantía de compensación adicional más allá del Consorcio de Compensación de Seguros)"
+      ],
+      "payment_method": "Prima única",
+      "payment_frequency": [
+        "única"
+      ]
+    },
+    "pricing": {
+      "base_premium": null,
+      "copay_info": null,
+      "pricing_factors": [
+        "Edad del asegurado (60-79 años)",
+        "Importe de la prima única",
+        "Distribución de la prima entre las dos carteras de referencia (90% en Cartera Renta Fija y 10% en Cartera Gestionada)",
+        "Periodo de mantenimiento recomendado (17, 22 o 32 años según la edad del asegurado)",
+        "Escenario de mercado (mínimo, tensión, desfavorable, moderado, favorable)",
+        "Costes totales y corrientes asociados al producto"
+      ],
+      "discounts": [
+        "No se aplican comisiones de entrada ni salida",
+        "No se aplican comisiones de rendimiento"
+      ]
+    },
+    "geographic_coverage": {
+      "primary_territory": "España",
+      "worldwide_coverage": null,
+      "special_conditions_abroad": null
+    },
+    "source_documents": [
+      {
+        "filename": "FICHA_TAV0000000000000000199011_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000199012_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000199013_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      }
+    ]
+  }
+}

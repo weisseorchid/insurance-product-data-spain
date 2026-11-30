@@ -1,0 +1,216 @@
+{
+  "product_id": "urn:C0611-12",
+  "company_key": "C0611",
+  "product_name": "renta_pias_capital_decreciente",
+  "branches": [
+    "00"
+  ],
+  "source_url": "https://www.caixabank.es/particular/ahorro/renta-vitalicia.html",
+  "document_references": [],
+  "analysis_path": null,
+  "fetched_at": null,
+  "metadata": {
+    "analyzed_at": "2026-11-30T09:24:15.510553+00:00",
+    "analyzer_version": "1.0.0",
+    "quality_flags": {
+      "has_known_quality_issues": false,
+      "untrusted": false,
+      "incomplete_inputs": false
+    },
+    "analysis_provenance": {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "schema_version": "1.0",
+      "input_hash": "d04cc5d36b4027540d590fb838abaa9a1c01b293cc06e3abb41965521b1f5d54",
+      "markdown_hashes": {
+        "FICHA_TAV0000000000000000392001_ES_001_M.md": "7fa5ced7a66cfea1be309831a921eb9ea5a19667b98a72d90acfbb526cf685f0",
+        "FICHA_TAV0000000000000000392002_ES_001_M.md": "f50183a531e413e9121685d22cb99b885c763d6139f1cbfcabd4b9fac29decb4",
+        "FICHA_TAV0000000000000000392003_ES_001_M.md": "4f6d79ca688a6975268ba96534678cd09c32bc19739ec6ed54defaadbfe4637f",
+        "FICHA_TAV0000000000000000392004_ES_001_M.md": "205b3edc9f0f9fd5198e3699a34b6baa4eaf5768b9f58a25a89bee2a57559dfb",
+        "FICHA_TAV0000000000000000392005_ES_001_M.md": "93ea306a0ba4d33a0d1bbaf3005f983a9551d41fbd6355c351305acad6db9105"
+      },
+      "markdown_files": [
+        "FICHA_TAV0000000000000000392001_ES_001_M.md",
+        "FICHA_TAV0000000000000000392002_ES_001_M.md",
+        "FICHA_TAV0000000000000000392003_ES_001_M.md",
+        "FICHA_TAV0000000000000000392004_ES_001_M.md",
+        "FICHA_TAV0000000000000000392005_ES_001_M.md"
+      ]
+    }
+  },
+  "analysis": {
+    "product_summary": {
+      "product_type": "Seguro de Renta Vitalicia PIAS (Plan Individual de Ahorro Sistemático) - Modalidad Capital Decreciente",
+      "target_audience": "Clientes entre 60 y 95 años que buscan transformar los derechos económicos de un PIAS en una renta vitalicia para complementar ingresos, con un capital de fallecimiento decreciente durante los primeros 8 años hasta un mínimo del 50% de los derechos económicos. Dirigido a quienes no prevean necesitar liquidez anticipada y estén dispuestos a asumir riesgos de inversión.",
+      "description_es": "Producto de inversión tipo unit linked que convierte los derechos económicos de un PIAS en una renta vitalicia asegurada con capital de fallecimiento decreciente. El tomador asume el riesgo de la inversión. El capital de fallecimiento disminuye durante los primeros 8 años hasta un mínimo del 50% de los derechos económicos iniciales. Permite rescate total en cualquier momento, pero implica pérdida de exención fiscal si se rescata. El producto tiene carácter vitalicio y no tiene fecha de vencimiento predeterminada.",
+      "description_en": "Unit-linked investment product that converts the economic rights of a PIAS into a guaranteed life annuity with decreasing death capital. The policyholder assumes the investment risk. The death capital decreases during the first 8 years to a minimum of 50% of the initial economic rights. It allows total redemption at any time, but involves loss of tax exemption if redeemed. The product is lifelong and has no predetermined maturity date.",
+      "key_benefits": [
+        "Renta mensual vitalicia garantizada mientras viva el titular",
+        "Capital de fallecimiento decreciente durante los primeros 8 años hasta un mínimo del 50% de los derechos económicos iniciales",
+        "Exención fiscal para los rendimientos generados por el PIAS si se mantiene hasta la constitución de la renta vitalicia",
+        "Posibilidad de rescate total en cualquier momento (aunque con pérdida de exención fiscal y posible pérdida de capital)",
+        "Sin comisiones de entrada ni salida",
+        "Producto supervisado por la Dirección General de Seguros y Fondos de Pensiones"
+      ],
+      "insurance_company": "VIDA-CAIXA, SOCIEDAD ANÓNIMA DE SEGUROS Y REASEGUROS",
+      "administrative_code": "00"
+    },
+    "coverages": [
+      {
+        "name": "Renta Vitalicia Garantizada",
+        "category": "basic",
+        "description": "Pago de una renta mensual vitalicia garantizada al titular mientras viva, determinada en el momento de la contratación según el interés técnico garantizado. Los derechos económicos del PIAS se destinan a asegurar esta prestación.",
+        "covered_events": [
+          "Supervivencia del titular"
+        ],
+        "benefits": [
+          "Renta mensual vitalicia garantizada",
+          "Determinada en el momento de la contratación según interés técnico garantizado"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "Los derechos económicos del PIAS en la fecha de constitución se destinan a asegurar el pago de la renta",
+          "El titular asume el riesgo de la inversión vinculada al contrato"
+        ]
+      },
+      {
+        "name": "Capital de Fallecimiento Decreciente",
+        "category": "basic",
+        "description": "Capital garantizado a los beneficiarios en caso de fallecimiento del titular, que decrece durante los primeros 8 años de vigencia del contrato hasta un importe mínimo del 50% de los derechos económicos iniciales.",
+        "covered_events": [
+          "Fallecimiento del titular"
+        ],
+        "benefits": [
+          "Capital de fallecimiento decreciente durante los primeros 8 años",
+          "Mínimo del 50% de los derechos económicos iniciales a partir del año 8"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "El capital decrece durante los primeros 8 años de vigencia del contrato",
+          "El capital mínimo garantizado es del 50% de los derechos económicos iniciales"
+        ]
+      }
+    ],
+    "exclusions": [
+      {
+        "description": "No existen programas de compensación o garantía para seguros más allá del proceso de liquidación del Consorcio de Compensación de Seguros.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Pérdida de la exención fiscal de los rendimientos generados en el PIAS por reinversión en rentas vitalicias si se ejerce el rescate total de la póliza.",
+        "category": "Fiscal",
+        "legal_reference": null
+      },
+      {
+        "description": "Posible pérdida de parte o la totalidad de la inversión si VidaCaixa no puede realizar un pago o se encuentra en situación de impago.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "El importe de rescate puede ser inferior a los derechos económicos constituyentes de la renta, especialmente si se realiza en los primeros años del contrato.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "No se permiten rescates parciales; solo rescate total.",
+        "category": "General",
+        "legal_reference": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "coverage_name": "Capital de Fallecimiento Decreciente",
+        "limit_type": "minimum_amount",
+        "limit_value": "50% de los derechos económicos iniciales",
+        "conditions": "A partir del año 8 de vigencia del contrato"
+      },
+      {
+        "coverage_name": "Renta Vitalicia Garantizada",
+        "limit_type": "duration",
+        "limit_value": "Vitalicia (hasta el fallecimiento del titular)",
+        "conditions": null
+      },
+      {
+        "coverage_name": "Rescate Total",
+        "limit_type": "calculation_method",
+        "limit_value": "Valor mínimo entre el capital de fallecimiento y el valor de las prestaciones pendientes, aplicando la TIR de la referencia a efectos de rescate para el plazo equivalente a las prestaciones pendientes de pagar, neta de costes. Si el importe calculado es mayor que la provisión matemática, el valor de rescate será la provisión matemática más el 75% de la diferencia entre ambos importes.",
+        "conditions": "No se permiten rescates parciales"
+      }
+    ],
+    "obligations": {
+      "general_obligations": [
+        "Comprender las características del seguro y la naturaleza de la inversión vinculada",
+        "Asumir los riesgos de la inversión (mercado, crédito, país, liquidez)",
+        "Notificar cualquier cambio en la situación personal o financiera que pueda afectar al contrato",
+        "Cumplir con las obligaciones fiscales derivadas del producto"
+      ],
+      "claim_notification_deadline_days": null,
+      "claim_obligations": [
+        "Presentar reclamaciones ante el Servicio de Atención al Cliente de CaixaBank antes de acudir a la vía judicial",
+        "Acreditar la presentación de reclamación previa ante el Servicio de Atención al Cliente para tramitar reclamaciones ante el Servicio de Reclamaciones de la DGSFP"
+      ]
+    },
+    "contract_terms": {
+      "duration": "Vitalicia (sin fecha de vencimiento predeterminada)",
+      "renewal_type": "No aplica (producto vitalicio)",
+      "cancellation_notice_days_policyholder": null,
+      "cancellation_notice_days_insurer": null,
+      "termination_causes": [
+        "Fallecimiento del titular",
+        "Rescate total de la póliza por el titular",
+        "Incumplimiento de obligaciones por parte del tomador",
+        "Situación de impago o incapacidad de VidaCaixa para realizar pagos"
+      ],
+      "payment_method": null,
+      "payment_frequency": null
+    },
+    "pricing": {
+      "base_premium": null,
+      "copay_info": null,
+      "pricing_factors": [
+        "Edad del titular en el momento de constitución de la renta vitalicia",
+        "Valor de los derechos económicos del PIAS en la fecha de constitución",
+        "Evolución del mercado y de la referencia asignada al rescate",
+        "Costes de gestión y operación de las inversiones subyacentes"
+      ],
+      "discounts": [
+        "No se aplican comisiones de entrada ni salida"
+      ]
+    },
+    "geographic_coverage": {
+      "primary_territory": "España",
+      "worldwide_coverage": null,
+      "special_conditions_abroad": null
+    },
+    "source_documents": [
+      {
+        "filename": "FICHA_TAV0000000000000000392001_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000392002_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000392003_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000392004_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000392005_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "analyzed_at": "2026-11-30T09:29:05.197118+00:00",
+  "analyzer": {
+    "name": "analyze_products",
+    "version": "1.0.0",
+    "model": "mistral-small-latest",
+    "schema_version": "1.0"
+  },
+  "company_key": "C0611",
+  "summary": {
+    "total_products": 12,
+    "successful": 12,
+    "skipped": 0,
+    "failed": 0,
+    "quality_issues": 0,
+    "total_markdown_files": 70,
+    "by_provider_mistral": 12,
+    "fallbacks": 0
+  },
+  "products": [
+    {
+      "product_name": "cabk_destino_pias",
+      "product_id": "urn:C0611-01",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 6,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "cabk_destino_unit_linked",
+      "product_id": "urn:C0611-02",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 5,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "valor_futuro_10_unit_linked",
+      "product_id": "urn:C0611-03",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 7,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "valor_activo_unit_linked",
+      "product_id": "urn:C0611-04",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 8,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "generacion_futuro_unit_linked",
+      "product_id": "urn:C0611-05",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 7,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "renta_vitalicia_tranquilidad",
+      "product_id": "urn:C0611-06",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 3,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "renta_vitalicia_tranquilidad_flexible",
+      "product_id": "urn:C0611-07",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 3,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "renta_vitalicia_inversion_flexible_plus",
+      "product_id": "urn:C0611-08",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 6,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "renta_vitalicia_capital_decreciente_reinversion",
+      "product_id": "urn:C0611-09",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 5,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "renta_vitalicia_capital_reservado_flexible",
+      "product_id": "urn:C0611-10",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 9,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "renta_pias_inversion_flexible_plus",
+      "product_id": "urn:C0611-11",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 6,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "renta_pias_capital_decreciente",
+      "product_id": "urn:C0611-12",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 5,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    }
+  ]
+}

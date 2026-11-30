@@ -1,0 +1,334 @@
+{
+  "product_id": "urn:C0611-01",
+  "company_key": "C0611",
+  "product_name": "cabk_destino_pias",
+  "branches": [
+    "00"
+  ],
+  "source_url": "https://www.vidacaixa.es/atencion-al-cliente/informacion-previa-a-la-contratacion",
+  "document_references": [],
+  "analysis_path": null,
+  "fetched_at": null,
+  "metadata": {
+    "analyzed_at": "2026-11-30T09:21:23.699544+00:00",
+    "analyzer_version": "1.0.0",
+    "quality_flags": {
+      "has_known_quality_issues": false,
+      "untrusted": false,
+      "incomplete_inputs": false
+    },
+    "analysis_provenance": {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "schema_version": "1.0",
+      "input_hash": "c50c15225fdf4235ccbbfe5971edc2d4f427f8002e885e385f7a731540d9b1ea",
+      "markdown_hashes": {
+        "cabk_destino_pias_2030_ficha.md": "e4ee0e51b09f02997725b50e06ed256ee7bcaaf3333574a45c57534fb8958c05",
+        "cabk_destino_pias_2040_ficha.md": "1e8abfcf3fcc004ccc201880bc2635ef9b0f1eefae12ae042af6c3c47492f369",
+        "cabk_destino_pias_2050_ficha.md": "5241adf4f6394f498e71e4c012e8792c03e5cd138f7846951a89e00c597be653",
+        "FICHA_AFI0000000000000000015001_ES_001_M.md": "358fa3b9359a464f94ff0e11f9b9764bb938265a67f3089db9f2569a9df76ed4",
+        "FICHA_AFI0000000000000000016001_ES_001_M.md": "8f084ae0931554dcf5512f480e96648000bd54bbc8e9ac747a9f909652d17e9f",
+        "FICHA_AFI0000000000000000017001_ES_001_M.md": "d712a1990ce28223893b87a7dea4368d31fca49232f51c85701c0c1a35cb6915"
+      },
+      "markdown_files": [
+        "cabk_destino_pias_2030_ficha.md",
+        "cabk_destino_pias_2040_ficha.md",
+        "cabk_destino_pias_2050_ficha.md",
+        "FICHA_AFI0000000000000000015001_ES_001_M.md",
+        "FICHA_AFI0000000000000000016001_ES_001_M.md",
+        "FICHA_AFI0000000000000000017001_ES_001_M.md"
+      ]
+    }
+  },
+  "analysis": {
+    "product_summary": {
+      "product_type": "Seguro de Vida Unit Linked (PIAS)",
+      "target_audience": "Clientes que buscan ahorro a largo plazo con perfil previsor, dispuestos a asumir riesgos de inversión para planificar la jubilación o transformar el capital en una renta vitalicia. Incluye perfiles con diferentes horizontes temporales (2030, 2040, 2050).",
+      "description_es": "El CABK Destino PIAS es una gama de seguros de vida unit linked diseñados para el ahorro a largo plazo, donde el tomador asume el riesgo de las inversiones vinculadas. El producto permite invertir en carteras diversificadas (renta fija, renta variable y activos alternativos) con una estrategia dinámica que ajusta la exposición a activos de mayor riesgo según se acerca la fecha objetivo (2030, 2040 o 2050). Incluye la posibilidad de rescate total o parcial, así como la transformación del capital en una renta vitalicia con ventajas fiscales si se cumplen los requisitos legales. La inversión es socialmente responsable, incorporando criterios ASG en el 100% de los activos gestionados. El producto no garantiza rentabilidad mínima y está sujeto a la evolución del mercado.",
+      "description_en": "The CABK Destino PIAS is a range of unit-linked life insurance products designed for long-term savings, where the policyholder assumes the risk of the linked investments. The product allows investing in diversified portfolios (fixed income, variable income, and alternative assets) with a dynamic strategy that adjusts exposure to higher-risk assets as the target date (2030, 2040, or 2050) approaches. It includes the possibility of full or partial redemption, as well as converting the capital into a life annuity with tax advantages if legal requirements are met. The investment is socially responsible, incorporating ESG criteria in 100% of the managed assets. The product does not guarantee minimum returns and is subject to market performance.",
+      "key_benefits": [
+        "Ahorro a largo plazo con estrategia de inversión dinámica y diversificada",
+        "Posibilidad de transformar el capital en una renta vitalicia con ventajas fiscales (exención de tributación del rendimiento acumulado si se cumplen requisitos)",
+        "Inversión socialmente responsable (criterios ASG en el 100% de los activos)",
+        "Flexibilidad en aportaciones (únicas, extraordinarias o periódicas)",
+        "Cobertura de fallecimiento con capital adicional limitado",
+        "Rescate total o parcial del valor de mercado de las inversiones vinculadas",
+        "Sin garantía de rentabilidad mínima, pero con potencial de crecimiento a largo plazo"
+      ],
+      "insurance_company": "VIDA-CAIXA, SOCIEDAD ANÓNIMA DE SEGUROS Y REASEGUROS",
+      "administrative_code": "G0021"
+    },
+    "coverages": [
+      {
+        "name": "Cobertura de Fallecimiento",
+        "category": "basic",
+        "description": "En caso de fallecimiento del asegurado, los beneficiarios percibirán un capital cuyo importe estará en función del valor de mercado de los activos que componen la cartera de inversión vinculada al seguro en la fecha de notificación del fallecimiento, incrementado en un 3% adicional, limitado a 600€. Este capital se calcula deduciendo los gastos de realización correspondientes.",
+        "covered_events": [
+          "Fallecimiento del asegurado"
+        ],
+        "benefits": [
+          "Pago de un capital a los beneficiarios designado en la póliza",
+          "El capital incluye el valor de mercado de las inversiones vinculadas más un 3% adicional (hasta 600€)"
+        ],
+        "capital_or_limit": "Valor de mercado de la cartera + 3% (máximo 600€)",
+        "waiting_period_days": null,
+        "conditions": [
+          "El capital de fallecimiento depende del valor de mercado de la cartera en el momento del fallecimiento",
+          "Se deducen los gastos de realización correspondientes"
+        ]
+      },
+      {
+        "name": "Rescate Total o Parcial",
+        "category": "basic",
+        "description": "El asegurado puede solicitar el rescate total o parcial del valor de mercado de las inversiones vinculadas al contrato. El importe del rescate se determina por el valor liquidativo de las participaciones en la fecha del rescate, menos los gastos de realización. El rescate total cancela el contrato, mientras que el parcial reduce el número de participaciones sin cancelar el contrato.",
+        "covered_events": [
+          "Solicitud de rescate por parte del asegurado"
+        ],
+        "benefits": [
+          "Obtención de un capital no garantizado basado en el valor de mercado de las inversiones",
+          "Flexibilidad para realizar rescates parciales sin cancelar el contrato"
+        ],
+        "capital_or_limit": "Valor de mercado de las inversiones vinculadas (menos gastos de realización)",
+        "waiting_period_days": null,
+        "conditions": [
+          "El importe del rescate depende del valor liquidativo de las participaciones en la fecha de solicitud",
+          "Pueden aplicarse costes de salida si se establecen en las condiciones particulares (actualmente no se aplican)",
+          "El rescate antes del horizonte temporal recomendado (5 años) aumenta el riesgo de pérdida de capital"
+        ]
+      },
+      {
+        "name": "Transformación en Renta Vitalicia",
+        "category": "basic",
+        "description": "El asegurado puede optar por transformar el capital rescatado en una renta vitalicia, siempre que se cumplan los requisitos legales y la edad de contratación mínima prevista. La renta vitalicia debe cumplir características específicas de consumo de capital para acceder a ventajas fiscales.",
+        "covered_events": [
+          "Solicitud de constitución de renta vitalicia por parte del asegurado"
+        ],
+        "benefits": [
+          "Obtención de una renta vitalicia garantizada",
+          "Exención de tributación del rendimiento acumulado hasta la constitución de la renta si se cumplen requisitos fiscales",
+          "Posibilidad de aplicar reducciones en el capital de fallecimiento según el año de constitución de la renta"
+        ],
+        "capital_or_limit": "Capital rescatado convertido en renta vitalicia",
+        "waiting_period_days": null,
+        "conditions": [
+          "Deben transcurrir más de 5 años desde la primera aportación para acceder a la exención fiscal",
+          "El capital de fallecimiento no puede exceder ciertos porcentajes del importe destinado a la renta (ej: 95% el primer año, 90% el segundo, etc.)",
+          "Límites de aportación anual (8.000€) y acumulada (240.000€) para PIAS"
+        ]
+      },
+      {
+        "name": "Inversión Socialmente Responsable",
+        "category": "included_service",
+        "description": "VidaCaixa incorpora criterios ASG (Ambientales, Sociales y de Gobernanza) en el 100% de los activos gestionados de las carteras Destino PIAS, alineados con su compromiso de inversión responsable y transparente.",
+        "covered_events": [],
+        "benefits": [
+          "Inversión en activos que incorporan factores de sostenibilidad",
+          "Transparencia y buen gobierno en la gestión de inversiones",
+          "Máxima puntuación en los Principios de Inversión Responsable de Naciones Unidas (PRI)"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "Los criterios ASG se aplican al 100% de los activos gestionados",
+          "La estrategia de inversión está alineada con los valores corporativos de calidad, confianza y compromiso social"
+        ]
+      }
+    ],
+    "exclusions": [
+      {
+        "description": "No se garantiza interés o rentabilidad mínima alguna en las inversiones vinculadas al contrato.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "El asegurado asume el riesgo de pérdida de capital si realiza el rescate antes del horizonte temporal recomendado (5 años) o si la evolución del mercado es desfavorable.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "No existe garantía de que el valor de rescate o el capital de fallecimiento sea igual o superior a las primas aportadas.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "En caso de que el valor de las participaciones sea insuficiente para cubrir la prima de la cobertura de fallecimiento o los gastos del seguro, VidaCaixa podrá proceder a la cancelación automática del contrato.",
+        "category": "Específica a cobertura de fallecimiento",
+        "legal_reference": null
+      },
+      {
+        "description": "No se aplican programas de compensación o garantía para seguros más allá del proceso de liquidación del Consorcio de Compensación de Seguros.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "El producto no cubre pérdidas derivadas de la insolvencia de VidaCaixa, aunque la entidad está sujeta a normativa de solvencia nacional y europea.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "No se garantiza la liquidez de las inversiones vinculadas, pudiendo existir restricciones en la venta de activos en determinados mercados.",
+        "category": "Riesgo de liquidez",
+        "legal_reference": null
+      },
+      {
+        "description": "El riesgo de mercado, crédito, país y derivados no está cubierto por el seguro y debe ser asumido por el tomador.",
+        "category": "Riesgos de inversión",
+        "legal_reference": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "coverage_name": "Cobertura de Fallecimiento",
+        "limit_type": "maximum_amount",
+        "limit_value": "Valor de mercado de la cartera + 3% (máximo 600€)",
+        "conditions": "El capital adicional del 3% está limitado a 600€"
+      },
+      {
+        "coverage_name": "Aportaciones",
+        "limit_type": "annual_maximum",
+        "limit_value": "8.000€ anuales",
+        "conditions": "Límite legal para PIAS. Se aplica al conjunto de PIAS contratados por el cliente"
+      },
+      {
+        "coverage_name": "Aportaciones",
+        "limit_type": "cumulative_maximum",
+        "limit_value": "240.000€ acumulados",
+        "conditions": "Límite legal para PIAS. Se aplica al conjunto de PIAS contratados por el cliente"
+      },
+      {
+        "coverage_name": "Capital de Fallecimiento en Renta Vitalicia",
+        "limit_type": "percentage_restriction",
+        "limit_value": "95% el primer año, 90% el segundo, 85% el tercero, ..., 50% a partir del décimo año",
+        "conditions": "Para acceder a la exención fiscal del rendimiento acumulado, el capital de fallecimiento no puede exceder los porcentajes indicados del importe destinado a la constitución de la renta"
+      },
+      {
+        "coverage_name": "Comisión de Gestión de Cartera",
+        "limit_type": "annual_maximum",
+        "limit_value": "1,67%",
+        "conditions": "Comisión anual aplicada diariamente sobre el valor liquidativo de las participaciones"
+      },
+      {
+        "coverage_name": "Prima de Riesgo de Fallecimiento",
+        "limit_type": "variable_percentage",
+        "limit_value": "Hasta 3% anual",
+        "conditions": "Deducida periódicamente mediante la venta de participaciones para cubrir el capital adicional de fallecimiento"
+      },
+      {
+        "coverage_name": "Comisión de Entrada",
+        "limit_type": "potential_maximum",
+        "limit_value": "3% sobre cada prima aportada",
+        "conditions": "Actualmente no se aplica, pero VidaCaixa podría imponerla en cualquier momento"
+      },
+      {
+        "coverage_name": "Comisión de Salida",
+        "limit_type": "potential_maximum",
+        "limit_value": "3% sobre el valor de las participaciones rescatadas",
+        "conditions": "Actualmente no se aplica, pero VidaCaixa podría imponerla en cualquier momento"
+      },
+      {
+        "coverage_name": "Exposición a Renta Variable",
+        "limit_type": "maximum_percentage",
+        "limit_value": "30% en el horizonte temporal (2030, 2040 o 2050)",
+        "conditions": "La exposición a renta variable se reduce progresivamente para disminuir la volatilidad de la cartera"
+      },
+      {
+        "coverage_name": "Calidad Crediticia en Renta Fija",
+        "limit_type": "minimum_credit_rating",
+        "limit_value": "No inferior a BBB-",
+        "conditions": "No se invertirá más del 50% de la cartera en activos con calidad crediticia inferior a BBB-"
+      }
+    ],
+    "obligations": {
+      "general_obligations": [
+        "Declarar de forma veraz y completa la información requerida al contratar el seguro",
+        "Cumplir con los límites legales de aportación anual (8.000€) y acumulada (240.000€) para PIAS",
+        "Asumir los riesgos de inversión vinculados al contrato",
+        "Realizar aportaciones únicas (mínimo 500€), extraordinarias (mínimo 20€) o periódicas (mínimo 20€)",
+        "Notificar cualquier cambio en la situación personal o financiera que pueda afectar al contrato",
+        "Cumplir con las obligaciones fiscales derivadas del producto (ej: declarar el valor de rescate en el Impuesto sobre el Patrimonio)"
+      ],
+      "claim_notification_deadline_days": null,
+      "claim_obligations": [
+        "Notificar el fallecimiento del asegurado a VidaCaixa en la fecha de notificación para el pago del capital de fallecimiento",
+        "Presentar la documentación requerida para el pago de prestaciones (ej: certificado de defunción, documentación fiscal)",
+        "En caso de rescate, solicitar el pago con la antelación necesaria para cumplir con los plazos de liquidación",
+        "Para la constitución de renta vitalicia, cumplir con los requisitos legales y fiscales establecidos"
+      ]
+    },
+    "contract_terms": {
+      "duration": "Vitalicio (sin fecha de vencimiento), con horizonte temporal para la cartera vinculada (2030, 2040 o 2050)",
+      "renewal_type": "automatic",
+      "cancellation_notice_days_policyholder": null,
+      "cancellation_notice_days_insurer": null,
+      "termination_causes": [
+        "Cancelación automática por insuficiencia de valor de participaciones para cubrir la prima de riesgo de fallecimiento o gastos del seguro",
+        "Rescate total del contrato",
+        "Fallecimiento del asegurado (pago del capital de fallecimiento)",
+        "Incumplimiento de obligaciones fiscales o legales por parte del tomador",
+        "Decisión del asegurado de cancelar el contrato"
+      ],
+      "payment_method": "Prima única, extraordinarias o periódicas (según modalidad contratada)",
+      "payment_frequency": [
+        "única",
+        "extraordinaria",
+        "periódica"
+      ]
+    },
+    "pricing": {
+      "base_premium": null,
+      "copay_info": null,
+      "pricing_factors": [
+        "Estrategia de inversión dinámica y diversificada (renta fija, renta variable, alternativos)",
+        "Horizonte temporal de la cartera (2030, 2040 o 2050)",
+        "Comisión de gestión de cartera (1,67% anual)",
+        "Prima de riesgo de fallecimiento (hasta 3% anual, variable según edad y capital asegurado)",
+        "Costes de operación (compra/venta de inversiones subyacentes)",
+        "Posibles comisiones de entrada o salida (actualmente no aplicadas, pero con límite del 3%)",
+        "Rentabilidad histórica de la cartera (no garantizada)",
+        "Volatilidad del mercado y evolución de los activos"
+      ],
+      "discounts": [
+        "No se aplican comisiones de entrada en la actualidad",
+        "No se aplican comisiones de salida en la actualidad",
+        "Posibles reducciones en la prima de riesgo de fallecimiento según la evolución del mercado y la cartera"
+      ]
+    },
+    "geographic_coverage": {
+      "primary_territory": "España",
+      "worldwide_coverage": null,
+      "special_conditions_abroad": "No se aplican condiciones especiales para cobertura en el extranjero, ya que el producto está diseñado para operar en España y su fiscalidad está regulada por la normativa española."
+    },
+    "source_documents": [
+      {
+        "filename": "cabk_destino_pias_2030_ficha.md",
+        "document_type": "brochure",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "cabk_destino_pias_2040_ficha.md",
+        "document_type": "brochure",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "cabk_destino_pias_2050_ficha.md",
+        "document_type": "brochure",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_AFI0000000000000000015001_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_AFI0000000000000000016001_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_AFI0000000000000000017001_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      }
+    ]
+  }
+}

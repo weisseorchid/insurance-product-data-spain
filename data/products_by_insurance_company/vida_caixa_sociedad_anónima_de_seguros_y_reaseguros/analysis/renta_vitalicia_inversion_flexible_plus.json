@@ -1,0 +1,294 @@
+{
+  "product_id": "urn:C0611-08",
+  "company_key": "C0611",
+  "product_name": "renta_vitalicia_inversion_flexible_plus",
+  "branches": [
+    "00"
+  ],
+  "source_url": "https://www.caixabank.es/particular/ahorro/renta-vitalicia.html",
+  "document_references": [],
+  "analysis_path": null,
+  "fetched_at": null,
+  "metadata": {
+    "analyzed_at": "2026-11-30T09:23:13.606317+00:00",
+    "analyzer_version": "1.0.0",
+    "quality_flags": {
+      "has_known_quality_issues": false,
+      "untrusted": false,
+      "incomplete_inputs": false
+    },
+    "analysis_provenance": {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "schema_version": "1.0",
+      "input_hash": "f0b007ffdaeea1fec216c36fd24bfe87a58410ee48137323d2d1c519674c0cc7",
+      "markdown_hashes": {
+        "FICHA_TAV0000000000000000323007_ES_001_M.md": "c36f3f822c0ede4e223417c38f5f52ffdd75f0a14615e041615e66842ac1c921",
+        "FICHA_TAV0000000000000000323012_ES_001_M.md": "42c0c277e3d4d6912c9a05af476c128840442e67a487bd0bf2094d2d85b6774a",
+        "FICHA_TAV0000000000000000323013_ES_001_M.md": "21f1c8267bd3cff027790751ec37ca15fdaa41c56924448cf456e63ee9555109",
+        "FICHA_TAV0000000000000000323107_ES_001_M.md": "039abfeb77977c9a579b8c26858969a7859b8a08d7300d85db9ab5b9c9753eef",
+        "FICHA_TAV0000000000000000323112_ES_001_M.md": "dc81777476d4e2e06d52e19ac69891e14a0a1f8e30c806eb881aed69e6ecac9c",
+        "FICHA_TAV0000000000000000323113_ES_001_M.md": "a98f8f42eba577b6bc906f8e7e3ea454d9b03dd45402cebc5d2fd122b07f3c2b"
+      },
+      "markdown_files": [
+        "FICHA_TAV0000000000000000323007_ES_001_M.md",
+        "FICHA_TAV0000000000000000323012_ES_001_M.md",
+        "FICHA_TAV0000000000000000323013_ES_001_M.md",
+        "FICHA_TAV0000000000000000323107_ES_001_M.md",
+        "FICHA_TAV0000000000000000323112_ES_001_M.md",
+        "FICHA_TAV0000000000000000323113_ES_001_M.md"
+      ]
+    }
+  },
+  "analysis": {
+    "product_summary": {
+      "product_type": "Seguro de vida ahorro modalidad renta vitalicia",
+      "target_audience": "Clientes entre 57 y 79 años, que históricamente hayan destinado parte de sus ahorros a activos de renta variable y desean complementar sus ingresos con una renta mensual asegurada de por vida",
+      "description_es": "Seguro por el que a cambio de una prima única, VidaCaixa se compromete a pagarle una renta mensual asegurada de por vida (vitalicia), para la cual se prevé, durante un periodo determinado de tiempo, un crecimiento anual no asegurado vinculado al Índice de Precios al Consumo (IPC), y un capital de fallecimiento no garantizado. El importe de la prima se distribuye en dos carteras de referencia con distintas políticas de inversión: Cartera Renta Fija (70% de la prima, +/-5%) y Cartera Gestionada (30% de la prima, +/-5%). El titular podrá renunciar al crecimiento anual de la renta desde la contratación del seguro y tendrá la potestad para que estos se rehabiliten en los términos indicados en el contrato. La rentabilidad en caso de rescate o fallecimiento depende íntegramente del valor de la inversión vinculada sin que se garantice interés o rentabilidad mínima alguna.",
+      "description_en": "Life savings insurance in the form of a lifetime annuity. In exchange for a single premium, VidaCaixa commits to paying a monthly annuity for life, with a non-guaranteed annual growth linked to the Consumer Price Index (CPI) for a certain period, and a non-guaranteed death capital. The premium is distributed between two reference portfolios with different investment policies: Fixed Income Portfolio (70% of the premium, +/-5%) and Managed Portfolio (30% of the premium, +/-5%). The policyholder may waive the annual growth of the annuity from the time of contracting and may have the option to reinstate it under the terms specified in the contract. The return in case of surrender or death depends entirely on the value of the linked investment without any guaranteed minimum interest or return.",
+      "key_benefits": [
+        "Renta mensual vitalicia garantizada de por vida",
+        "Posibilidad de crecimiento anual no asegurado vinculado al IPC (renunciable)",
+        "Capital de fallecimiento no garantizado",
+        "Flexibilidad en la distribución de la prima entre dos carteras de inversión",
+        "Posibilidad de rescate total o parcial tras 6 meses desde la contratación",
+        "Sin fecha de vencimiento (producto vitalicio)"
+      ],
+      "insurance_company": "VIDA-CAIXA, SOCIEDAD ANÓNIMA DE SEGUROS Y REASEGUROS",
+      "administrative_code": "00"
+    },
+    "coverages": [
+      {
+        "name": "Renta vitalicia garantizada",
+        "category": "basic",
+        "description": "Pago de una renta mensual asegurada de por vida al titular del seguro. El importe de la renta se calcula en función de la prima única pagada y se distribuye entre las dos carteras de inversión. El titular puede renunciar al crecimiento anual no asegurado vinculado al IPC en cualquier momento desde la contratación.",
+        "covered_events": [
+          "Supervivencia del asegurado"
+        ],
+        "benefits": [
+          "Pago de renta mensual vitalicia garantizada",
+          "Posibilidad de renunciar al crecimiento anual no asegurado vinculado al IPC"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "La prima única se distribuye entre las carteras Renta Fija (70% +/-5%) y Gestionada (30% +/-5%)",
+          "El crecimiento anual no asegurado vinculado al IPC es temporal y renunciable"
+        ]
+      },
+      {
+        "name": "Capital de fallecimiento no garantizado",
+        "category": "basic",
+        "description": "Capital que se prevé para los beneficiarios en caso de fallecimiento del asegurado, cuyo importe se determina a partir de las participaciones de cada cartera asignadas al contrato en la fecha de notificación del fallecimiento, valoradas al día siguiente hábil. El resultado se incrementa en el importe adicional fijado en el contrato.",
+        "covered_events": [
+          "Fallecimiento del asegurado"
+        ],
+        "benefits": [
+          "Pago de capital a los beneficiarios en caso de fallecimiento"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "El capital no está garantizado y depende del valor de las carteras en el momento del fallecimiento",
+          "El importe se calcula a partir de las participaciones asignadas en las carteras"
+        ]
+      },
+      {
+        "name": "Rescate total",
+        "category": "basic",
+        "description": "Posibilidad de cancelar anticipadamente el seguro mediante el rescate total, cuyo importe estará en función del valor de las carteras vinculadas. El rescate total produce la cancelación del contrato a todos los efectos y se obtiene un capital que puede ser mayor, igual o inferior a la prima e incluso pudiendo llegar a ser cero.",
+        "covered_events": [
+          "Solicitud de rescate total por parte del titular"
+        ],
+        "benefits": [
+          "Obtención de un capital en función del valor de las carteras vinculadas",
+          "Cancelación del contrato"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": 180,
+        "conditions": [
+          "El importe del rescate se determina a partir de las participaciones asignadas en las carteras",
+          "El contrato se cancela a todos los efectos"
+        ]
+      },
+      {
+        "name": "Rescate parcial",
+        "category": "basic",
+        "description": "Posibilidad de solicitar el rescate parcial transcurridos seis meses desde la contratación. El importe del valor de rescate se determina a partir de las participaciones asignadas en las carteras al contrato. Si el rescate es parcial, el contrato no queda extinguido pero sí se produce una reducción en las coberturas y el valor del mismo.",
+        "covered_events": [
+          "Solicitud de rescate parcial por parte del titular"
+        ],
+        "benefits": [
+          "Obtención de un capital parcial en función del valor de las carteras vinculadas",
+          "Mantenimiento del contrato con reducción de coberturas"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": 180,
+        "conditions": [
+          "El importe del rescate se determina a partir de las participaciones asignadas en las carteras",
+          "El contrato no se cancela pero se reduce su valor y coberturas"
+        ]
+      }
+    ],
+    "exclusions": [
+      {
+        "description": "No existen programas de compensación o garantía para seguros más allá del proceso de liquidación realizado por el Consorcio de Compensación de Seguros.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "No se garantiza interés o rentabilidad mínima alguna en la inversión vinculada, pudiendo minorarse a medida que se abone e incremente la renta.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "No se garantiza el capital de fallecimiento, siendo su importe no garantizado y dependiente del valor de las carteras en el momento del fallecimiento.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Riesgo de mercado: fluctuaciones en el valor de los activos de inversión que pueden afectar negativamente a la rentabilidad y al valor de rescate.",
+        "category": "Riesgos de inversión",
+        "legal_reference": null
+      },
+      {
+        "description": "Riesgo de crédito: posibilidad de que el emisor de los activos no pueda hacer frente al pago.",
+        "category": "Riesgos de inversión",
+        "legal_reference": null
+      },
+      {
+        "description": "Riesgo país: vinculado a la solvencia del país emisor de los activos.",
+        "category": "Riesgos de inversión",
+        "legal_reference": null
+      },
+      {
+        "description": "Riesgo de liquidez: posibilidad de que las inversiones no puedan convertirse fácilmente en efectivo.",
+        "category": "Riesgos de inversión",
+        "legal_reference": null
+      },
+      {
+        "description": "Riesgo por inversión en instrumentos financieros derivados: posibilidad de correlación imperfecta entre el movimiento del valor de los contratos de derivados y los elementos objeto de cobertura.",
+        "category": "Riesgos de inversión",
+        "legal_reference": null
+      },
+      {
+        "description": "Riesgo de tipo de interés: fluctuaciones en los tipos de interés que pueden afectar al valor de los activos de renta fija.",
+        "category": "Riesgos de inversión",
+        "legal_reference": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "coverage_name": "Renta vitalicia garantizada",
+        "limit_type": "periodo_tenencia_recomendado",
+        "limit_value": "Vitalicio (basado en esperanza de vida)",
+        "conditions": "El periodo de tenencia recomendado varía según la edad del asegurado: 22 años (70 años), 35 años (57 años), 17 años (75 años)."
+      },
+      {
+        "coverage_name": "Rescate total",
+        "limit_type": "valor_rescate",
+        "limit_value": "Puede ser mayor, igual o inferior a la prima, e incluso cero",
+        "conditions": "El importe depende del valor de las carteras vinculadas en el momento del rescate."
+      },
+      {
+        "coverage_name": "Capital de fallecimiento no garantizado",
+        "limit_type": "capital_no_garantizado",
+        "limit_value": "Depende del valor de las carteras en el momento del fallecimiento",
+        "conditions": "El capital se calcula a partir de las participaciones asignadas en las carteras valoradas al día siguiente hábil del fallecimiento."
+      },
+      {
+        "coverage_name": "Cartera Renta Fija",
+        "limit_type": "distribucion_prima",
+        "limit_value": "70% de la prima (+/-5%)",
+        "conditions": "Compuesta principalmente por activos de renta fija (obligaciones, bonos, pagarés, etc.)."
+      },
+      {
+        "coverage_name": "Cartera Gestionada",
+        "limit_type": "distribucion_prima",
+        "limit_value": "30% de la prima (+/-5%)",
+        "conditions": "Puede llegar a invertir hasta el 100% en activos de renta variable, con posibilidad de invertir en activos de renta fija, alternativos, estructurados, fondos de inversión o ETFs."
+      }
+    ],
+    "obligations": {
+      "general_obligations": [
+        "Pagar la prima única en el momento de la contratación",
+        "Comprender y aceptar los riesgos asociados a la inversión vinculada",
+        "Notificar cualquier cambio en la situación personal o financiera que pueda afectar al contrato",
+        "Cumplir con los requisitos de edad y perfil de inversor para la contratación del producto"
+      ],
+      "claim_notification_deadline_days": null,
+      "claim_obligations": [
+        "Presentar reclamaciones ante el Servicio de Atención al Cliente de CaixaBank antes de acudir a la vía judicial",
+        "Acreditar la presentación de reclamación previa ante el Servicio de Atención al Cliente para tramitar reclamaciones ante el Servicio de Reclamaciones de la DGSFP",
+        "Presentar reclamaciones en el plazo de dos meses desde la presentación inicial ante el Servicio de Atención al Cliente si no ha sido resuelta"
+      ]
+    },
+    "contract_terms": {
+      "duration": "Vitalicio (sin fecha de vencimiento)",
+      "renewal_type": "No aplicable (producto vitalicio)",
+      "cancellation_notice_days_policyholder": null,
+      "cancellation_notice_days_insurer": null,
+      "termination_causes": [
+        "Fallecimiento del asegurado",
+        "Rescate total por parte del titular",
+        "Incumplimiento de obligaciones por parte del tomador",
+        "Disolución o liquidación de la aseguradora"
+      ],
+      "payment_method": "Prima única",
+      "payment_frequency": [
+        "única"
+      ]
+    },
+    "pricing": {
+      "base_premium": null,
+      "copay_info": null,
+      "pricing_factors": [
+        "Edad del asegurado",
+        "Importe de la prima única",
+        "Distribución entre carteras de inversión",
+        "Periodo de tenencia recomendado",
+        "Escenarios de mercado (moderado, favorable, desfavorable, tensión)"
+      ],
+      "discounts": [
+        "Posibilidad de renunciar al crecimiento anual no asegurado vinculado al IPC para reducir costes"
+      ]
+    },
+    "geographic_coverage": {
+      "primary_territory": "España",
+      "worldwide_coverage": null,
+      "special_conditions_abroad": null
+    },
+    "source_documents": [
+      {
+        "filename": "FICHA_TAV0000000000000000323007_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000323012_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000323013_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000323107_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000323112_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_TAV0000000000000000323113_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      }
+    ]
+  }
+}

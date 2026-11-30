@@ -1,0 +1,586 @@
+[
+  {
+    "fetched_at": "2026-11-30T09:19:42.112786+00:00",
+    "version": "1.0",
+    "company_key": "C0611",
+    "status": "Active",
+    "products": [
+      {
+        "product_id": "urn:C0611-01",
+        "company_key": "C0611",
+        "product_name": "cabk_destino_pias",
+        "branches": [
+          "00"
+        ],
+        "document_references": [
+          {
+            "filename": "FICHA_AFI0000000000000000017001_ES_001_M.pdf",
+            "pdf_sha256": "70ecb6820b4ac44dffa1797e15986f25bd5dff9fef1d31fa8fa1588f9229efdf",
+            "markdown_sha256": "d712a1990ce28223893b87a7dea4368d31fca49232f51c85701c0c1a35cb6915",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_AFI0000000000000000016001_ES_001_M.pdf",
+            "pdf_sha256": "c82b2fdb1291828927a678573185b797b84f057acc82747f5e3f760a5cfce666",
+            "markdown_sha256": "8f084ae0931554dcf5512f480e96648000bd54bbc8e9ac747a9f909652d17e9f",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_AFI0000000000000000015001_ES_001_M.pdf",
+            "pdf_sha256": "cd6236560899c130db5423dfeef07d5f4fbc3774fdf1fea848310fa00d1a2c7b",
+            "markdown_sha256": "358fa3b9359a464f94ff0e11f9b9764bb938265a67f3089db9f2569a9df76ed4",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "cabk_destino_pias_2030_ficha.pdf",
+            "pdf_sha256": "52dcb9e404a7516fd35ac0e65a17f53466c73e31cdd99b7ff650fdf3888e8923",
+            "markdown_sha256": "e4ee0e51b09f02997725b50e06ed256ee7bcaaf3333574a45c57534fb8958c05",
+            "doc_type": "folleto"
+          },
+          {
+            "filename": "cabk_destino_pias_2040_ficha.pdf",
+            "pdf_sha256": "16c25889c241d124ec2e8eab65c9e7b49d6210a2bd4921bc1d3c79e44f0dbff9",
+            "markdown_sha256": "1e8abfcf3fcc004ccc201880bc2635ef9b0f1eefae12ae042af6c3c47492f369",
+            "doc_type": "folleto"
+          },
+          {
+            "filename": "cabk_destino_pias_2050_ficha.pdf",
+            "pdf_sha256": "64440456e36761565aa0f5dd6ab59ba555f5ac6c62817d7194d5beccf29098bd",
+            "markdown_sha256": "5241adf4f6394f498e71e4c012e8792c03e5cd138f7846951a89e00c597be653",
+            "doc_type": "folleto"
+          }
+        ],
+        "fetched_at": "2026-11-30T09:16:40.721200+00:00",
+        "source_url": "https://www.vidacaixa.es/atencion-al-cliente/informacion-previa-a-la-contratacion",
+        "analysis_path": "analysis/cabk_destino_pias.json"
+      },
+      {
+        "product_id": "urn:C0611-02",
+        "company_key": "C0611",
+        "product_name": "cabk_destino_unit_linked",
+        "branches": [
+          "00"
+        ],
+        "document_references": [
+          {
+            "filename": "FICHA_AFI0000000000000000158000_ES_001_M.pdf",
+            "pdf_sha256": "67e71f4904a1afa9fa9f4e2ad8cfdb79a70c4779b7f84946c24c27734b4df41e",
+            "markdown_sha256": "1f46e83421d3a32fdb9b078193df4756d4483be6e07f6d0861c90768c65f0ef6",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_AFI0000000000000000159000_ES_001_M.pdf",
+            "pdf_sha256": "af7fb915e847566ab77f45fe3471584135475db23e92e2477360b0df69f90109",
+            "markdown_sha256": "c7c3ff27a56bcfa00b913408547e7645d6a757691e7c56b3738594e87f4fbb40",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_AFI0000000000000000160000_ES_001_M.pdf",
+            "pdf_sha256": "3d1abd430e455478285869f257f24d44531b30ee9b8c3656001a3e39db4955b7",
+            "markdown_sha256": "ae2d1d5d7fe05959ab67ed97c5cead9df2d890d21c91776716314d07d47746a4",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_AFI0000000000000000161000_ES_001_M.pdf",
+            "pdf_sha256": "50f073c27887fd46da94e547949f1ff1b7fef4b4b17bf7e6e6e5a64629a673b5",
+            "markdown_sha256": "f7de07fe0491baa76c54dfd6fc3a1194ceb4eb01df8b827680c9ead5150971b7",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_AFI0000000000000000162000_ES_001_M.pdf",
+            "pdf_sha256": "b747015659bac04dcb644dcb125c9aeaafc832ef42e5a9017b16f98ed8b939b9",
+            "markdown_sha256": "f1e2e6b6e55f12730ab215d52f3e474d36aa196a122988f3c005de114c5cd3be",
+            "doc_type": "kid"
+          }
+        ],
+        "fetched_at": "2026-11-30T09:16:55.222485+00:00",
+        "source_url": "https://www.caixabank.es/particular/seguros/mybox-jubilacion.html",
+        "analysis_path": "analysis/cabk_destino_unit_linked.json"
+      },
+      {
+        "product_id": "urn:C0611-03",
+        "company_key": "C0611",
+        "product_name": "valor_futuro_10_unit_linked",
+        "branches": [
+          "00"
+        ],
+        "document_references": [
+          {
+            "filename": "FICHA_AFI0000000000000000165000_ES_001_M.pdf",
+            "pdf_sha256": "b11f2b88328ced6ac7f95ab5797c398b1c04d8d1fc323268d3c30568533a2221",
+            "markdown_sha256": "e4203c662b07ca56b370bfdac4e5b7de98bb5d1086db220cbc5e3a7b47cd9e55",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "valor_futuro_10_ficha_inversion.pdf",
+            "pdf_sha256": "6134ef97c8aa698ee496616d98f45e2ba8f5992b2c631483fc24d3ff816959e3",
+            "markdown_sha256": "7b4c81e80562f53996383acfad86414020c67929517d07d3893f861ae8d68b18",
+            "doc_type": "folleto"
+          },
+          {
+            "filename": "valor_futuro_10_ficha_patrimonio.pdf",
+            "pdf_sha256": "82d01c7793db13e154f06a7bf3e82984c032917ed987abdd19d1ecb279cd4553",
+            "markdown_sha256": "d31f8ae67013047a2dacb8a31d36b42aa296fcbf9c2f7c5c81a8c11da848635e",
+            "doc_type": "folleto"
+          },
+          {
+            "filename": "valor_futuro_10_ficha_tranquilidad.pdf",
+            "pdf_sha256": "580d16077e17a3a60ced3a00854f1ef91e22a2865dcee760cb4973c8f8fb6641",
+            "markdown_sha256": "8d642ff69453c58b1abb50e890dae23a2c25696f3d2a973ccf03dba84691764d",
+            "doc_type": "folleto"
+          },
+          {
+            "filename": "AFI_165A_ES.pdf",
+            "pdf_sha256": "cabcc2b6ccaf459707d0ecd5c365efaa22234df85a1f33a2dd69125da632015a",
+            "markdown_sha256": "4b60c63b423b5df3a0265f7443d5b73c2825403af4d6a20f4613bfc13da12872",
+            "doc_type": "folleto"
+          },
+          {
+            "filename": "AFI_165B_ES.pdf",
+            "pdf_sha256": "a48753aa22bda58bd3236b6cec2c7ce41eb888f46f92709888710a74ab09cc7b",
+            "markdown_sha256": "7817375ef9e16d5ed942d61e7f22b228afaae48c0f33735f5ac4cb2858920e71",
+            "doc_type": "folleto"
+          },
+          {
+            "filename": "AFI_165C_ES.pdf",
+            "pdf_sha256": "9544d337d8c4de1bc994eea29adae4b6c4f08acd634487d270eeb8bc6b37009f",
+            "markdown_sha256": "27529e33fb07fcfa17dcf5238bf9c63fee1aa9e5441837a206cf100595fd9e8c",
+            "doc_type": "folleto"
+          }
+        ],
+        "fetched_at": "2026-11-30T09:19:42.112786+00:00",
+        "source_url": "https://www.caixabank.es/particular/seguros/valor-futuro-10-unit-linked.html",
+        "analysis_path": "analysis/valor_futuro_10_unit_linked.json"
+      },
+      {
+        "product_id": "urn:C0611-04",
+        "company_key": "C0611",
+        "product_name": "valor_activo_unit_linked",
+        "branches": [
+          "00"
+        ],
+        "document_references": [
+          {
+            "filename": "FICHA_AFI0000000000000000163000_ES_001_M.pdf",
+            "pdf_sha256": "260e450519054381a9bd66688de991bf322d5c1724e47e7ff320fab937c131bf",
+            "markdown_sha256": "51c34685f3efd8a28084576b51a9e2f091c3c3cc61f46a81f00b4a0a210ef526",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_AFI0000000000000000164000_ES_001_M.pdf",
+            "pdf_sha256": "bad878b803493eae187b4f379f1dccd39ab17203398bd3e57e0cbc34c2484d89",
+            "markdown_sha256": "668c30c0890bece4ddae103495379ab497b9912c8c082457e48226a2a7ed20fe",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "valor_activo_ficha_tranquilidad.pdf",
+            "pdf_sha256": "16f45eb77312559b569490518a1012c1efedd302e077b37129f170c0f67c954c",
+            "markdown_sha256": "86a35825a84faae253cb3efdddace33c897a87209f785fe9a09db3436dc555df",
+            "doc_type": "folleto"
+          },
+          {
+            "filename": "valor_activo_ficha_tranquilidad_premium.pdf",
+            "pdf_sha256": "a91cd407584722cb0efe31057b9750731b89ccf5cbec98ccfb7a78b68a744f16",
+            "markdown_sha256": "292afff60d4050a11f56d3e432e580115f811703f1fac21dd73503da0ea33db6",
+            "doc_type": "folleto"
+          },
+          {
+            "filename": "valor_activo_ficha_inversion.pdf",
+            "pdf_sha256": "f8caf04b0e3ae9f1bc9a2cfcb1ceeaacb0aaac1de918aa1b0c13ac6ce20ea690",
+            "markdown_sha256": "3dad8bc1d8e28299c1374f86b9ab15fe6e484c3d0893a6175da509e96d570f94",
+            "doc_type": "folleto"
+          },
+          {
+            "filename": "valor_activo_ficha_inversion_premium.pdf",
+            "pdf_sha256": "d4877bf763b3033e7c882b87b0fbaa6d4981b0ad36865b444e31cedced69c046",
+            "markdown_sha256": "e93e547481b7a1374981a9f1bfce5de321152102cdf6ca396ce034231c42168e",
+            "doc_type": "folleto"
+          },
+          {
+            "filename": "valor_activo_ficha_patrimonio.pdf",
+            "pdf_sha256": "173c6d77685a8783332d0bc5aa37a7b785a3b13b4e228a6489980ddbc6db475d",
+            "markdown_sha256": "581f756257f0f01cbc4f0631583e210d4afaa2cc3a3251ae6cbb63c9991dc332",
+            "doc_type": "folleto"
+          },
+          {
+            "filename": "valor_activo_ficha_patrimonio_premium.pdf",
+            "pdf_sha256": "a4d9f453f5b0734718073298ce29fb324b2c4da6658c8053ebac7642719b1cf0",
+            "markdown_sha256": "ea7233b9b5a9405106899b566b9a5866fc3993d0721998cd5fbc0ebed1f82a50",
+            "doc_type": "folleto"
+          }
+        ],
+        "fetched_at": "2026-11-30T09:19:25.695755+00:00",
+        "source_url": "https://www.caixabank.es/particular/seguros/valor-activo-unit-linked.html",
+        "analysis_path": "analysis/valor_activo_unit_linked.json"
+      },
+      {
+        "product_id": "urn:C0611-05",
+        "company_key": "C0611",
+        "product_name": "generacion_futuro_unit_linked",
+        "branches": [
+          "00"
+        ],
+        "document_references": [
+          {
+            "filename": "FICHA_AFI0000000000000000167000_ES_001_M.pdf",
+            "pdf_sha256": "80a1ca2ef43f02c22dc43de1d096c586729f4ba0069cca35ba4183d5e3ae666b",
+            "markdown_sha256": "7e2fb8dd37816c7651e7b03e11ed7db00b5576aee7af3ed8ee979ff3205e7de3",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_AFI0000000000000000166000_ES_001_M.pdf",
+            "pdf_sha256": "883766d83946c2911b6dae7eb520eb18936e6a2c629fb9d7316bcedb757db66d",
+            "markdown_sha256": "c6f78b031281ca92f2c5be8ac5a3f2d5c9c050a410a9e56f10bd17d3fb05ef64",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "generacion_futuro_ficha_tranquilidad.pdf",
+            "pdf_sha256": "d137ac11582cd08c0748265bb5f876f969c6bfd1bfaa3f902f1179aaac02bd38",
+            "markdown_sha256": "269724d1775c73e4da1b8564acb273c35c8d086df51ecf86abb25eb82f972b1a",
+            "doc_type": "folleto"
+          },
+          {
+            "filename": "generacion_futuro_ficha_patrimonio.pdf",
+            "pdf_sha256": "19531c6925376e2cfb3efea8b96c6cd106a7c00753a03ee91a96660ce59b40a2",
+            "markdown_sha256": "8357a64accf356785ffbe7a5548cf57299cec3bc79416af3f223decd0631b76e",
+            "doc_type": "folleto"
+          },
+          {
+            "filename": "generacion_futuro_ficha_patrimonio_growth.pdf",
+            "pdf_sha256": "f7f08e5545d36325fd85b47bce67e7b3c0fb4d34dc96b4a589c7f456a98b4e6d",
+            "markdown_sha256": "344d2752f94bbf8844b9ea5c40f683a952d2c5d7e7747096d0ee8657d37d4dc1",
+            "doc_type": "folleto"
+          },
+          {
+            "filename": "generacion_futuro_ficha_inversion.pdf",
+            "pdf_sha256": "f6236cc2edf6b8e295bdeea2f9bf3b26eaf69cfa01f7961e71bf454e81975ad9",
+            "markdown_sha256": "019f1d7ce3d0b8c01c6f5c75307b3fc55645cca6725b9de214db0f264e2a088e",
+            "doc_type": "folleto"
+          },
+          {
+            "filename": "generacion_futuro_ficha_inversion_growth.pdf",
+            "pdf_sha256": "1195a92cf5f9ad8e357a289c642cfafd12c87a9ddcad24c32f3caf1942c0b7a4",
+            "markdown_sha256": "b5d71c3ec55c2c572b0eb15894cd2e3302958abd4454f9131c1c909169dfd384",
+            "doc_type": "folleto"
+          }
+        ],
+        "fetched_at": "2026-11-30T09:17:13.791969+00:00",
+        "source_url": "https://www.caixabank.es/particular/seguros/generacion-futuro-unit-linked.html",
+        "analysis_path": "analysis/generacion_futuro_unit_linked.json"
+      },
+      {
+        "product_id": "urn:C0611-06",
+        "company_key": "C0611",
+        "product_name": "renta_vitalicia_tranquilidad",
+        "branches": [
+          "00"
+        ],
+        "document_references": [
+          {
+            "filename": "FICHA_TAV0000000000000000187002_ES_001_M.pdf",
+            "pdf_sha256": "2a4ecb108781fdcb5f397e3b188c7db055443d232f6cb759b45cc5f70ef43ba0",
+            "markdown_sha256": "1e9a00b47dd7a289fa4ff9de8f19ca4306a464ad02450f4628b7b000edf203e6",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000187001_ES_001_M.pdf",
+            "pdf_sha256": "6d709938b689b8dfdd20b46b527dd7784c1887bcd2a8a0152160a344e0bdbe1f",
+            "markdown_sha256": "1e9a00b47dd7a289fa4ff9de8f19ca4306a464ad02450f4628b7b000edf203e6",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000187003_ES_001_M.pdf",
+            "pdf_sha256": "49aa96c535ec2570b5e3b2ab1996716a50fe98538ca4ec4bc302033212bed709",
+            "markdown_sha256": "1e9a00b47dd7a289fa4ff9de8f19ca4306a464ad02450f4628b7b000edf203e6",
+            "doc_type": "kid"
+          }
+        ],
+        "fetched_at": "2026-11-30T09:19:04.104605+00:00",
+        "source_url": "https://www.caixabank.es/particular/ahorro/renta-vitalicia.html",
+        "analysis_path": "analysis/renta_vitalicia_tranquilidad.json"
+      },
+      {
+        "product_id": "urn:C0611-07",
+        "company_key": "C0611",
+        "product_name": "renta_vitalicia_tranquilidad_flexible",
+        "branches": [
+          "00"
+        ],
+        "document_references": [
+          {
+            "filename": "FICHA_TAV0000000000000000199012_ES_001_M.pdf",
+            "pdf_sha256": "885bf158422bf1460c128ccad70637149daeaafdfdfb210a8030e9f8044b9343",
+            "markdown_sha256": "8d62e117a3e2c12b47cae6156f08639721d4b991ca71a99972b03f99afd88087",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000199011_ES_001_M.pdf",
+            "pdf_sha256": "551600fe04bc66fa67ed5b423cecbb1f81639d43dca69c284f073b18b03cc405",
+            "markdown_sha256": "c939c3d017f24fca96dfcb6d17a91638fa6572a5e7f4ffeab0291c2bb3bdfa2d",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000199013_ES_001_M.pdf",
+            "pdf_sha256": "607f08076ffad1338ca08e1bb5fffc4c39f0a7152eb1a9076e8f42f0dcbf3bbe",
+            "markdown_sha256": "7d8166ecc2abce56b377064b93273d4bbfe7042d13e654b5834b243ba70d3f1d",
+            "doc_type": "kid"
+          }
+        ],
+        "fetched_at": "2026-11-30T09:18:55.612511+00:00",
+        "source_url": "https://www.caixabank.es/particular/ahorro/renta-vitalicia.html",
+        "analysis_path": "analysis/renta_vitalicia_tranquilidad_flexible.json"
+      },
+      {
+        "product_id": "urn:C0611-08",
+        "company_key": "C0611",
+        "product_name": "renta_vitalicia_inversion_flexible_plus",
+        "branches": [
+          "00"
+        ],
+        "document_references": [
+          {
+            "filename": "FICHA_TAV0000000000000000323012_ES_001_M.pdf",
+            "pdf_sha256": "3cd5313b55e301b8340fdc028562a8136c98b90c58cf81182c126e44d3bc62ae",
+            "markdown_sha256": "42c0c277e3d4d6912c9a05af476c128840442e67a487bd0bf2094d2d85b6774a",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000323112_ES_001_M.pdf",
+            "pdf_sha256": "1ae90279cd35fb6ccb4c31a122892b9881c41699d3ff5232021b6cb2933a01f8",
+            "markdown_sha256": "dc81777476d4e2e06d52e19ac69891e14a0a1f8e30c806eb881aed69e6ecac9c",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000323007_ES_001_M.pdf",
+            "pdf_sha256": "8b8c18b1adf25b396a2584d812ada55851f0476cb5a660a01e1e19e3bae1ecd2",
+            "markdown_sha256": "c36f3f822c0ede4e223417c38f5f52ffdd75f0a14615e041615e66842ac1c921",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000323107_ES_001_M.pdf",
+            "pdf_sha256": "71473450d443593159e5133ef0a04ba881af1bb11430b90e1204549d1a186463",
+            "markdown_sha256": "039abfeb77977c9a579b8c26858969a7859b8a08d7300d85db9ab5b9c9753eef",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000323013_ES_001_M.pdf",
+            "pdf_sha256": "07a55824a482dcf95d03b16b6c48d04bd9661f353ef8027434d4119eee2121f5",
+            "markdown_sha256": "21f1c8267bd3cff027790751ec37ca15fdaa41c56924448cf456e63ee9555109",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000323113_ES_001_M.pdf",
+            "pdf_sha256": "4ea8bde94215726e008caa0a8f5dbb653fd53ea8032c0d5ee78d9fb50360ee8f",
+            "markdown_sha256": "a98f8f42eba577b6bc906f8e7e3ea454d9b03dd45402cebc5d2fd122b07f3c2b",
+            "doc_type": "kid"
+          }
+        ],
+        "fetched_at": "2026-11-30T09:18:13.704932+00:00",
+        "source_url": "https://www.caixabank.es/particular/ahorro/renta-vitalicia.html",
+        "analysis_path": "analysis/renta_vitalicia_inversion_flexible_plus.json"
+      },
+      {
+        "product_id": "urn:C0611-09",
+        "company_key": "C0611",
+        "product_name": "renta_vitalicia_capital_decreciente_reinversion",
+        "branches": [
+          "00"
+        ],
+        "document_references": [
+          {
+            "filename": "FICHA_TAV0000000000000000391001_ES_001_M.pdf",
+            "pdf_sha256": "656aee8b5589aa310cd4e1d1b3097b2cd8a7caf4be00feed1a7c02e8e4bcab96",
+            "markdown_sha256": "321b0675617fc4a55e7854c5cb7948f33ef816ffb30d33e22f21e0c7ea36ff14",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000391002_ES_001_M.pdf",
+            "pdf_sha256": "83cfd75e7cb7e5b61e0d933f773ec646dbd2727a66c34da6a9ec9377106c8893",
+            "markdown_sha256": "82ae565f9f20f992f937bf795bfe9115516b85b08babcba0c674eff9fa0457ea",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000391003_ES_001_M.pdf",
+            "pdf_sha256": "6def04b8b9abaee03098cf796fa3b49e1be6cb111cc343e32dfb73d273a860e2",
+            "markdown_sha256": "742b2058bb59e324655beaca54b804d929b0cc8b4d0f2492348d49da217b3bff",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000391004_ES_001_M.pdf",
+            "pdf_sha256": "04f873d8406a335a8798f8c0100aa7575440dd42841b88c3667d061dac8fdf9d",
+            "markdown_sha256": "fb65547f2f014cf7c7e4ae0c64b7a25d7c4d01a1450e5d15fc2ab9440eabdb55",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000391005_ES_001_M.pdf",
+            "pdf_sha256": "220fc42eb861a70c8a1d436538e6b64372a77c95df626097bdf9f4ec342cb497",
+            "markdown_sha256": "393ec7dcffa203153116659689bee1889930417ec6b5b26d6c43d78c564095ca",
+            "doc_type": "kid"
+          }
+        ],
+        "fetched_at": "2026-11-30T09:17:28.272265+00:00",
+        "source_url": "https://www.caixabank.es/particular/ahorro/renta-vitalicia.html",
+        "analysis_path": "analysis/renta_vitalicia_capital_decreciente_reinversion.json"
+      },
+      {
+        "product_id": "urn:C0611-10",
+        "company_key": "C0611",
+        "product_name": "renta_vitalicia_capital_reservado_flexible",
+        "branches": [
+          "00"
+        ],
+        "document_references": [
+          {
+            "filename": "FICHA_TAV0000000000000000318702_ES_001_M.pdf",
+            "pdf_sha256": "180a84d638192e3fc89884f7e3e4bf48e6d7d504f5b6007ea3801c1259ff44c9",
+            "markdown_sha256": "be7d822f9cc03f60c84f8d92ac22d98e1687d8bad6469e3a20b87837d2d82644",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000318703_ES_001_M.pdf",
+            "pdf_sha256": "7939065c88eb5355a345b0531b36bedadf025f329a6fb62e9361966aed2ca072",
+            "markdown_sha256": "5f9a65f073d461936cb679229fb136a6f8ea718515dc76b6770306bda514d1ab",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000318704_ES_001_M.pdf",
+            "pdf_sha256": "0480f0b016f6a7eff32ccf596f3a2e8141540224b7bd73065700a06fc0beb071",
+            "markdown_sha256": "14dae7655ac198f7cdc740bfed2bfcefe2ee45dabde08d8c90b4a461d1fb7728",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000318705_ES_001_M.pdf",
+            "pdf_sha256": "c00dd111c491f078a4aeb77470b16e01e9fd8db5ce22e41a904a18fbbc728251",
+            "markdown_sha256": "3d13edba1113a74eeef493e16500f6c501360adfa0431fa4daf1d765faf0ff6c",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000318706_ES_001_M.pdf",
+            "pdf_sha256": "37a09cf9cdf5e07d6ca72b721280421cfbe0f973f3dd5ddfc7b5639fd11c16e5",
+            "markdown_sha256": "85f278479899aa13f495dc5e7ecfadb74f8b8974def109d0372a5c9c5166d567",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000318707_ES_001_M.pdf",
+            "pdf_sha256": "ec3146b2d464ae41359a2d23524d204b872990a2e321dbfefe1c8c60cfdff3a1",
+            "markdown_sha256": "c3b882e0309be5ab7f57af86256c0dee59b085c690a2af3253d59c9338b95c60",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000318708_ES_001_M.pdf",
+            "pdf_sha256": "77457abe7b37fb00664fa0b545f6cc0274dcd481ef6c74f8ba87723913e542be",
+            "markdown_sha256": "83610e18e258c972d695eca5447f95ff4108b9288a1bb882af0b5e8adb111348",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000318709_ES_001_M.pdf",
+            "pdf_sha256": "e9ee536bb4ed26be0139e47770a95f0bfa8b9341e31692a2adeebb9dce859372",
+            "markdown_sha256": "703023cd3f81ae967c8a648034d6bf10f45d513c410a18eccd8df4b702e773c0",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000318710_ES_001_M.pdf",
+            "pdf_sha256": "714a44b280c18f9ca668785898d86127ab490dc9b6014231f65c5f06531c8a49",
+            "markdown_sha256": "2232590ffae223118cdc7e1a03a1424a3712f263dcf481375a7b9c455ebcd778",
+            "doc_type": "kid"
+          }
+        ],
+        "fetched_at": "2026-11-30T09:17:55.191565+00:00",
+        "source_url": "https://www.caixabank.es/particular/ahorro/renta-vitalicia.html",
+        "analysis_path": "analysis/renta_vitalicia_capital_reservado_flexible.json"
+      },
+      {
+        "product_id": "urn:C0611-11",
+        "company_key": "C0611",
+        "product_name": "renta_pias_inversion_flexible_plus",
+        "branches": [
+          "00"
+        ],
+        "document_references": [
+          {
+            "filename": "FICHA_TAV0000000000000000324008_ES_001_M.pdf",
+            "pdf_sha256": "437713bfdd4c0e0045f83a9e0e903833be95af445f92074a01a72bf876deeb00",
+            "markdown_sha256": "983ffdeb3763deb8c725dd6dbd25b2db6e1120cdd71474ed23cb14e414efa7fc",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000324108_ES_001_M.pdf",
+            "pdf_sha256": "0c988fe0eb2fe3470261c345453c535a6200b3506d8d656f148b4cc3671b58a1",
+            "markdown_sha256": "8ec92ce71bac9f10e516ce5af58984388669771db51b104272c92ffe16ccec3e",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000324003_ES_001_M.pdf",
+            "pdf_sha256": "0b7b9647a7831800a7d4a68ec4737877595d9d5d3f608571d335d1b85c2a9ce6",
+            "markdown_sha256": "ab9c2cb19443025ac7bd8fd4e45fc09255d338ebaa71711067d8dc5d35abbbc9",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000324103_ES_001_M.pdf",
+            "pdf_sha256": "9d8e898f1e8f1b45ba7bdee5e34755c1a4a5d3a113e2ca4a19f02dec2b33ac71",
+            "markdown_sha256": "94996b3485d3c195984fdfd4571eed970e6542cb6e311f526d2153a43b4b6a6c",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000324009_ES_001_M.pdf",
+            "pdf_sha256": "341fabe9660cf40c288e1404daae045ff5dd7f8867a20bca2e74a09e1903fd83",
+            "markdown_sha256": "585b133713f746ac53f18818b4021e823a45a57221bd291ab08446b41c2b1cf7",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000324109_ES_001_M.pdf",
+            "pdf_sha256": "31701abe3a8c518fc8c980e51a9f423e24a69e7027908cc795e27f201ce87914",
+            "markdown_sha256": "efdf222c95dfd58adfa3020080614abc190a1f54f34fda1860a146120bf22f45",
+            "doc_type": "kid"
+          }
+        ],
+        "fetched_at": "2026-11-30T09:18:46.616716+00:00",
+        "source_url": "https://www.caixabank.es/particular/ahorro/renta-vitalicia.html",
+        "analysis_path": "analysis/renta_pias_inversion_flexible_plus.json"
+      },
+      {
+        "product_id": "urn:C0611-12",
+        "company_key": "C0611",
+        "product_name": "renta_pias_capital_decreciente",
+        "branches": [
+          "00"
+        ],
+        "document_references": [
+          {
+            "filename": "FICHA_TAV0000000000000000392001_ES_001_M.pdf",
+            "pdf_sha256": "a6fe6e5827f932b2f03d738ddd956ff0101258ce6989054ff83fece5ad6513e3",
+            "markdown_sha256": "7fa5ced7a66cfea1be309831a921eb9ea5a19667b98a72d90acfbb526cf685f0",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000392002_ES_001_M.pdf",
+            "pdf_sha256": "efdd88f271b4c20c678d3e51ea9bd972dfeb3fe8175551e69b5a634eb898f34f",
+            "markdown_sha256": "f50183a531e413e9121685d22cb99b885c763d6139f1cbfcabd4b9fac29decb4",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000392003_ES_001_M.pdf",
+            "pdf_sha256": "2a07cbb95269be4ce1c6c489f951111b0e0116d161a64b601721383b81114655",
+            "markdown_sha256": "4f6d79ca688a6975268ba96534678cd09c32bc19739ec6ed54defaadbfe4637f",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000392004_ES_001_M.pdf",
+            "pdf_sha256": "1eebad484317195211c1807434eed6401475988094d1de4814744cebeae14004",
+            "markdown_sha256": "205b3edc9f0f9fd5198e3699a34b6baa4eaf5768b9f58a25a89bee2a57559dfb",
+            "doc_type": "kid"
+          },
+          {
+            "filename": "FICHA_TAV0000000000000000392005_ES_001_M.pdf",
+            "pdf_sha256": "95bd9628fca1833404312533213bf5928bb3995b339df16551e524e072f45730",
+            "markdown_sha256": "93ea306a0ba4d33a0d1bbaf3005f983a9551d41fbd6355c351305acad6db9105",
+            "doc_type": "kid"
+          }
+        ],
+        "fetched_at": "2026-11-30T09:18:28.035378+00:00",
+        "source_url": "https://www.caixabank.es/particular/ahorro/renta-vitalicia.html",
+        "analysis_path": "analysis/renta_pias_capital_decreciente.json"
+      }
+    ]
+  }
+]

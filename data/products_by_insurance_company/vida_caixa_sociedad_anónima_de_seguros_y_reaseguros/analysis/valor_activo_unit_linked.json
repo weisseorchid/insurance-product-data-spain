@@ -1,0 +1,337 @@
+{
+  "product_id": "urn:C0611-04",
+  "company_key": "C0611",
+  "product_name": "valor_activo_unit_linked",
+  "branches": [
+    "00"
+  ],
+  "source_url": "https://www.caixabank.es/particular/seguros/valor-activo-unit-linked.html",
+  "document_references": [],
+  "analysis_path": null,
+  "fetched_at": null,
+  "metadata": {
+    "analyzed_at": "2026-11-30T09:26:21.642960+00:00",
+    "analyzer_version": "1.0.0",
+    "quality_flags": {
+      "has_known_quality_issues": false,
+      "untrusted": false,
+      "incomplete_inputs": false
+    },
+    "analysis_provenance": {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "schema_version": "1.0",
+      "input_hash": "f8b82fa97c300b1083bb9b93d41732aa444ab3cee059af5794b58444e796d726",
+      "markdown_hashes": {
+        "valor_activo_ficha_inversion.md": "3dad8bc1d8e28299c1374f86b9ab15fe6e484c3d0893a6175da509e96d570f94",
+        "valor_activo_ficha_inversion_premium.md": "e93e547481b7a1374981a9f1bfce5de321152102cdf6ca396ce034231c42168e",
+        "valor_activo_ficha_patrimonio.md": "581f756257f0f01cbc4f0631583e210d4afaa2cc3a3251ae6cbb63c9991dc332",
+        "valor_activo_ficha_patrimonio_premium.md": "ea7233b9b5a9405106899b566b9a5866fc3993d0721998cd5fbc0ebed1f82a50",
+        "valor_activo_ficha_tranquilidad.md": "86a35825a84faae253cb3efdddace33c897a87209f785fe9a09db3436dc555df",
+        "valor_activo_ficha_tranquilidad_premium.md": "292afff60d4050a11f56d3e432e580115f811703f1fac21dd73503da0ea33db6",
+        "FICHA_AFI0000000000000000163000_ES_001_M.md": "51c34685f3efd8a28084576b51a9e2f091c3c3cc61f46a81f00b4a0a210ef526",
+        "FICHA_AFI0000000000000000164000_ES_001_M.md": "668c30c0890bece4ddae103495379ab497b9912c8c082457e48226a2a7ed20fe"
+      },
+      "markdown_files": [
+        "valor_activo_ficha_inversion.md",
+        "valor_activo_ficha_inversion_premium.md",
+        "valor_activo_ficha_patrimonio.md",
+        "valor_activo_ficha_patrimonio_premium.md",
+        "valor_activo_ficha_tranquilidad.md",
+        "valor_activo_ficha_tranquilidad_premium.md",
+        "FICHA_AFI0000000000000000163000_ES_001_M.md",
+        "FICHA_AFI0000000000000000164000_ES_001_M.md"
+      ]
+    }
+  },
+  "analysis": {
+    "product_summary": {
+      "product_type": "Seguro de Vida Unit Linked",
+      "target_audience": "Clientes desde 18 hasta 89 años (especialmente diseñados para 66-89 años) que deseen planificar la transmisión del patrimonio a sus beneficiarios y rentabilizarlo mediante carteras de inversión.",
+      "description_es": "Producto asegurador Unit Linked que combina un seguro de vida con inversión en carteras diversificadas. Permite a los clientes seleccionar entre tres carteras de inversión (Tranquilidad, Patrimonio e Inversión) según su perfil de riesgo, con el objetivo de transmitir patrimonio a sus beneficiarios y rentabilizarlo. El capital de fallecimiento está garantizado durante un periodo máximo de 10 años o hasta cumplir 95 años, según la edad del contratante. No se garantiza rentabilidad mínima, por lo que el titular asume el riesgo de la inversión. El producto permite rescates totales o parciales en cualquier momento sin penalización, aunque el importe del rescate no está garantizado y depende del valor de mercado de la cartera vinculada. Incluye ventajas fiscales como reducciones en el Impuesto de Sucesiones para los beneficiarios.",
+      "description_en": "Unit Linked life insurance product that combines life insurance with investment in diversified portfolios. It allows customers to choose between three investment portfolios (Tranquility, Heritage, and Investment) based on their risk profile, with the aim of transmitting assets to their beneficiaries and generating returns. The death benefit is guaranteed for a maximum period of 10 years or until the policyholder reaches 95 years of age, depending on the age at the time of contracting. No minimum return is guaranteed, so the policyholder assumes the investment risk. The product allows for full or partial redemptions at any time without penalty, although the redemption amount is not guaranteed and depends on the market value of the linked portfolio. It includes tax advantages such as reductions in the Inheritance Tax for beneficiaries.",
+      "key_benefits": [
+        "Transmisión patrimonial a beneficiarios con capital garantizado durante 10 años (o hasta 95 años según edad del contratante)",
+        "Flexibilidad para elegir entre 3 carteras de inversión según perfil de riesgo (Tranquilidad, Patrimonio, Inversión)",
+        "Posibilidad de rescate total o parcial en cualquier momento sin penalización",
+        "Ventajas fiscales: reducciones en el Impuesto de Sucesiones para beneficiarios",
+        "Inversión socialmente responsable (criterios ASG aplicados al 100% de los activos)",
+        "Sin garantía de rentabilidad mínima, asumiendo el cliente el riesgo de la inversión",
+        "Posibilidad de cambios de cartera durante la vigencia del seguro sin impacto fiscal"
+      ],
+      "insurance_company": "VIDA-CAIXA, SOCIEDAD ANÓNIMA DE SEGUROS Y REASEGUROS",
+      "administrative_code": "G0021"
+    },
+    "coverages": [
+      {
+        "name": "Capital de Fallecimiento Garantizado",
+        "category": "basic",
+        "description": "Cobertura básica que garantiza un capital mínimo a los beneficiarios en caso de fallecimiento del asegurado. Durante los 10 primeros años (o hasta cumplir 95 años si el contratante tiene 85 años o más al contratar), el capital garantizado será el mayor importe entre: a) el valor de mercado de la inversión vinculada más un 1% adicional (con un máximo de 100€), o b) la prima vigente no rescatada más un 1% adicional (con un máximo de 100€). Fuera del periodo de garantía, el capital corresponderá al valor de mercado de la inversión vinculada más un 1% adicional (con un máximo de 100€).",
+        "covered_events": [
+          "Fallecimiento del asegurado"
+        ],
+        "benefits": [
+          "Pago de un capital a los beneficiarios designados",
+          "Capital garantizado durante 10 años (o hasta 95 años según edad del contratante)"
+        ],
+        "capital_or_limit": "Mínimo garantizado: mayor entre valor de mercado +1% (máx. 100€) o prima vigente no rescatada +1% (máx. 100€) durante el periodo de garantía. Fuera del periodo de garantía: valor de mercado +1% (máx. 100€).",
+        "waiting_period_days": null,
+        "conditions": [
+          "El capital garantizado durante el periodo de garantía no puede superar el valor de mercado de la inversión vinculada más 100€",
+          "El periodo de garantía es de 10 años desde la contratación o hasta que el asegurado cumpla 95 años, lo que ocurra primero",
+          "Si el asegurado contrata con 85 años o más, el periodo de garantía se extiende hasta que cumpla 95 años"
+        ]
+      },
+      {
+        "name": "Rescate Total o Parcial",
+        "category": "basic",
+        "description": "Cobertura básica que permite al asegurado rescatar total o parcialmente el valor de la inversión vinculada en cualquier momento sin penalización. El importe del rescate no está garantizado y corresponde al valor de mercado de la cartera de inversión en el momento del rescate. En caso de rescate parcial, se reduce el valor del seguro y del capital de fallecimiento garantizado.",
+        "covered_events": [
+          "Solicitud de rescate por parte del asegurado"
+        ],
+        "benefits": [
+          "Disponibilidad inmediata de fondos (total o parcial)",
+          "Sin penalización por rescate"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "No se permite contratar el mismo producto o uno de idéntica naturaleza hasta que hayan transcurrido 3 meses desde la fecha del rescate",
+          "El importe del rescate parcial reduce el valor del seguro y del capital de fallecimiento garantizado",
+          "El valor del rescate depende del valor de mercado de la cartera de inversión en el momento de la solicitud"
+        ]
+      },
+      {
+        "name": "Cambio de Carteras de Inversión",
+        "category": "included_service",
+        "description": "Servicio incluido que permite al asegurado cambiar entre las carteras de inversión disponibles (Tranquilidad, Patrimonio, Inversión) durante la vigencia del seguro. Los cambios deben realizarse por la totalidad del saldo y no afectan a la garantía del capital de fallecimiento durante el periodo de garantía. La política de costes aplicable será la correspondiente a la nueva cartera seleccionada.",
+        "covered_events": [
+          "Solicitud de cambio de cartera por parte del asegurado"
+        ],
+        "benefits": [
+          "Flexibilidad para adaptar la inversión a cambios en el perfil de riesgo o necesidades del asegurado",
+          "Sin impacto fiscal por cambios de cartera"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "El cambio debe realizarse por la totalidad del saldo de la inversión",
+          "No afecta a la garantía del capital de fallecimiento durante el periodo de garantía",
+          "La política de costes aplicable cambia según la nueva cartera seleccionada"
+        ]
+      },
+      {
+        "name": "Inversión Socialmente Responsable (Criterios ASG)",
+        "category": "included_service",
+        "description": "Servicio incluido que aplica criterios ambientales, sociales y de buen gobierno (ASG) en el 100% de los activos gestionados. VidaCaixa ha obtenido la máxima puntuación en los Principios de Inversión Responsable de Naciones Unidas (PRI) en materia de sostenibilidad.",
+        "covered_events": [],
+        "benefits": [
+          "Inversión alineada con criterios de sostenibilidad y responsabilidad social",
+          "Transparencia y buen gobierno en la gestión de activos"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "Los criterios ASG se aplican al 100% de los activos gestionados",
+          "La empresa ha obtenido la máxima puntuación en los PRI de la ONU"
+        ]
+      }
+    ],
+    "exclusions": [
+      {
+        "description": "No se garantiza ningún interés o rentabilidad mínima sobre la inversión vinculada. El titular asume el riesgo de la inversión.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "El capital de fallecimiento garantizado no puede superar el valor de mercado de la inversión vinculada más 100€ durante el periodo de garantía.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "No se permite realizar aportaciones periódicas ni extraordinarias al producto. Solo se aceptan primas únicas.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "El importe máximo global de aportaciones por NIF y año natural es de 1.000.000€.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "El valor de las participaciones asignadas al contrato no puede ser inferior a 100€. En caso contrario, VidaCaixa podrá proceder a la cancelación automática del contrato.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "No se incluyen coberturas para riesgos de mercado, crédito, país, liquidez o derivados, ya que el titular asume el riesgo de la inversión.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "No se garantiza la cobertura en caso de que VidaCaixa no pueda pagar debido a situaciones de impago o insolvencia, aunque el producto está sujeto a la normativa de Solvencia II.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "No se aplican reducciones fiscales en el Impuesto de Sucesiones si el beneficiario no cumple con los requisitos legales o si la legislación vigente no lo permite.",
+        "category": "Fiscal",
+        "legal_reference": null
+      },
+      {
+        "description": "En caso de rescate, el rendimiento generado hasta ese momento se considera rendimiento del capital mobiliario y está sujeto a retención a cuenta del IRPF. No se puede minorar toda la prima única satisfecha en el cálculo del rendimiento fiscal en algunos territorios, lo que puede resultar en un rendimiento fiscal superior.",
+        "category": "Fiscal",
+        "legal_reference": null
+      },
+      {
+        "description": "Si el valor de mercado de la inversión vinculada es inferior a la prima pagada en el momento del rescate, el rendimiento fiscal puede ser negativo o nulo.",
+        "category": "Fiscal",
+        "legal_reference": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "coverage_name": "Capital de Fallecimiento Garantizado",
+        "limit_type": "maximum_amount",
+        "limit_value": "100€ (adicional al valor de mercado o prima vigente)",
+        "conditions": "El capital garantizado durante el periodo de garantía no puede superar el valor de mercado de la inversión vinculada más 100€, o la prima vigente no rescatada más 100€, lo que sea mayor."
+      },
+      {
+        "coverage_name": "Capital de Fallecimiento Garantizado",
+        "limit_type": "time_period",
+        "limit_value": "10 años (o hasta cumplir 95 años según edad del contratante)",
+        "conditions": "El periodo de garantía es de 10 años desde la contratación o hasta que el asegurado cumpla 95 años, lo que ocurra primero."
+      },
+      {
+        "coverage_name": "Rescate Total o Parcial",
+        "limit_type": "time_restriction_after_rescue",
+        "limit_value": "3 meses",
+        "conditions": "No se permite contratar el mismo producto o uno de idéntica naturaleza hasta que hayan transcurrido 3 meses desde la fecha del rescate."
+      },
+      {
+        "coverage_name": "Aportaciones",
+        "limit_type": "maximum_global_contribution",
+        "limit_value": "1.000.000€ por NIF y año natural",
+        "conditions": "El importe máximo global de aportaciones por NIF y año natural es de 1.000.000€."
+      },
+      {
+        "coverage_name": "Valor Mínimo de Participaciones",
+        "limit_type": "minimum_value",
+        "limit_value": "100€",
+        "conditions": "El valor de las participaciones asignadas al contrato no puede ser inferior a 100€. En caso contrario, VidaCaixa podrá proceder a la cancelación automática del contrato."
+      },
+      {
+        "coverage_name": "Comisiones de Gestión",
+        "limit_type": "maximum_annual_fee",
+        "limit_value": "Hasta 3% anual (incluye comisión de gestión de la cartera y prima de riesgo de fallecimiento)",
+        "conditions": "Las comisiones de gestión pueden incrementarse hasta un límite máximo del 3% anual."
+      },
+      {
+        "coverage_name": "Comisiones de Salida",
+        "limit_type": "maximum_exit_fee",
+        "limit_value": "3% sobre el valor de las participaciones rescatadas",
+        "conditions": "Actualmente no se aplican comisiones de salida, pero podrían imponerse en cualquier momento de vigencia del seguro."
+      },
+      {
+        "coverage_name": "Capital de Fallecimiento Garantizado",
+        "limit_type": "age_dependent_guarantee",
+        "limit_value": "Hasta 95 años si el contratante tiene 85 años o más al contratar",
+        "conditions": "Si el asegurado contrata con 85 años o más, el periodo de garantía se extiende hasta que cumpla 95 años."
+      }
+    ],
+    "obligations": {
+      "general_obligations": [
+        "Declarar el valor de rescate a 31 de diciembre si está obligado a liquidar el Impuesto sobre el Patrimonio",
+        "Comunicar cualquier cambio en la situación personal o patrimonial que pueda afectar al contrato",
+        "Designar beneficiarios en caso de fallecimiento",
+        "Realizar aportaciones únicas (no se permiten aportaciones periódicas ni extraordinarias)",
+        "Respetar el límite máximo global de aportaciones por NIF y año natural (1.000.000€)",
+        "Informarse sobre los riesgos y características del producto antes de contratar"
+      ],
+      "claim_notification_deadline_days": null,
+      "claim_obligations": [
+        "Notificar el fallecimiento del asegurado a VidaCaixa lo antes posible para iniciar el proceso de pago del capital garantizado",
+        "Presentar la documentación requerida por VidaCaixa para el pago del capital (certificado de defunción, identificación de beneficiarios, etc.)",
+        "En caso de rescate, solicitar el rescate mediante los canales establecidos por VidaCaixa y proporcionar la documentación necesaria"
+      ]
+    },
+    "contract_terms": {
+      "duration": "Vitalicio (sin fecha de vencimiento), con horizonte temporal recomendado de 10 años para la cartera vinculada",
+      "renewal_type": "automatic",
+      "cancellation_notice_days_policyholder": 30,
+      "cancellation_notice_days_insurer": null,
+      "termination_causes": [
+        "Cancelación automática si el valor de las participaciones es inferior a 100€",
+        "Cancelación por rescate total del producto",
+        "Cancelación por incumplimiento de obligaciones del asegurado (ej. superar el límite de aportaciones)",
+        "Cancelación por decisión del asegurado (rescate total)",
+        "Cancelación por decisión de VidaCaixa en caso de incumplimiento de la normativa de Solvencia II"
+      ],
+      "payment_method": "Prima única (no se permiten aportaciones periódicas)",
+      "payment_frequency": [
+        "única"
+      ]
+    },
+    "pricing": {
+      "base_premium": null,
+      "copay_info": null,
+      "pricing_factors": [
+        "Edad del asegurado (afecta al periodo de garantía del capital de fallecimiento)",
+        "Modalidad contratada (Estándar o Premium, que determina las comisiones de gestión)",
+        "Cartera de inversión seleccionada (Tranquilidad, Patrimonio o Inversión, con diferentes niveles de riesgo y comisiones)",
+        "Importe de la prima única (desde 5.000€ hasta 500.000€ según modalidad)",
+        "Valor de mercado de la cartera de inversión (afecta al valor del rescate y al capital de fallecimiento)"
+      ],
+      "discounts": [
+        "No se mencionan descuentos específicos en los documentos analizados"
+      ]
+    },
+    "geographic_coverage": {
+      "primary_territory": "España (y zona euro para inversiones en deuda pública)",
+      "worldwide_coverage": null,
+      "special_conditions_abroad": "No se detallan condiciones especiales para cobertura en el extranjero. El producto está diseñado para residentes en España y las inversiones se centran en activos de la zona euro."
+    },
+    "source_documents": [
+      {
+        "filename": "valor_activo_ficha_inversion.md",
+        "document_type": "brochure",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "valor_activo_ficha_inversion_premium.md",
+        "document_type": "brochure",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "valor_activo_ficha_patrimonio.md",
+        "document_type": "brochure",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "valor_activo_ficha_patrimonio_premium.md",
+        "document_type": "brochure",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "valor_activo_ficha_tranquilidad.md",
+        "document_type": "brochure",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "valor_activo_ficha_tranquilidad_premium.md",
+        "document_type": "brochure",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_AFI0000000000000000163000_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "FICHA_AFI0000000000000000164000_ES_001_M.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      }
+    ]
+  }
+}

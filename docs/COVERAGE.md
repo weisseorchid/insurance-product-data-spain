@@ -1,6 +1,6 @@
 # Coverage
 
-Snapshot of first-batch insurers currently in this repository: Nationale-Nederlanden (C0737), Mutua Madrileña (M0083), Mapfre España (C0058) and Mapfre Vida (C0511).
+Snapshot of first-batch insurers currently in this repository: Nationale-Nederlanden (C0737), Mutua Madrileña (M0083), Mapfre España (C0058), Mapfre Vida (C0511) and VidaCaixa (C0611).
 
 This document records what is in `data/` today, including known gaps and data-quality issues. It is not a completeness claim for the Spanish market.
 
@@ -70,5 +70,37 @@ Three analyses were reviewed against their source markdown:
 - **`seguro_v80`** (C0511, prior note only). Coherent term-life product: one coverage (death from any cause), standard exclusions, annual tacit renewal until age 57. Minor extraction nits: `administrative_code` is `C-0000` (should be C0511 / C-0511), and `cancellation_notice_days_*` looks like notice periods in months stored in a days field.
 - **`seguro_terceros`** (C0058, shared car CG + IPID + note). The IPID states that damage to the insured vehicle is not covered except for optional guarantees. The analysis nevertheless lists own-vehicle damage, theft, fire, glass, atmospheric phenomena and substitute vehicle among the 17 coverages — almost the same list as `seguro_terceros_ampliado` and `seguro_todo_riesgo`. Those products share `coche_cg_0900ab44c391e066`; the model appears to have promoted CG modules to included coverages. Treat the motor analyses as a first pass, not as a faithful product-to-product comparison.
 - **`pias_ahorro_inversion`** (C0511). Survival and death coverages, single-premium PIAS with extraordinary contributions, no partial surrenders, and tax/mobilisation rules match the prior note. Some contractual features (for example “no partial surrenders”) are listed under `exclusions`. The broken KID did not obviously contaminate the summary, which is grounded in the note.
+
+These quality observations are not recorded as `has_known_quality_issues` in the analysis files (the analyser left that flag `false`).
+
+
+## VidaCaixa (C0611)
+
+First batch, fetched on 30 November 2026 from the public [información previa a la contratación](https://www.vidacaixa.es/atencion-al-cliente/informacion-previa-a-la-contratacion) page (PRIIPs KIDs hosted on `www.caixabank.es/docs/kid/` and portfolio factsheets on `www.vidacaixa.es/documents/…`). Product pages on CaixaBank were used as `product_page_url` where they exist. All 70 listed documents were direct PDF URLs (`source.type=url`); all were retrieved as real `%PDF-` files. There were no fetch gaps and no bot-protection blocks.
+
+| Company | Products | Unique source docs | Fetched | Analyses |
+|---------|----------|--------------------|---------|----------|
+| VidaCaixa (C0611) | 12 | 70 | 70 | 12 of 12 |
+
+The 12 analyses were produced on 30 November 2026 with `--provider mistral` and `MISTRAL_MODEL=mistral-small-latest`. Three products (`valor_activo_unit_linked`, `generacion_futuro_unit_linked`, `renta_vitalicia_capital_reservado_flexible`) first hit a Mistral `429 Rate limit exceeded`; after a short wait they were retried with `--product` and succeeded on the first retry. Each analysis records provider and model under `metadata.analysis_provenance`. All 12 analyses validate against the product schema. Branch codes are `00` (life) throughout, which matches these savings, unit-linked and annuity products.
+
+Age-band KIDs and portfolio factsheets were grouped into one commercial product each. Vintage KIDs labelled “contratados hasta/entre…” were left out of this batch. The three current KIDs for Renta Vitalicia Tranquilidad (ages 60–64, 65–74 and 75–89) are distinct PDFs with identical extracted text; this is recorded in `data/quality/known_data_issues.jsonl` as a `duplicate_markdown_hash` (not a block page).
+
+VidaCaixa’s [aviso legal](https://www.vidacaixa.es/aviso-legal) and CaixaBank’s [aviso legal](https://www.caixabank.es/particular/general/avisolegal_es.html) prohibit reproduction, distribution, public communication and transformation of site content without prior express authorisation, and they restrict deep links to pages other than the homepage. Personal-use download is allowed if the files are not altered. `robots.txt` on both hosts allows this crawl (VidaCaixa has no `Disallow`; CaixaBank only disallows `*?loce=*`). The repository follows the same rule as for Mutua and Mapfre: documents are processed for analysis and comparison only; PDFs and markdown stay in the gitignored cache; git holds the source manifest, `documents.jsonl` provenance, analyses and metadata, including the public source URLs.
+
+### Known gaps (not in this batch)
+
+- **Life-risk products (MyBox Vida, Vida Familiar, SEVIAM, and the life leg of MyBox Jubilación).** Product pages say the nota informativa is available in a CaixaBank office or in the contract. No current IPID, general conditions or prior note is linked from the public pages. The precontractual page still offers a 2012 SEVIAM nota, which is stale relative to the product now sold. An unlinked MyBox Vida commercial sheet dated October 2024 is still reachable but was not used.
+- **CABK Ahorro Futuro, CABK Ahorro Garantizado and Renta Vitalicia Capital Cedido** are currently marketed, but no public KID (or equivalent) was found on the precontractual page.
+- **Pension plans** (CABK Destino individual plans, PPES ATA, EPSV) are out of scope: they are not insurance products. VidaCaixa’s DGSFP pension-manager code `G0021` appears in some factsheet footers and should not be confused with the insurer key `C0611`.
+- Documented but not featured on current retail hubs, and left out of this batch: CABK Ahorro Proyecto / Flexible, and older PIAS portfolio factsheets (Destino 2022, Selección, Oportunidad, Equilibrio, Crecimiento).
+
+### Spot-check notes (Mistral Small)
+
+Three analyses were reviewed against their source markdown:
+
+- **`cabk_destino_pias`.** Correctly described as a unit-linked PIAS in which the policyholder bears investment risk, with target-date portfolios 2030/2040/2050, death benefit equal to the market value plus 3% capped at €600, legal PIAS contribution limits of €8,000 a year and €240,000 in total, and surrender at market value with the option to convert into a life annuity. Some contractual features (surrender, ESG policy) are listed under `coverages`, and market risks under `exclusions`. `administrative_code` is `G0021` (VidaCaixa’s DGSFP code as pension-fund manager, taken from the factsheet footer) rather than `C-0611`.
+- **`renta_vitalicia_tranquilidad`.** Matches the KIDs: single-premium lifelong monthly annuity, death capital that decreases over time to a minimum of 16% of the premium, possible surrender below the premium paid, and no expiry date. `administrative_code` is `00` (the branch code) instead of `C-0611`.
+- **`valor_futuro_10_unit_linked`.** Coherent unit-linked retirement-savings product with the three portfolios (Tranquilidad, Patrimonio, Inversión), periodic contributions from €50 a month and a €10,000 annual cap, death and total permanent disability cover, a 1% supplement capped at €100, and penalty-free surrender at market value. The KID also says that if the contract is taken out from age 57 the minimum guaranteed capital runs until age 67; the analysis simplifies this to 66. Tax features are listed under `coverages`. `administrative_code` is `C0611` (the company key, missing the hyphen).
 
 These quality observations are not recorded as `has_known_quality_issues` in the analysis files (the analyser left that flag `false`).
