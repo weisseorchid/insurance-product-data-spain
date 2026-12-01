@@ -1,5 +1,5 @@
 {
-  "name": "@weisseorchid/insurance-product-data-spain",
+  "name": "@winzu/insurance-product-data-spain",
   "version": "0.1.0",
   "description": "Spanish insurance market data (companies, branches, and product analyses) for client-side rendering, with TypeScript types generated from the same Pydantic models as the Python package.",
   "type": "module",

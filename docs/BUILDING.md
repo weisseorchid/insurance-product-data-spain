@@ -254,9 +254,9 @@ uv run pytest -m 'not live' -v
 
 ## npm data package
 
-The TypeScript client package lives in `npm/` (not `packages/npm`): this
-repository is not a monorepo, so a top-level `npm/` directory is the simpler
-layout. Generated artefacts go to `npm/dist/`, which is gitignored; only the
+The TypeScript client package is `@winzu/insurance-product-data-spain` and lives
+in `npm/` (not `packages/npm`): this repository is not a monorepo, so a
+top-level `npm/` directory is the simpler layout. Generated artefacts go to `npm/dist/`, which is gitignored; only the
 package metadata, README, LICENSE, NOTICE and the helper source under `npm/src/`
 are committed. `package.json` limits `"files"` to `dist`.
 

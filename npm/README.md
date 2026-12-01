@@ -1,4 +1,4 @@
-# @weisseorchid/insurance-product-data-spain
+# @winzu/insurance-product-data-spain
 
 Spanish insurance market data for client-side rendering. The package ships
 compact JSON (companies, authorised branches, and product analyses) plus
@@ -11,7 +11,7 @@ CI; a later release workflow will publish it, and only with an explicit OK.
 ## Installation
 
 ```bash
-npm install @weisseorchid/insurance-product-data-spain
+npm install @winzu/insurance-product-data-spain
 ```
 
 The package is ESM-only (`"type": "module"`) and has no runtime dependencies.
@@ -22,26 +22,26 @@ Version numbers stay in lockstep with the Python package.
 ### Import JSON from a bundler
 
 ```ts
-import companies from "@weisseorchid/insurance-product-data-spain/companies.slim.json";
-import branches from "@weisseorchid/insurance-product-data-spain/branches.json";
-import type { InsuranceCompanySlim, InsuranceBranch } from "@weisseorchid/insurance-product-data-spain/types";
+import companies from "@winzu/insurance-product-data-spain/companies.slim.json";
+import branches from "@winzu/insurance-product-data-spain/branches.json";
+import type { InsuranceCompanySlim, InsuranceBranch } from "@winzu/insurance-product-data-spain/types";
 
 const madrid = companies.filter((company: InsuranceCompanySlim) => company.province === "Madrid");
 const life = (branches as InsuranceBranch[]).filter((branch) => branch.category === "life");
 ```
 
-The full company record is `@weisseorchid/insurance-product-data-spain/companies.json`.
+The full company record is `@winzu/insurance-product-data-spain/companies.json`.
 The full product catalogue (including analyses) is
-`@weisseorchid/insurance-product-data-spain/products.json`. To keep a homepage
+`@winzu/insurance-product-data-spain/products.json`. To keep a homepage
 light, prefer `companies.slim.json`, `branches.json`, and
 `products/index.json`, and lazy-load one company when the user opens a product
 page:
 
 ```ts
-import type { InsuranceProduct } from "@weisseorchid/insurance-product-data-spain/types";
+import type { InsuranceProduct } from "@winzu/insurance-product-data-spain/types";
 
 const products: InsuranceProduct[] = await import(
-  "@weisseorchid/insurance-product-data-spain/products/by-company/C0058.json"
+  "@winzu/insurance-product-data-spain/products/by-company/C0058.json"
 ).then((module) => module.default);
 ```
 
@@ -51,7 +51,7 @@ jsDelivr serves published npm packages. Replace `0.1.0` with the version you
 use (the same number as the Python package):
 
 ```ts
-const base = "https://cdn.jsdelivr.net/npm/@weisseorchid/insurance-product-data-spain@0.1.0/dist";
+const base = "https://cdn.jsdelivr.net/npm/@winzu/insurance-product-data-spain@0.1.0/dist";
 
 const slim = await fetch(`${base}/companies.slim.json`).then((response) => response.json());
 const mapfre = await fetch(`${base}/products/by-company/C0058.json`).then((response) => response.json());
@@ -65,7 +65,7 @@ entity counts and the git commit the payload was built from.
 The package root export is a small, dependency-free ESM helper:
 
 ```ts
-import { loadCompaniesSlim, getCompany, loadProductsByCompany } from "@weisseorchid/insurance-product-data-spain";
+import { loadCompaniesSlim, getCompany, loadProductsByCompany } from "@winzu/insurance-product-data-spain";
 
 // Browser: fetches from jsDelivr for this package version.
 const companies = await loadCompaniesSlim();
@@ -74,7 +74,7 @@ const products = await loadProductsByCompany("C0058");
 
 // Node, or a custom CDN / local path:
 await getCompany("C0058", {
-  baseUrl: "https://cdn.jsdelivr.net/npm/@weisseorchid/insurance-product-data-spain@0.1.0/dist",
+  baseUrl: "https://cdn.jsdelivr.net/npm/@winzu/insurance-product-data-spain@0.1.0/dist",
 });
 ```
 
@@ -83,7 +83,7 @@ A bundler can still import the JSON modules directly and skip the helper.
 
 ## Types
 
-Generated typings live at `@weisseorchid/insurance-product-data-spain/types`
+Generated typings live at `@winzu/insurance-product-data-spain/types`
 (`InsuranceCompanyDetails`, `InsuranceCompanySlim`, `InsuranceBranch`,
 `InsuranceProduct`, `ProductAnalysis`, `NpmManifest`, and the supporting
 models). They are produced from `model_json_schema()` on the Pydantic models,
