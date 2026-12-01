@@ -29,7 +29,7 @@ repos:
     hooks:
       - id: check-added-large-files
         args: ['--maxkb=1024', '--enforce-all']
-        exclude: ^data/.*\.jsonl$
+        exclude: ^(data/.*\.jsonl|uv\.lock)$
       - id: check-merge-conflict
       - id: check-yaml
       - id: check-toml

@@ -14,6 +14,24 @@ def get_runs_log_path() -> Path:
     return BASE_STORAGE_PATH / "runs.jsonl"
 
 
+def get_git_commit() -> str | None:
+    """Current ``git rev-parse HEAD``, or None outside a git checkout."""
+    try:
+        import subprocess
+
+        result = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        if result.returncode == 0:
+            return result.stdout.strip()
+    except Exception:
+        pass
+    return None
+
+
 def append_run_log(
     script: str,
     started_at: datetime,
@@ -40,21 +58,7 @@ def append_run_log(
     if finished_at is None:
         finished_at = datetime.now(timezone.utc)
 
-    # Get git commit if available
-    git_commit = None
-    try:
-        import subprocess
-
-        result = subprocess.run(
-            ["git", "rev-parse", "HEAD"],
-            capture_output=True,
-            text=True,
-            timeout=5,
-        )
-        if result.returncode == 0:
-            git_commit = result.stdout.strip()
-    except Exception:
-        pass
+    git_commit = get_git_commit()
 
     entry = {
         "script": script,

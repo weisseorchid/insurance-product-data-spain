@@ -16,6 +16,7 @@ from pydantic import ValidationError
 
 from insurance_product_data_sp.core.logging import logger
 from insurance_product_data_sp.schemas.insurance_product import ProductAnalysis
+from scripts import observability as obs
 
 load_dotenv()
 
@@ -55,6 +56,22 @@ Guidelines:
 9. Be thorough but accurate - only include information that is explicitly stated in the documents
 10. Set extraction_confidence based on how clearly the information was stated (1.0 = very clear, 0.5 = inferred, 0.0 = uncertain)
 """
+
+
+# User prompt skeleton. ``{context}`` and ``{documents}`` are the only placeholders; the template text is part of
+# the prompt hash (see scripts/utils/prompt_hash.py), so edit it deliberately.
+USER_PROMPT_TEMPLATE = """Analyze the following insurance policy documents and extract comprehensive information about the insurance product.
+Multiple documents are provided - combine information from all of them to create a complete analysis.
+{context}
+The following documents are provided:
+
+{documents}
+
+---
+
+Extract and combine information from ALL documents into a single comprehensive analysis.
+For each source document, classify its type and include it in the source_documents list.
+Aggregate coverages, exclusions, and limits from all documents, avoiding duplicates."""
 
 
 def _format_branches(product_context: dict) -> str:
@@ -102,19 +119,7 @@ Product context:
 - Company: {product_context.get("company", "Unknown")}
 """
 
-    user_prompt = f"""Analyze the following insurance policy documents and extract comprehensive information about the insurance product.
-Multiple documents are provided - combine information from all of them to create a complete analysis.
-{context_str}
-The following documents are provided:
-
-{combined_content}
-
----
-
-Extract and combine information from ALL documents into a single comprehensive analysis.
-For each source document, classify its type and include it in the source_documents list.
-Aggregate coverages, exclusions, and limits from all documents, avoiding duplicates."""
-    return user_prompt
+    return USER_PROMPT_TEMPLATE.format(context=context_str, documents=combined_content)
 
 
 class GeminiClient:
@@ -188,22 +193,35 @@ class GeminiClient:
             try:
                 logger.info(f"Attempt {attempt}/{self.max_retries} to analyze product")
 
-                response = self.client.models.generate_content(
+                with obs.span(
+                    "llm_attempt",
+                    type="llm",
                     model=self.model,
-                    contents=[user_prompt],
-                    config=types.GenerateContentConfig(
-                        system_instruction=SYSTEM_PROMPT,
-                        response_mime_type="application/json",
-                        response_schema=ProductAnalysis,
-                    ),
-                )
+                    provider="google_ai",
+                    input={"prompt_chars": len(user_prompt), "system_prompt_chars": len(SYSTEM_PROMPT)},
+                    metadata={"provider_name": self.provider, "attempt": attempt, "max_attempts": self.max_retries},
+                ) as llm_span:
+                    response = self.client.models.generate_content(
+                        model=self.model,
+                        contents=[user_prompt],
+                        config=types.GenerateContentConfig(
+                            system_instruction=SYSTEM_PROMPT,
+                            response_mime_type="application/json",
+                            response_schema=ProductAnalysis,
+                        ),
+                    )
+                    llm_span.update(
+                        usage=obs.usage_from_gemini(response),
+                        output={"response_chars": len(response.text) if isinstance(response.text, str) else 0},
+                    )
 
                 # Parse the JSON response into ProductAnalysis
                 if response.text is None:
                     raise ValueError("Gemini API returned None response text")
 
                 # Validate response with pydantic
-                analysis = ProductAnalysis.model_validate_json(response.text)
+                with obs.span("validate", metadata={"provider_name": self.provider, "attempt": attempt}):
+                    analysis = ProductAnalysis.model_validate_json(response.text)
                 logger.info(f"Successfully analyzed product on attempt {attempt}")
                 return analysis
 

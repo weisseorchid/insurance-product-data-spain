@@ -28,6 +28,7 @@ from pydantic import ValidationError
 
 from insurance_product_data_sp.core.logging import logger
 from insurance_product_data_sp.schemas.insurance_product import ProductAnalysis
+from scripts import observability as obs
 
 PROVIDER_CHOICES = ("auto", "gemini", "mistral")
 
@@ -160,6 +161,32 @@ class AnalysisRouter:
         document_names: dict[str, str] | None = None,
     ) -> RoutedAnalysis:
         """Try each provider in order; fall back only on retryable errors or invalid output."""
+        with obs.span(
+            "route",
+            input={"n_documents": len(markdown_paths)},
+            metadata={
+                "mode": self.mode,
+                "provider_order": [getattr(c, "provider", "gemini") for c in self.clients],
+                "disabled_providers": sorted(self._disabled),
+            },
+        ) as route:
+            routed = self._route(markdown_paths, product_context, document_names)
+            route.update(
+                output={
+                    "provider": routed.provider,
+                    "model": routed.model,
+                    "fallback_from": routed.fallback_from,
+                    "fallback_reason": routed.fallback_reason,
+                }
+            )
+            return routed
+
+    def _route(
+        self,
+        markdown_paths: list[str],
+        product_context: dict | None,
+        document_names: dict[str, str] | None,
+    ) -> RoutedAnalysis:
         fallback_from: str | None = None
         fallback_reason: str | None = None
         last_exc: BaseException | None = None

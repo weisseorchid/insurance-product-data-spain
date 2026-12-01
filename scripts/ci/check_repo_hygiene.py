@@ -33,6 +33,8 @@ LARGE_FILE_ALLOWLIST = {
     "data/insurance_companies.jsonl",
     "data/insurance_distributors.jsonl",
     "data/insurance_branches.jsonl",
+    # The optional `eval` extra (opik -> litellm) pulls in a wide dependency graph; the lock grew past 1 MB.
+    "uv.lock",
 }
 
 # Maximum file size for new files (1 MB)
