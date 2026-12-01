@@ -637,3 +637,86 @@ def test_failed_product_keeps_old_summary_entry_and_does_not_set_analysis_path(c
     products = _by_name(_index_products(company))
     assert products["hogar"]["analysis_path"] is None
     assert products["auto"]["analysis_path"] == "analysis/auto.json"
+
+
+# --- prompt hash, run id and Opik tracing around the pipeline -----------------------------------------------
+
+
+def test_run_log_and_provenance_carry_prompt_hash_and_run_id(company, monkeypatch, tmp_path):
+    from scripts.utils.prompt_hash import compute_prompt_hash
+
+    use_router(monkeypatch, FakeProvider("gemini", "gemini-test"))
+
+    analyze_company_products("X0001", save_summary=False, force_reanalysis=True)
+
+    run = last_run_entry(tmp_path)
+    assert run["prompt_hash"] == compute_prompt_hash()
+    assert run["details"]["run_id"].startswith("X0001-")
+    assert provenance(company, "hogar")["prompt_hash"] == compute_prompt_hash()
+
+
+def test_pipeline_works_without_opik_installed(company, monkeypatch, tmp_path):
+    import sys
+
+    monkeypatch.setenv("OPIK_API_KEY", "not-a-real-key")
+    monkeypatch.delenv("OPIK_TRACK_DISABLE", raising=False)
+    monkeypatch.setitem(sys.modules, "opik", None)  # `import opik` raises ImportError, as without the eval extra
+    use_router(
+        monkeypatch,
+        FakeProvider("gemini", "gemini-test", error=gemini_error(503, "UNAVAILABLE")),
+        FakeProvider("mistral", "mistral-test"),
+    )
+
+    results = analyze_company_products("X0001", save_summary=False, force_reanalysis=True)
+
+    assert all(r.success and r.provider == "mistral" for r in results)
+    assert (company / "analysis" / "hogar.json").exists()
+    assert last_run_entry(tmp_path)["counts"]["analyzed"] == 2
+
+
+def test_each_product_gets_a_trace_with_versions_hashes_and_fallback(company, monkeypatch, tmp_path, local_tracing):
+    from scripts.utils.prompt_hash import compute_prompt_hash
+
+    use_router(
+        monkeypatch,
+        FakeProvider("gemini", "gemini-test", error=gemini_error(503, "UNAVAILABLE")),
+        FakeProvider("mistral", "mistral-test"),
+    )
+
+    analyze_company_products("X0001", save_summary=False, force_reanalysis=True)
+
+    run = last_run_entry(tmp_path)
+    traces = {t.name + ":" + t.input["product_name"]: t for t in local_tracing.trace_trees}
+    assert set(traces) == {"analyze_product:hogar", "analyze_product:auto"}
+    trace = traces["analyze_product:hogar"]
+    meta = trace.metadata
+    assert meta["run_id"] == run["details"]["run_id"]
+    assert meta["company_key"] == "X0001" and meta["product_id"] == "urn:X0001-01" and meta["branches"] == ["09"]
+    assert meta["provider_order"] == ["gemini", "mistral"] and meta["provider_mode"] == "auto"
+    assert meta["schema_version"] == "1.0" and meta["prompt_hash"] == compute_prompt_hash()
+    assert meta["git_commit"] == run["git_commit"]
+    assert meta["provider"] == "mistral" and meta["fallback_from"] == "gemini"
+    assert meta["fallback_reason"].startswith("retryable")
+    saved = json.loads((company / "analysis" / "hogar.json").read_text(encoding="utf-8"))["metadata"]
+    prov = saved["analysis_provenance"]
+    assert meta["input_hash"] == prov["input_hash"] and meta["markdown_hashes"] == prov["markdown_hashes"]
+    assert trace.output["success"] is True
+    assert [s.name for s in trace.spans] == ["route", "save"]
+    assert trace.spans[0].metadata["provider_order"] == ["gemini", "mistral"]
+    assert trace.spans[0].output["fallback_from"] == "gemini"
+    # sizes and hashes only: no markdown text anywhere in the trace
+    assert "cobertura cobertura" not in json.dumps(
+        [trace.input, trace.metadata, trace.output, [s.input for s in trace.spans], [s.output for s in trace.spans]]
+    )
+
+
+def test_failed_and_skipped_products_are_traced_without_a_save_span(company, monkeypatch, local_tracing):
+    use_router(monkeypatch, FakeProvider("gemini", "gemini-test", error=ValueError("boom")))
+
+    results = analyze_company_products("X0001", product_filter="hogar", save_summary=False, force_reanalysis=True)
+
+    assert not results[0].success
+    (trace,) = local_tracing.trace_trees
+    assert trace.output["success"] is False and "boom" in trace.output["error"]
+    assert [s.name for s in trace.spans] == ["route"]
+    assert trace.spans[0].error_info is not None

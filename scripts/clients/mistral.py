@@ -16,6 +16,7 @@ from pydantic import ValidationError
 
 from insurance_product_data_sp.core.logging import logger
 from insurance_product_data_sp.schemas.insurance_product import ProductAnalysis
+from scripts import observability as obs
 from scripts.clients.gemini import (
     INITIAL_RETRY_DELAY,
     MAX_RETRY_ATTEMPTS,
@@ -110,20 +111,32 @@ class MistralClient:
         for attempt in range(1, self.max_retries + 1):
             try:
                 logger.info(f"Mistral attempt {attempt}/{self.max_retries} ({self.model})")
-                response = self.client.chat.complete(
+                # Manual span: opik.integrations.mistral needs the v1 SDK (``from mistralai import Mistral``),
+                # which does not import with mistralai 3.x; this also keeps the markdown out of the trace.
+                with obs.span(
+                    "llm_attempt",
+                    type="llm",
                     model=self.model,
-                    messages=[
-                        {"role": "system", "content": system_prompt},
-                        {"role": "user", "content": user_prompt},
-                    ],
-                    response_format={"type": "json_object"},
-                    temperature=0.0,
-                    timeout_ms=MISTRAL_TIMEOUT_MS,
-                )
-                text = _message_text(response)
+                    provider="mistral",
+                    input={"prompt_chars": len(user_prompt), "system_prompt_chars": len(system_prompt)},
+                    metadata={"provider_name": self.provider, "attempt": attempt, "max_attempts": self.max_retries},
+                ) as llm_span:
+                    response = self.client.chat.complete(
+                        model=self.model,
+                        messages=[
+                            {"role": "system", "content": system_prompt},
+                            {"role": "user", "content": user_prompt},
+                        ],
+                        response_format={"type": "json_object"},
+                        temperature=0.0,
+                        timeout_ms=MISTRAL_TIMEOUT_MS,
+                    )
+                    text = _message_text(response)
+                    llm_span.update(usage=obs.usage_from_mistral(response), output={"response_chars": len(text or "")})
                 if text is None:
                     raise ValueError("Mistral API returned an empty response")
-                analysis = ProductAnalysis.model_validate_json(text)
+                with obs.span("validate", metadata={"provider_name": self.provider, "attempt": attempt}):
+                    analysis = ProductAnalysis.model_validate_json(text)
                 logger.info(f"Mistral analyzed product on attempt {attempt}")
                 return analysis
             except (ValueError, ValidationError) as e:

@@ -58,6 +58,10 @@ ai = [
     "mistralai>=3.9.0",
     "python-dotenv>=1.0.0",
 ]
+# Optional Opik tracing/evals (Comet Opik Cloud). Never needed by the library or the pipeline itself.
+eval = [
+    "opik>=2.4,<3",
+]
 dev = [
     "insurance-product-data-sp[pipeline]",
     "pytest>=7.0.0",
@@ -123,6 +127,7 @@ lint.ignore = []
 "scripts/**/*.py" = ["E501"]  # Allow longer lines in scripts
 "tests/test_ci_checks.py" = ["E501"]  # Test strings with exact block page content
 "tests/test_document_validation.py" = ["E501"]  # Test strings with exact block page content
+"tests/test_observability.py" = ["E501"]  # Exact prompt text
 
 [tool.pytest.ini_options]
 markers = [

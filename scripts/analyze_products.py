@@ -22,6 +22,7 @@ from pathlib import Path
 
 from insurance_product_data_sp.core.logging import logger
 from insurance_product_data_sp.schemas import InsuranceProduct, ProductAnalysis
+from scripts import observability as obs
 from scripts.clients.gemini import GEMINI_MODEL, SCHEMA_VERSION, GeminiClient
 from scripts.clients.llm import PROVIDER_CHOICES, AnalysisClient, ProviderConfigError, RoutedAnalysis, build_router
 from scripts.utils.companies import company_display_name, company_folder_path, find_company
@@ -32,7 +33,8 @@ from scripts.utils.document_validation import (
     markdown_is_unusable,
 )
 from scripts.utils.gaps import ANALYSIS_GAPS_FILENAME, write_gaps_report
-from scripts.utils.run_log import append_run_log
+from scripts.utils.prompt_hash import compute_prompt_hash
+from scripts.utils.run_log import append_run_log, get_git_commit
 from scripts.utils.storage import ensure_directory, load_json, save_json
 
 # Known bad markdown hashes (e.g. Mutua Madrileña Cloudflare blocks), shared with CI
@@ -489,6 +491,7 @@ def save_product_analysis(
                 "provider": provider or getattr(client, "provider", "gemini"),
                 "model": model or client.model,
                 "schema_version": SCHEMA_VERSION,
+                "prompt_hash": compute_prompt_hash(),
                 "input_hash": input_hash,
                 "markdown_hashes": markdown_hashes,
                 "markdown_files": names,
@@ -538,6 +541,7 @@ def analyze_company_products(
         ProviderConfigError: If the requested provider cannot be configured (e.g. missing key)
     """
     started_at = datetime.now(timezone.utc)
+    run_id = obs.make_run_id(company_key, started_at)
     # Find company folder
     company_folder = find_company_folder(company_key)
     if not company_folder:
@@ -583,37 +587,51 @@ def analyze_company_products(
         product_name = product_entry.get("product_name", "unknown")
         logger.info(f"[{i}/{len(products)}] Processing: {product_name}")
 
-        result = analyze_single_product(
-            client=client,
-            company_folder=company_folder,
-            product_entry=product_entry,
-            company_name=company_name,
-            skip_if_exists=not force_reanalysis,
-        )
-
-        results.append(result)
-
-        # Save analysis if successful and not skipped (only usable, non-block-page inputs)
-        if result.success and result.analysis and not result.skipped:
-            usable = result.usable_inputs or []
-            save_product_analysis(
-                company_folder,
-                product_entry,
-                result.analysis,
-                client,
-                [i.path for i in usable],
-                has_quality_issues=result.has_quality_issues,
-                markdown_names=[i.name for i in usable],
-                incomplete_inputs=bool(result.dropped_inputs),
-                provider=result.provider,
-                model=result.model,
-                fallback_reason=result.fallback_reason,
+        with obs.trace(
+            "analyze_product",
+            input={
+                "company_key": company_key,
+                "product_id": product_entry.get("product_id"),
+                "product_name": product_name,
+            },
+            metadata=_trace_start_metadata(company_key, product_entry, provider, client, run_id),
+            tags=[company_key, f"provider:{provider}"],
+        ) as product_trace:
+            result = analyze_single_product(
+                client=client,
+                company_folder=company_folder,
+                product_entry=product_entry,
+                company_name=company_name,
+                skip_if_exists=not force_reanalysis,
             )
 
-        # Successful analyses (including already-up-to-date skips) get analysis_path
-        # in index.json. A failure never sets or clears it.
-        if result.success:
-            set_index_analysis_path(company_folder, result.product_id, result.product_name)
+            results.append(result)
+
+            # Save analysis if successful and not skipped (only usable, non-block-page inputs)
+            if result.success and result.analysis and not result.skipped:
+                usable = result.usable_inputs or []
+                with obs.span("save", metadata={"analysis_file": analysis_relative_path(product_name)}):
+                    save_product_analysis(
+                        company_folder,
+                        product_entry,
+                        result.analysis,
+                        client,
+                        [i.path for i in usable],
+                        has_quality_issues=result.has_quality_issues,
+                        markdown_names=[i.name for i in usable],
+                        incomplete_inputs=bool(result.dropped_inputs),
+                        provider=result.provider,
+                        model=result.model,
+                        fallback_reason=result.fallback_reason,
+                    )
+
+            # Successful analyses (including already-up-to-date skips) get analysis_path
+            # in index.json. A failure never sets or clears it.
+            if result.success:
+                set_index_analysis_path(company_folder, result.product_id, result.product_name)
+
+            if product_trace.enabled:
+                product_trace.update(output=_trace_output(result), metadata=_trace_result_metadata(result, client))
 
     gap_rows: list[dict] = []
     for result in results:
@@ -671,6 +689,62 @@ def analyze_company_products(
     return results
 
 
+def _trace_start_metadata(company_key: str, product_entry: dict, provider_mode: str, client, run_id: str) -> dict:
+    """Metadata known before the product is analyzed (identifiers and versions only, no document text)."""
+    return {
+        "run_id": run_id,
+        "company_key": company_key,
+        "product_id": product_entry.get("product_id"),
+        "branches": get_product_branches(product_entry),
+        "provider_mode": provider_mode,
+        "provider_order": [getattr(c, "provider", "gemini") for c in getattr(client, "clients", [client])],
+        "git_commit": get_git_commit(),
+        "schema_version": SCHEMA_VERSION,
+        "prompt_hash": compute_prompt_hash(),
+    }
+
+
+def _trace_result_metadata(result: ProductAnalysisResult, client) -> dict:
+    """Metadata known after the attempt: hashes and sizes of the inputs, provider outcome and fallback."""
+    usable = result.usable_inputs or []
+    paths = [str(i.path) for i in usable]
+    markdown_hashes: dict[str, str] = {}
+    sizes: dict[str, int] = {}
+    for item in usable:
+        try:
+            content = item.path.read_text(encoding="utf-8")  # same read as the provenance hashes
+        except (OSError, UnicodeDecodeError):
+            continue
+        markdown_hashes[item.name] = compute_markdown_hash(content)
+        sizes[item.name] = len(content.encode("utf-8"))
+    try:
+        input_hash = client.compute_input_hash(paths) if paths else None
+    except Exception:
+        input_hash = None
+    return {
+        "input_hash": input_hash,
+        "markdown_hashes": markdown_hashes,
+        "markdown_bytes": sizes,
+        "provider": result.provider,
+        "model": result.model,
+        "fallback_from": result.fallback_from,
+        "fallback_reason": result.fallback_reason,
+        "skipped": result.skipped,
+        "skip_reason": result.skip_reason,
+        "has_quality_issues": result.has_quality_issues,
+        "dropped_documents": len(result.dropped_inputs or []),
+    }
+
+
+def _trace_output(result: ProductAnalysisResult) -> dict:
+    return {
+        "success": result.success,
+        "skipped": result.skipped,
+        "error": (result.error or "")[:500] or None,
+        "documents_processed": result.markdown_files_processed,
+    }
+
+
 def provider_counts(results: list[ProductAnalysisResult]) -> dict[str, int]:
     """Analyses produced in this run per provider, plus how many came from a fallback."""
     counts: dict[str, int] = {}
@@ -713,7 +787,9 @@ def _append_analysis_run_log(
                 **provider_counts(results),
             },
             model=client.model,
+            prompt_hash=compute_prompt_hash(),
             details={
+                "run_id": obs.make_run_id(company_key, started_at),
                 "company_key": company_key,
                 "provider_mode": provider_mode,
                 "providers": [
