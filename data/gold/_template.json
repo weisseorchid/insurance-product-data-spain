@@ -1,0 +1,57 @@
+{
+  "gold_version": "1",
+  "product_id": "urn:C0000-00",
+  "company_key": "C0000",
+  "product_name": "snake_case_product_name",
+  "documents": [
+    {
+      "filename": "original_document_name.pdf",
+      "doc_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "doc_type": "pid"
+    }
+  ],
+  "scalars": {
+    "product_summary.product_type": {
+      "value": "Seguro de Hogar",
+      "evidence": [
+        {
+          "doc_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "quote": "Exact text copied from the markdown (no paraphrase, no edits)",
+          "start": null,
+          "end": null
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.cancellation_notice_days_insurer": {
+      "value": null,
+      "evidence": [],
+      "notes": "null = the documents do not say; this is graded too"
+    }
+  },
+  "lists": {
+    "coverages": [
+      {
+        "value": {"name": "Incendio", "category": "basic", "capital_or_limit": "100.000€", "waiting_period_days": null},
+        "evidence": [
+          {
+            "doc_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "quote": "Exact text copied from the markdown",
+            "start": null,
+            "end": null
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "exclusions": [],
+    "limits_and_restrictions": []
+  },
+  "must_not_include": {
+    "coverages": ["Things that look covered but are not, or are only in another product"]
+  },
+  "difficulty": "medium",
+  "tags": [],
+  "annotator": "ignacio",
+  "annotated_at": "2026-12-03"
+}
