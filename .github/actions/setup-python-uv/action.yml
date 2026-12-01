@@ -1,0 +1,35 @@
+name: Set up Python and uv
+description: Install uv, pin a Python version, and optionally sync dependencies.
+
+inputs:
+  python-version:
+    description: Python version for setup-uv
+    required: false
+    default: "3.12"
+  enable-cache:
+    description: Enable the uv cache
+    required: false
+    default: "true"
+  activate-environment:
+    description: Activate the uv-managed environment
+    required: false
+    default: "false"
+  sync:
+    description: If true, run uv sync --frozen --all-extras
+    required: false
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Install uv and set the python version
+      uses: astral-sh/setup-uv@v6
+      with:
+        python-version: ${{ inputs.python-version }}
+        enable-cache: ${{ inputs.enable-cache }}
+        activate-environment: ${{ inputs.activate-environment }}
+
+    - name: Install Python Dependencies
+      if: inputs.sync == 'true'
+      shell: bash
+      run: uv sync --frozen --all-extras
