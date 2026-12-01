@@ -33,11 +33,15 @@ def test_db(tmp_path):
             {
                 "company_key": "C0001",
                 "nif": "A28000001",
+                "denomination": "Test Insurance Company 1",
+                "status": "Activa",
+                "province": "Madrid",
                 "details_json": {
                     "clave": "C0001",
                     "denomination": "Test Insurance Company 1",
                     "nif": "A28000001",
                     "status": "Activa",
+                    "province": "Madrid",
                     "website": "https://test1.example.com",
                     "is_synthetic": False,
                 },
@@ -45,22 +49,30 @@ def test_db(tmp_path):
             {
                 "company_key": "C0002",
                 "nif": "A28000002",
+                "denomination": "Test Insurance Company 2",
+                "status": "Inactiva",
+                "province": "Barcelona",
                 "details_json": {
                     "clave": "C0002",
                     "denomination": "Test Insurance Company 2",
                     "nif": "A28000002",
                     "status": "Inactiva",
+                    "province": "Barcelona",
                     "is_synthetic": False,
                 },
             },
             {
                 "company_key": "C0737",
                 "nif": "A28007748",
+                "denomination": "Test Insurance Company 737",
+                "status": "Activa",
+                "province": "Madrid",
                 "details_json": {
                     "clave": "C0737",
                     "denomination": "Test Insurance Company 737",
                     "nif": "A28007748",
                     "status": "Activa",
+                    "province": "Madrid",
                     "is_synthetic": False,
                 },
             },
@@ -73,18 +85,30 @@ def test_db(tmp_path):
         distributors_data = [
             {
                 "distributor_key": "D0001",
+                "name": "Test Distributor 1",
+                "status": "Activa",
+                "province": "Madrid",
+                "mediator_class": "Agente exclusivo PF",
                 "details_json": {
                     "clave": "D0001",
                     "name": "Test Distributor 1",
-                    "type": "Agente",
+                    "status": "Activa",
+                    "province": "Madrid",
+                    "mediator_class": "Agente exclusivo PF",
                 },
             },
             {
                 "distributor_key": "D0002",
+                "name": "Test Distributor 2",
+                "status": "Activa",
+                "province": "Barcelona",
+                "mediator_class": "Corredor de Seguros PJ",
                 "details_json": {
                     "clave": "D0002",
                     "name": "Test Distributor 2",
-                    "type": "Corredor",
+                    "status": "Activa",
+                    "province": "Barcelona",
+                    "mediator_class": "Corredor de Seguros PJ",
                 },
             },
         ]
@@ -96,6 +120,9 @@ def test_db(tmp_path):
         branches_data = [
             {
                 "code": "00",
+                "category": "life",
+                "name_es": "Vida",
+                "name_en": "Life",
                 "details_json": {
                     "code": "00",
                     "name_es": "Vida",
@@ -105,6 +132,9 @@ def test_db(tmp_path):
             },
             {
                 "code": "01",
+                "category": "non_life",
+                "name_es": "Accidentes",
+                "name_en": "Accidents",
                 "details_json": {
                     "code": "01",
                     "name_es": "Accidentes",
@@ -114,6 +144,9 @@ def test_db(tmp_path):
             },
             {
                 "code": "09",
+                "category": "non_life",
+                "name_es": "Incendio y elementos naturales",
+                "name_en": "Fire and natural forces",
                 "details_json": {
                     "code": "09",
                     "name_es": "Incendio y elementos naturales",
@@ -123,6 +156,9 @@ def test_db(tmp_path):
             },
             {
                 "code": "11",
+                "category": "non_life",
+                "name_es": "Responsabilidad civil",
+                "name_en": "Liability",
                 "details_json": {
                     "code": "11",
                     "name_es": "Responsabilidad civil",
@@ -282,6 +318,40 @@ def test_companies_search(test_db):
     assert len(result) == 1
     assert result[0].company_key == "C0002"
 
+    # Search by documented status field (column, not details_json)
+    result = companies.search(status="Activa")
+    assert {c.company_key for c in result} == {"C0001", "C0737"}
+    assert all(c.status == "Activa" for c in result)
+
+    result = companies.search(status="Inactiva")
+    assert [c.company_key for c in result] == ["C0002"]
+
+    # Search by denomination and province, including combined filters
+    result = companies.search(denomination="Test Insurance Company 2")
+    assert [c.company_key for c in result] == ["C0002"]
+
+    result = companies.search(status="Activa", province="Madrid")
+    assert {c.company_key for c in result} == {"C0001", "C0737"}
+
+
+def test_companies_unknown_field_lists_valid_names(test_db):
+    """Unknown search/get fields raise ValueError listing the valid names."""
+    from insurance_product_data_sp import companies
+
+    with pytest.raises(ValueError, match="Unknown field 'website'") as exc_info:
+        companies.search(website="https://example.com")
+
+    message = str(exc_info.value)
+    _, _, valid_part = message.partition("Valid fields for companies:")
+    assert valid_part
+    for field in companies.searchable_fields():
+        assert field in valid_part
+    assert "website" not in valid_part
+    assert "details_json" not in message
+
+    with pytest.raises(ValueError, match="Unknown field 'details_json'"):
+        companies.get(details_json={"clave": "C0001"})
+
 
 def test_companies_iter(test_db):
     """Test iterating over all companies."""
@@ -401,6 +471,36 @@ def test_distributors_contains(test_db):
     assert "D9999" not in distributors
 
 
+def test_distributors_search(test_db):
+    """Test searching distributors by promoted columns."""
+    from insurance_product_data_sp import distributors
+
+    result = distributors.search(province="Madrid")
+    assert [d.distributor_key for d in result] == ["D0001"]
+    assert result[0].province == "Madrid"
+
+    result = distributors.search(mediator_class="Corredor de Seguros PJ")
+    assert [d.distributor_key for d in result] == ["D0002"]
+
+    result = distributors.search(name="Test Distributor 1", status="Activa")
+    assert [d.distributor_key for d in result] == ["D0001"]
+
+
+def test_distributors_unknown_field_lists_valid_names(test_db):
+    """Unknown distributor fields raise ValueError listing the valid names."""
+    from insurance_product_data_sp import distributors
+
+    with pytest.raises(ValueError, match="Unknown field 'website'") as exc_info:
+        distributors.search(website="https://example.com")
+
+    message = str(exc_info.value)
+    _, _, valid_part = message.partition("Valid fields for distributors:")
+    assert valid_part
+    for field in distributors.searchable_fields():
+        assert field in valid_part
+    assert "website" not in valid_part
+
+
 def test_distributors_json_roundtrip(test_db):
     """Test that distributor data round-trips through JSON."""
     from insurance_product_data_sp import distributors
@@ -509,6 +609,17 @@ def test_branches_len(test_db):
     from insurance_product_data_sp import branches
 
     assert len(branches) == 4
+
+
+def test_branches_search(test_db):
+    """Test searching branches by promoted columns."""
+    from insurance_product_data_sp import branches
+
+    result = branches.search(category="life")
+    assert [b.code for b in result] == ["00"]
+
+    result = branches.search(name_en="Fire and natural forces")
+    assert [b.code for b in result] == ["09"]
 
 
 def test_branches_contains(test_db):
@@ -634,6 +745,33 @@ def test_products_contains(test_db):
     assert "urn:C9999-99" not in products
 
 
+def test_products_search(test_db):
+    """Test searching products by indexed columns."""
+    from insurance_product_data_sp import products
+
+    result = products.search(product_name="Home Insurance Basic")
+    assert [p.product_id for p in result] == ["urn:C0737-01"]
+
+    result = products.search(company_key="C0737")
+    assert {p.product_id for p in result} == {"urn:C0737-01", "urn:C0737-02"}
+
+
+def test_products_unknown_field_lists_valid_names(test_db):
+    """Unknown product fields raise ValueError listing the valid names."""
+    from insurance_product_data_sp import products
+
+    with pytest.raises(ValueError, match="Unknown field 'source_url'") as exc_info:
+        products.search(source_url="https://example.com/product1.pdf")
+
+    message = str(exc_info.value)
+    _, _, valid_part = message.partition("Valid fields for products:")
+    assert valid_part
+    for field in products.searchable_fields():
+        assert field in valid_part
+    assert "source_url" not in valid_part
+    assert "details_json" not in message
+
+
 def test_products_json_roundtrip(test_db):
     """Test that product data round-trips through JSON."""
     from insurance_product_data_sp import products
@@ -681,6 +819,22 @@ def test_product_branch_association(test_db):
     branch_11_products = products.search_by_branch("11")
     assert len(branch_11_products) == 1
     assert branch_11_products[0].product_id == "urn:C0737-02"
+
+
+def test_searchable_fields_match_table_columns(test_db):
+    """Each store exposes its indexed columns, never details_json."""
+    from insurance_product_data_sp import branches, companies, distributors, products
+
+    assert companies.searchable_fields() == ("company_key", "denomination", "nif", "province", "status")
+    assert distributors.searchable_fields() == (
+        "distributor_key",
+        "mediator_class",
+        "name",
+        "province",
+        "status",
+    )
+    assert branches.searchable_fields() == ("category", "code", "name_en", "name_es")
+    assert products.searchable_fields() == ("company_key", "fetched_at", "product_id", "product_name")
 
 
 # =============================================================================

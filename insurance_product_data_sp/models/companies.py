@@ -14,4 +14,7 @@ class CompanyTable(SQLModel, table=True):
 
     company_key: str = Field(primary_key=True)
     nif: str | None = Field(default=None, index=True, unique=True)
+    denomination: str | None = Field(default=None, index=True)
+    status: str | None = Field(default=None, index=True)
+    province: str | None = Field(default=None, index=True)
     details_json: dict[str, Any] = Field(sa_column=Column(JSON, nullable=False))

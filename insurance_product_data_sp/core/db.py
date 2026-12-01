@@ -10,7 +10,7 @@ from collections.abc import Iterator
 from typing import Any, Generic, TypeVar
 
 from pydantic import BaseModel
-from sqlmodel import select
+from sqlmodel import SQLModel, col, func, select
 
 from insurance_product_data_sp.core.engine import get_session
 from insurance_product_data_sp.models import BranchTable, CompanyTable, DistributorTable, ProductTable
@@ -21,7 +21,7 @@ from insurance_product_data_sp.schemas.insurance_distributors import InsuranceDi
 from insurance_product_data_sp.schemas.insurance_product import InsuranceProduct
 
 T = TypeVar("T", bound=BaseModel)
-TableT = TypeVar("TableT")
+TableT = TypeVar("TableT", bound=SQLModel)
 
 
 class SQLModelDatabase(Generic[T, TableT]):
@@ -32,34 +32,51 @@ class SQLModelDatabase(Generic[T, TableT]):
         self._model = model
         self._pk = primary_key
 
+    _JSON_COLUMN = "details_json"
+
     def _to_model(self, row: TableT) -> T:
         """Convert table row to Pydantic model."""
         return self._model.model_validate(row.details_json)  # type: ignore[attr-defined]
 
+    def searchable_fields(self) -> tuple[str, ...]:
+        """Return the field names accepted by get(), lookup(), and search()."""
+        return tuple(sorted(name for name in self._table.model_fields if name != self._JSON_COLUMN))
+
+    def _column(self, field: str) -> Any:
+        """Return a table column, or raise ValueError listing valid field names."""
+        if field not in self.searchable_fields():
+            valid = ", ".join(self.searchable_fields())
+            raise ValueError(f"Unknown field {field!r}. Valid fields for {self._table.__tablename__}: {valid}")
+        return getattr(self._table, field)
+
     def get(self, **kw: Any) -> T | None:
-        """Get item by indexed field. Returns None if not found."""
+        """Get item by searchable field. Returns None if not found.
+
+        When the field is not unique, the first matching row is returned.
+        Use search() to retrieve every match.
+        """
         if len(kw) != 1:
             raise TypeError("Exactly one criterion required")
 
         field, value = next(iter(kw.items()))
         with get_session() as session:
-            stmt = select(self._table).where(getattr(self._table, field) == value)
+            stmt = select(self._table).where(self._column(field) == value)
             row = session.exec(stmt).first()
             return self._to_model(row) if row else None
 
     def lookup(self, **kw: Any) -> T:
-        """Get item by indexed field. Raises KeyError if not found."""
+        """Get item by searchable field. Raises KeyError if not found."""
         result = self.get(**kw)
         if result is None:
             raise KeyError(f"No {self._model.__name__} found for {kw}")
         return result
 
     def search(self, **kw: Any) -> list[T]:
-        """Search for items matching all criteria."""
+        """Search for items matching all criteria on searchable fields."""
         with get_session() as session:
             stmt = select(self._table)
             for field, value in kw.items():
-                stmt = stmt.where(getattr(self._table, field) == value)
+                stmt = stmt.where(self._column(field) == value)
             rows = session.exec(stmt).all()
             return [self._to_model(row) for row in rows]
 
@@ -71,8 +88,8 @@ class SQLModelDatabase(Generic[T, TableT]):
 
     def __len__(self) -> int:
         with get_session() as session:
-            stmt = select(self._table)
-            return len(session.exec(stmt).all())
+            pk = self._column(self._pk)
+            return session.exec(select(func.count(col(pk)))).one()
 
     def __contains__(self, key: str) -> bool:
         return self.get(**{self._pk: key}) is not None
@@ -128,11 +145,11 @@ class BranchDatabase(SQLModelDatabase[InsuranceBranch, BranchTable]):
 
     def list_life(self) -> list[InsuranceBranch]:
         """Return all life insurance branches."""
-        return [b for b in self if b.is_life]
+        return self.search(category="life")
 
     def list_non_life(self) -> list[InsuranceBranch]:
         """Return all non-life insurance branches."""
-        return [b for b in self if b.is_non_life]
+        return self.search(category="non_life")
 
 
 class ProductDatabase(SQLModelDatabase[InsuranceProduct, ProductTable]):

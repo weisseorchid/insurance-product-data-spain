@@ -30,3 +30,36 @@ def test_products_smoke():
     assert len(products) > 0, "Products store should not be empty"
     company_prods = products.search_by_company("C0737")
     assert len(company_prods) > 0, "Should find products for C0737"
+
+
+def test_documented_store_examples():
+    """The README's main lookup and search examples work on the bundled database."""
+    company = companies.get(company_key="C0001")
+    assert company is not None
+    assert company.denomination
+
+    by_nif = companies.get(nif="A28007748")
+    assert by_nif is not None
+
+    assert companies.lookup(company_key="C0001").company_key == "C0001"
+    assert "C0001" in companies
+
+    active = companies.search(status="Activa")
+    assert len(active) > 0
+    assert all(item.status == "Activa" for item in active)
+
+    madrid = distributors.search(province="Madrid")
+    assert len(madrid) > 0
+    assert all(item.province == "Madrid" for item in madrid)
+
+    resolved = companies.resolve("UNKNOWN_KEY")
+    assert resolved.is_synthetic is True
+
+    branch = branches.get_by_code("09")
+    assert branch is not None
+    assert branches.list_life()
+    assert branches.list_non_life()
+
+    product = products.get(product_id="urn:C0737-01")
+    assert product is not None
+    assert products.search_by_branch("09")
