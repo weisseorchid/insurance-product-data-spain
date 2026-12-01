@@ -34,3 +34,6 @@ coverage.xml
 **/metadata/gaps.json
 # Package data (built in CI)
 insurance_product_data_sp/data/*.db
+
+# npm pack tarballs (local)
+*.tgz
