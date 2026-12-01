@@ -117,10 +117,7 @@ def test_process_pdfs_converts_cached_pdfs_and_updates_documents(tmp_path, cache
     assert cache.get_markdown(records[0]["markdown_sha256"]).exists
 
 
-def test_process_pdfs_clears_markdown_hash_on_block_page(tmp_path, cache, monkeypatch):
-    import scripts.utils.run_logging as run_logging
-
-    monkeypatch.setattr(run_logging, "RUNS_LOG_PATH", tmp_path / "runs.jsonl")
+def test_process_pdfs_clears_markdown_hash_on_block_page(tmp_path, cache):
     pdf_path = cache.get_pdf_path("b" * 64)
     pdf_path.parent.mkdir(parents=True)
     pdf_path.write_bytes(PDF)
@@ -147,10 +144,7 @@ def test_process_pdfs_clears_markdown_hash_on_block_page(tmp_path, cache, monkey
     assert "markdown_sha256" not in records[0]
 
 
-def test_process_pdfs_keeps_markdown_hash_on_converter_crash(tmp_path, cache, monkeypatch):
-    import scripts.utils.run_logging as run_logging
-
-    monkeypatch.setattr(run_logging, "RUNS_LOG_PATH", tmp_path / "runs.jsonl")
+def test_process_pdfs_keeps_markdown_hash_on_converter_crash(tmp_path, cache):
     pdf_path = cache.get_pdf_path("c" * 64)
     pdf_path.parent.mkdir(parents=True)
     pdf_path.write_bytes(PDF)

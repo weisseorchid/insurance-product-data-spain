@@ -68,7 +68,7 @@ def test_legacy_descripcion_name_supported():
 def test_no_script_reads_legacy_companies_json_directly():
     offenders = []
     for path in (REPO_ROOT / "scripts").rglob("*.py"):
-        if path.name in {"config.py", "companies.py", "migrate_to_jsonl.py", "sync_data.py"}:
+        if path.name in {"config.py", "companies.py", "migrate_to_jsonl.py"}:
             continue
         if "INSURANCE_COMPANIES_JSON\n" in path.read_text() or 'insurance_companies.json"' in path.read_text():
             offenders.append(str(path))
