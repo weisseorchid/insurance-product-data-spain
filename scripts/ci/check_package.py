@@ -10,6 +10,8 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+from scripts.hatch_build import missing_schema_columns
+
 # Thresholds (not exact counts)
 MIN_COMPANIES = 1000
 MIN_DISTRIBUTORS = 50000
@@ -48,6 +50,26 @@ def check_wheel_contains_db(wheel_path: Path) -> tuple[bool, str]:
 
     except Exception as e:
         return False, f"Error checking wheel: {e}"
+
+
+def check_wheel_db_schema(wheel_path: Path) -> tuple[bool, str]:
+    """Check that the bundled database has the promoted search columns."""
+    try:
+        with zipfile.ZipFile(wheel_path) as zf, tempfile.TemporaryDirectory() as tmpdir:
+            db_files = [f for f in zf.namelist() if "insurance.db" in f and f.endswith(".db")]
+            if not db_files:
+                return False, "Wheel does not contain insurance.db"
+            extracted = Path(tmpdir) / "insurance.db"
+            extracted.write_bytes(zf.read(db_files[0]))
+            missing = missing_schema_columns(extracted)
+            if missing:
+                details = "; ".join(
+                    f"{table} missing {', '.join(sorted(columns))}" for table, columns in sorted(missing.items())
+                )
+                return False, f"Database schema in wheel is outdated: {details}"
+            return True, "Database schema includes the promoted search columns"
+    except Exception as e:
+        return False, f"Error checking database schema in wheel: {e}"
 
 
 def check_wheel_contains_notice(wheel_path: Path) -> tuple[bool, str]:
@@ -239,6 +261,7 @@ def main() -> int:
 
     checks = [
         ("Checking wheel contains database...", check_wheel_contains_db),
+        ("Checking database schema in wheel...", check_wheel_db_schema),
         ("Checking wheel contains NOTICE...", check_wheel_contains_notice),
         ("Checking wheel METADATA...", check_wheel_requires_only_core),
     ]
