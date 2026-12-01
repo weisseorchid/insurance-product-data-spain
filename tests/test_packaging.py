@@ -4,7 +4,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from scripts.hatch_build import MIN_DB_BYTES, db_is_complete
+from scripts.hatch_build import (
+    MIN_DB_BYTES,
+    REQUIRED_TABLE_COLUMNS,
+    db_has_required_schema,
+    db_is_complete,
+    missing_schema_columns,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -75,14 +81,59 @@ def test_hatch_hook_is_configured() -> None:
     assert "sqlmodel>=0.0.22" in build_system
 
 
-def test_db_is_complete_rejects_missing_and_tiny_files(tmp_path: Path) -> None:
+def _write_schema(path: Path, omit: dict[str, set[str]] | None = None) -> None:
+    import sqlite3
+
+    with sqlite3.connect(path) as conn:
+        for table, columns in REQUIRED_TABLE_COLUMNS.items():
+            keep = columns if omit is None else columns - omit.get(table, set())
+            defs = ", ".join(f'"{column}" TEXT' for column in sorted(keep))
+            conn.execute(f"CREATE TABLE {table} ({defs})")
+        conn.commit()
+
+
+def test_db_is_complete_rejects_missing_tiny_and_stale_files(tmp_path: Path) -> None:
     missing = tmp_path / "insurance.db"
     assert db_is_complete(missing) is False
+    assert db_has_required_schema(missing) is False
 
     tiny = tmp_path / "tiny.db"
     tiny.write_bytes(b"0" * 1024)
     assert db_is_complete(tiny) is False
 
-    complete = tmp_path / "complete.db"
-    complete.write_bytes(b"0" * MIN_DB_BYTES)
-    assert db_is_complete(complete) is True
+    large_without_schema = tmp_path / "large.db"
+    large_without_schema.write_bytes(b"0" * MIN_DB_BYTES)
+    assert db_is_complete(large_without_schema) is False
+    assert db_has_required_schema(large_without_schema) is False
+
+    current_but_tiny = tmp_path / "current.db"
+    _write_schema(current_but_tiny)
+    assert db_has_required_schema(current_but_tiny) is True
+    assert db_is_complete(current_but_tiny) is False
+
+
+def test_missing_schema_columns_reports_promoted_fields(tmp_path: Path) -> None:
+    stale = tmp_path / "stale.db"
+    _write_schema(stale, omit={"companies": {"status", "province"}, "branches": {"category"}})
+    missing = missing_schema_columns(stale)
+    assert missing["companies"] == frozenset({"status", "province"})
+    assert missing["branches"] == frozenset({"category"})
+    assert "distributors" not in missing
+    assert "products" not in missing
+
+
+def test_prepare_build_rebuilds_outdated_schema(tmp_path, monkeypatch) -> None:
+    import scripts.prepare_build as prepare_build
+
+    _write_schema(tmp_path / "insurance.db", omit={"companies": {"status"}})
+    called: list[Path] = []
+
+    def fake_build() -> Path:
+        built = tmp_path / "insurance.db"
+        called.append(built)
+        return built
+
+    monkeypatch.setattr(prepare_build, "PACKAGE_DATA_PATH", tmp_path)
+    monkeypatch.setattr(prepare_build, "build_database", fake_build)
+    assert prepare_build.main() == 0
+    assert called

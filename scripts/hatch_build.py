@@ -31,6 +31,15 @@ except ImportError:  # pragma: no cover - hatchling is present in the build env
 MIN_DB_BYTES = 10 * 1024 * 1024
 DB_RELATIVE = Path("insurance_product_data_sp") / "data" / "insurance.db"
 
+# Indexed columns promoted for the public store search API. A database built
+# before these existed can still be large enough to pass the size check.
+REQUIRED_TABLE_COLUMNS: dict[str, frozenset[str]] = {
+    "companies": frozenset({"company_key", "nif", "denomination", "status", "province", "details_json"}),
+    "distributors": frozenset({"distributor_key", "name", "status", "province", "mediator_class", "details_json"}),
+    "branches": frozenset({"code", "category", "name_es", "name_en", "details_json"}),
+    "products": frozenset({"product_id", "product_name", "company_key", "fetched_at", "details_json"}),
+}
+
 
 class CustomBuildHook(BuildHookInterface):
     PLUGIN_NAME = "custom"
@@ -42,7 +51,7 @@ class CustomBuildHook(BuildHookInterface):
         root = Path(self.root)
         db_path = root / DB_RELATIVE
         if not db_is_complete(db_path):
-            self.app.display_info("insurance.db missing or too small; building from JSONL sources...")
+            self.app.display_info("insurance.db missing, too small, or schema outdated; building from JSONL sources...")
             build_database_from_sources(root)
 
         if not db_is_complete(db_path):
@@ -59,9 +68,32 @@ class CustomBuildHook(BuildHookInterface):
         self.app.display_info(f"Including {db_path} ({db_path.stat().st_size} bytes)")
 
 
+def missing_schema_columns(db_path: Path) -> dict[str, frozenset[str]]:
+    """Return required columns absent from each table, or all of them if unreadable."""
+    import sqlite3
+
+    missing: dict[str, frozenset[str]] = {}
+    try:
+        with sqlite3.connect(f"file:{db_path}?mode=ro", uri=True) as conn:
+            for table, required in REQUIRED_TABLE_COLUMNS.items():
+                rows = conn.execute(f"PRAGMA table_info({table})").fetchall()
+                present = {row[1] for row in rows}
+                absent = required - present
+                if absent:
+                    missing[table] = frozenset(absent)
+    except sqlite3.Error:
+        return dict(REQUIRED_TABLE_COLUMNS)
+    return missing
+
+
+def db_has_required_schema(db_path: Path) -> bool:
+    """Return True if every promoted search column is present."""
+    return db_path.is_file() and not missing_schema_columns(db_path)
+
+
 def db_is_complete(db_path: Path) -> bool:
-    """Return True if the database file exists and is large enough to ship."""
-    return db_path.is_file() and db_path.stat().st_size >= MIN_DB_BYTES
+    """Return True if the database is large enough and has the current schema."""
+    return db_path.is_file() and db_path.stat().st_size >= MIN_DB_BYTES and db_has_required_schema(db_path)
 
 
 def build_database_from_sources(root: Path) -> None:

@@ -83,17 +83,37 @@ def test_readme_python_snippet_runs(index: int, raw: str, source: str, bundled_d
     exec(source, namespace)
 
 
+def _searchable_fields_rows(readme: str) -> dict[str, set[str]]:
+    """Parse the searchable-fields table, not the rest of the README."""
+    header = re.search(r"^\| Store \| Searchable fields \|", readme, re.MULTILINE)
+    assert header is not None, "README is missing the searchable-fields table"
+    rows: dict[str, set[str]] = {}
+    field_re = re.compile(r"`([^`]+)`")
+    for line in readme[header.start() :].splitlines()[1:]:
+        stripped = line.strip()
+        if not stripped.startswith("|"):
+            break
+        if re.match(r"^\|\s*-+", stripped):
+            continue
+        cells = [cell.strip() for cell in stripped.strip("|").split("|")]
+        if len(cells) < 2:
+            continue
+        store = field_re.fullmatch(cells[0])
+        if store is None:
+            continue
+        rows[store.group(1)] = set(field_re.findall(cells[1]))
+    return rows
+
+
 def test_readme_lists_every_searchable_field() -> None:
-    """The searchable-fields table stays in lockstep with the store API."""
-    readme = README_PATH.read_text(encoding="utf-8")
+    """Each store's searchable-fields row stays in lockstep with the store API."""
+    rows = _searchable_fields_rows(README_PATH.read_text(encoding="utf-8"))
     stores = {
         "companies": CompanyDatabase(),
         "distributors": DistributorDatabase(),
         "branches": BranchDatabase(),
         "products": ProductDatabase(),
     }
+    assert set(rows) == set(stores)
     for name, store in stores.items():
-        fields = store.searchable_fields()
-        assert fields, f"{name} should expose searchable fields"
-        for field in fields:
-            assert f"`{field}`" in readme, f"README is missing searchable field {name}.{field}"
+        assert tuple(sorted(rows[name])) == store.searchable_fields(), f"README row for {name} does not match the API"

@@ -1,6 +1,6 @@
 """Prepare for package build by ensuring database exists.
 
-This script checks if the database exists and builds it if missing.
+This script checks if the database exists and has the current schema, and rebuilds it if not.
 The hatch hook in ``scripts/hatch_build.py`` now does the same during
 ``uv build``, so this script is optional for package builds. It is still
 useful before editable installs and local tests, which do not run the hook.
@@ -12,14 +12,23 @@ import sys
 
 from scripts.build_db import build_database
 from scripts.config import PACKAGE_DATA_PATH
+from scripts.hatch_build import db_is_complete, missing_schema_columns
 
 
 def main() -> int:
-    """Check database exists, build if missing."""
+    """Check database exists and has the current schema, rebuild if not."""
     db_path = PACKAGE_DATA_PATH / "insurance.db"
 
-    if not db_path.exists():
-        print("Database not found. Building from JSONL sources...")
+    if db_is_complete(db_path):
+        print(f"✓ Database exists: {db_path}")
+        print(f"  Size: {db_path.stat().st_size / 1024 / 1024:.1f}MB")
+    else:
+        if not db_path.exists():
+            reason = "not found"
+        else:
+            missing = missing_schema_columns(db_path)
+            reason = "schema outdated" if missing else "too small"
+        print(f"Database {reason}. Building from JSONL sources...")
         try:
             built_path = build_database()
             print(f"✓ Database built successfully: {built_path}")
@@ -27,9 +36,6 @@ def main() -> int:
         except Exception as e:
             print(f"✗ Failed to build database: {e}", file=sys.stderr)
             return 1
-    else:
-        print(f"✓ Database exists: {db_path}")
-        print(f"  Size: {db_path.stat().st_size / 1024 / 1024:.1f}MB")
 
     print("\nReady to build package. Run:")
     print("  uv build")

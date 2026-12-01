@@ -52,15 +52,15 @@ class SQLModelDatabase(Generic[T, TableT]):
     def get(self, **kw: Any) -> T | None:
         """Get item by searchable field. Returns None if not found.
 
-        When the field is not unique, the first matching row is returned.
-        Use search() to retrieve every match.
+        When the field is not unique, the first matching row by primary key
+        is returned. Use search() to retrieve every match.
         """
         if len(kw) != 1:
             raise TypeError("Exactly one criterion required")
 
         field, value = next(iter(kw.items()))
         with get_session() as session:
-            stmt = select(self._table).where(self._column(field) == value)
+            stmt = select(self._table).where(self._column(field) == value).order_by(self._column(self._pk))
             row = session.exec(stmt).first()
             return self._to_model(row) if row else None
 

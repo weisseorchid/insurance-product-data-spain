@@ -74,7 +74,7 @@ len(companies)
 
 `get()`, `lookup()`, and `search()` accept the searchable fields listed below.
 `search()` returns every match; `get()` and `lookup()` return a single record
-(the first match if the field is not unique). An unknown field name raises
+(the first match by primary key if the field is not unique). An unknown field name raises
 `ValueError` listing the valid fields for that store.
 
 | Store | Searchable fields |

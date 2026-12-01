@@ -66,13 +66,13 @@ def test_db(tmp_path):
                 "nif": "A28007748",
                 "denomination": "Test Insurance Company 737",
                 "status": "Activa",
-                "province": "Madrid",
+                "province": "Valencia",
                 "details_json": {
                     "clave": "C0737",
                     "denomination": "Test Insurance Company 737",
                     "nif": "A28007748",
                     "status": "Activa",
-                    "province": "Madrid",
+                    "province": "Valencia",
                     "is_synthetic": False,
                 },
             },
@@ -100,13 +100,13 @@ def test_db(tmp_path):
             {
                 "distributor_key": "D0002",
                 "name": "Test Distributor 2",
-                "status": "Activa",
+                "status": "Inactiva",
                 "province": "Barcelona",
                 "mediator_class": "Corredor de Seguros PJ",
                 "details_json": {
                     "clave": "D0002",
                     "name": "Test Distributor 2",
-                    "status": "Activa",
+                    "status": "Inactiva",
                     "province": "Barcelona",
                     "mediator_class": "Corredor de Seguros PJ",
                 },
@@ -326,12 +326,15 @@ def test_companies_search(test_db):
     result = companies.search(status="Inactiva")
     assert [c.company_key for c in result] == ["C0002"]
 
-    # Search by denomination and province, including combined filters
+    # Search by denomination and province, including combined filters.
+    # The Activa companies have different provinces so a search that applies
+    # only the first predicate cannot satisfy all three assertions below.
     result = companies.search(denomination="Test Insurance Company 2")
     assert [c.company_key for c in result] == ["C0002"]
 
-    result = companies.search(status="Activa", province="Madrid")
-    assert {c.company_key for c in result} == {"C0001", "C0737"}
+    assert {c.company_key for c in companies.search(status="Activa")} == {"C0001", "C0737"}
+    assert {c.company_key for c in companies.search(province="Madrid")} == {"C0001"}
+    assert {c.company_key for c in companies.search(status="Activa", province="Madrid")} == {"C0001"}
 
 
 def test_companies_unknown_field_lists_valid_names(test_db):
@@ -351,6 +354,22 @@ def test_companies_unknown_field_lists_valid_names(test_db):
 
     with pytest.raises(ValueError, match="Unknown field 'details_json'"):
         companies.get(details_json={"clave": "C0001"})
+
+
+def test_companies_get_and_lookup_non_unique_field(test_db):
+    """get/lookup on a non-unique field return the first row by primary key."""
+    from insurance_product_data_sp import companies
+
+    by_get = companies.get(status="Activa")
+    by_lookup = companies.lookup(status="Activa")
+    assert by_get is not None
+    assert by_get.company_key in {"C0001", "C0737"}
+    assert by_lookup.company_key == by_get.company_key
+    # Deterministic: C0001 sorts before C0737 on the primary key.
+    assert by_get.company_key == "C0001"
+    assert companies.get(status="missing") is None
+    with pytest.raises(KeyError, match="No InsuranceCompanyDetails found"):
+        companies.lookup(status="missing")
 
 
 def test_companies_iter(test_db):
@@ -481,6 +500,10 @@ def test_distributors_search(test_db):
 
     result = distributors.search(mediator_class="Corredor de Seguros PJ")
     assert [d.distributor_key for d in result] == ["D0002"]
+
+    result = distributors.search(status="Activa")
+    assert [d.distributor_key for d in result] == ["D0001"]
+    assert all(d.distributor_key != "D0002" for d in result)
 
     result = distributors.search(name="Test Distributor 1", status="Activa")
     assert [d.distributor_key for d in result] == ["D0001"]
