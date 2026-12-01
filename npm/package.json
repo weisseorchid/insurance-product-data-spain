@@ -1,0 +1,70 @@
+{
+  "name": "@weisseorchid/insurance-product-data-spain",
+  "version": "0.1.0",
+  "description": "Spanish insurance market data (companies, branches, and product analyses) for client-side rendering, with TypeScript types generated from the same Pydantic models as the Python package.",
+  "type": "module",
+  "sideEffects": false,
+  "license": "Apache-2.0",
+  "author": "weisseorchid <weisseorchid@gmail.com>",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/weisseorchid/insurance-product-data-spain.git",
+    "directory": "npm"
+  },
+  "homepage": "https://github.com/weisseorchid/insurance-product-data-spain#readme",
+  "bugs": {
+    "url": "https://github.com/weisseorchid/insurance-product-data-spain/issues"
+  },
+  "keywords": [
+    "insurance",
+    "spain",
+    "dgsfp",
+    "aseguradoras",
+    "ramos"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./companies.json": {
+      "types": "./dist/types/companies.json.d.ts",
+      "import": "./dist/companies.json",
+      "default": "./dist/companies.json"
+    },
+    "./companies.slim.json": {
+      "types": "./dist/types/companies.slim.json.d.ts",
+      "import": "./dist/companies.slim.json",
+      "default": "./dist/companies.slim.json"
+    },
+    "./branches.json": {
+      "types": "./dist/types/branches.json.d.ts",
+      "import": "./dist/branches.json",
+      "default": "./dist/branches.json"
+    },
+    "./products.json": {
+      "types": "./dist/types/products.json.d.ts",
+      "import": "./dist/products.json",
+      "default": "./dist/products.json"
+    },
+    "./products/index.json": {
+      "types": "./dist/types/products.index.json.d.ts",
+      "import": "./dist/products/index.json",
+      "default": "./dist/products/index.json"
+    },
+    "./products/by-company/*": "./dist/products/by-company/*",
+    "./manifest.json": "./dist/manifest.json",
+    "./types": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/types/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ]
+}

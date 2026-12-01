@@ -100,6 +100,29 @@ products.search_by_company("C0737")
 products.search_by_branch("09")
 ```
 
+## TypeScript / npm
+
+A separate data package, `@weisseorchid/insurance-product-data-spain`, is generated
+from the same Pydantic models so a frontend can render companies, branches and
+product analyses without a backend. Versions stay in lockstep with this Python
+package. It is not published yet; the generator and CI checks live in this
+repository.
+
+```ts
+import companies from "@weisseorchid/insurance-product-data-spain/companies.slim.json";
+import { getCompany } from "@weisseorchid/insurance-product-data-spain";
+```
+
+Or fetch a single file from a CDN after the package is published:
+
+```text
+https://cdn.jsdelivr.net/npm/@weisseorchid/insurance-product-data-spain@0.1.0/dist/products/by-company/C0058.json
+```
+
+Distributors are omitted by default (many rows are natural persons with
+addresses). Source markdown, PDFs and run logs are never included. See
+[npm/README.md](npm/README.md) for usage, types and the data-scope notes.
+
 ## For Users
 
 The package ships with a pre-built SQLite database. Simply install and import:
