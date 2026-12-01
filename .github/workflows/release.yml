@@ -1,0 +1,208 @@
+# Publish the Python package to PyPI and the data package to npm.
+# Only a push of a v* tag publishes. workflow_dispatch is a dry run.
+# Do not store registry tokens; both publishes use OIDC trusted publishing.
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: "Build and verify, but do not publish (publishing only happens on a v* tag push)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+# Never cancel a tag publish that is already in flight.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify-version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.verify.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Verify tag and package versions
+        id: verify
+        run: |
+          args=()
+          if [[ "${{ github.ref_type }}" == "tag" ]]; then
+            args+=(--tag "${{ github.ref_name }}")
+          fi
+          python3 scripts/ci/check_release_version.py "${args[@]}" >> "$GITHUB_OUTPUT"
+          if [[ "${{ github.event_name }}" == "push" && "${{ github.ref_type }}" == "tag" ]]; then
+            echo "This tag push will publish if the build jobs succeed and the environment reviewers approve."
+          else
+            echo "Dry run: builds will run, but nothing will be published. Publishing only happens on a v* tag push."
+          fi
+
+  build-python:
+    needs: verify-version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install uv and set the python version
+        uses: ./.github/actions/setup-python-uv
+        with:
+          python-version: "3.12"
+          sync: "true"
+
+      - name: Build database from JSONL sources
+        run: uv run python -m scripts.build_db
+
+      - name: Run offline tests
+        run: uv run pytest -m 'not live' -v
+
+      - name: Build package
+        run: uv build
+
+      - name: Validate package
+        run: uv run python scripts/ci/check_package.py
+
+      - name: Store the distribution packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+
+  build-npm:
+    needs: verify-version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install uv and set the python version
+        uses: ./.github/actions/setup-python-uv
+        with:
+          python-version: "3.12"
+          sync: "true"
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build database
+        run: uv run python -m scripts.build_db
+
+      - name: Generate npm package
+        run: uv run python -m scripts.build_npm
+
+      - name: Check npm package
+        run: uv run python scripts/ci/check_npm_package.py
+
+      - name: Typecheck a TypeScript consumer
+        run: npx --yes -p typescript@5.7.3 tsc --noEmit -p tests/npm_consumer/tsconfig.json
+
+      - name: npm pack dry-run
+        working-directory: npm
+        run: npm pack --dry-run --json
+
+      - name: Store the npm package
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-package
+          path: |
+            npm/package.json
+            npm/README.md
+            npm/LICENSE
+            npm/NOTICE
+            npm/dist/
+
+  publish-pypi:
+    needs:
+      - verify-version
+      - build-python
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/insurance-product-data-sp/
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Download distributions
+        uses: actions/download-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+
+      - name: Publish package distributions to PyPI
+        uses: pypa/gh-action-pypi-publish@v1.14.3
+        with:
+          skip-existing: true
+
+  publish-npm:
+    needs:
+      - verify-version
+      - build-npm
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@winzu/insurance-product-data-spain
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Download the npm package
+        uses: actions/download-artifact@v4
+        with:
+          name: npm-package
+          path: npm/
+
+      # Trusted publishing needs Node >= 22.14 and npm >= 11.5.1.
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.14"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Ensure npm supports trusted publishing
+        run: |
+          set -euo pipefail
+          node -e '
+            const [maj, min] = process.versions.node.split(".").map(Number);
+            if (maj < 22 || (maj === 22 && min < 14)) {
+              console.error("Need Node >= 22.14.0, got", process.versions.node);
+              process.exit(1);
+            }
+          '
+          NPM_VERSION="$(npm --version)"
+          export NPM_VERSION
+          echo "Node $(node --version) npm ${NPM_VERSION}"
+          if ! node -e '
+            const current = (process.env.NPM_VERSION || "0").split(".").map(Number);
+            const need = [11, 5, 1];
+            for (let i = 0; i < 3; i += 1) {
+              const a = current[i] || 0;
+              if (a > need[i]) process.exit(0);
+              if (a < need[i]) process.exit(1);
+            }
+          '; then
+            echo "npm ${NPM_VERSION} is older than 11.5.1; upgrading"
+            npm install -g "npm@^11.5.1"
+          fi
+          npm --version
+
+      - name: Publish to npm
+        working-directory: npm
+        run: |
+          set -euo pipefail
+          name="$(node -p "require('./package.json').name")"
+          version="$(node -p "require('./package.json').version")"
+          if npm view "${name}@${version}" version >/dev/null 2>&1; then
+            echo "Skipping publish: ${name}@${version} already exists on the registry"
+            exit 0
+          fi
+          npm publish --access public --provenance

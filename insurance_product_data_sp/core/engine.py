@@ -17,8 +17,11 @@ class DatabaseNotFoundError(FileNotFoundError):
         self.db_path = db_path
         super().__init__(
             f"Bundled database not found at: {db_path}\n"
-            "This usually means the package was not installed correctly.\n"
-            "Try reinstalling: pip install --force-reinstall insurance-product-data-sp"
+            "This usually means the package was not installed correctly, "
+            "or you are in a source checkout and the database has not been built yet.\n"
+            "Try reinstalling: pip install --force-reinstall insurance-product-data-sp\n"
+            "From a source checkout, build the database first: "
+            "uv run python -m scripts.build_db"
         )
 
 

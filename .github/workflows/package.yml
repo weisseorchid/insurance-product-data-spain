@@ -1,5 +1,6 @@
 # Packaging and data checks. Job ids and names are kept identical to the
-# previous monoworkflow so required status checks keep matching.
+# previous monoworkflow so required status checks keep matching. The
+# npm-package job lives here (it used to run from checks.yml).
 name: package
 
 on:
@@ -88,3 +89,38 @@ jobs:
         run: |
           uv pip install dist/*.whl
           python -c "from insurance_product_data_sp import companies, distributors, branches, products; assert len(companies) > 1000; assert len(distributors) > 50000; assert len(branches) > 0; print(f'✓ Package smoke test passed: {len(companies)} companies, {len(distributors)} distributors, {len(branches)} branches, {len(products)} products')"
+
+  npm-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install uv and set the python version
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Python dependencies
+        run: uv sync --frozen --all-extras
+
+      - name: Build database
+        run: uv run python -m scripts.build_db
+
+      - name: Generate npm package
+        run: uv run python -m scripts.build_npm
+
+      - name: Check npm package
+        run: uv run python scripts/ci/check_npm_package.py
+
+      - name: Typecheck a TypeScript consumer
+        run: npx --yes -p typescript@5.7.3 tsc --noEmit -p tests/npm_consumer/tsconfig.json
+
+      - name: npm pack dry-run
+        working-directory: npm
+        run: npm pack --dry-run --json

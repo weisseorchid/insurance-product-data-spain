@@ -105,8 +105,8 @@ products.search_by_branch("09")
 A separate data package, `@winzu/insurance-product-data-spain`, is generated
 from the same Pydantic models so a frontend can render companies, branches and
 product analyses without a backend. Versions stay in lockstep with this Python
-package. It is not published yet; the generator and CI checks live in this
-repository.
+package. It is published on npm; new versions are cut from a matching `v*` git
+tag. See [docs/BUILDING.md](docs/BUILDING.md#release-process).
 
 ```ts
 import companies from "@winzu/insurance-product-data-spain/companies.slim.json";

@@ -5,8 +5,10 @@ compact JSON (companies, authorised branches, and product analyses) plus
 TypeScript types generated from the same Pydantic models as the Python
 package [`insurance-product-data-sp`](https://pypi.org/project/insurance-product-data-sp/).
 
-This package is not published automatically. The repository generates it in
-CI; a later release workflow will publish it, and only with an explicit OK.
+This package is published on npm. New versions are cut from a matching `v*`
+git tag by `.github/workflows/release.yml`. See
+[docs/BUILDING.md](../docs/BUILDING.md#release-process) for the release
+process and the one-time trusted-publisher setup.
 
 ## Installation
 
