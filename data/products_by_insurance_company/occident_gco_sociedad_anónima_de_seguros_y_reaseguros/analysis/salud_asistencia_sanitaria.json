@@ -1,0 +1,688 @@
+{
+  "product_id": "urn:C0468-07",
+  "company_key": "C0468",
+  "product_name": "salud_asistencia_sanitaria",
+  "branches": [
+    "02"
+  ],
+  "source_url": "https://www.occident.com/sgi/seguros-salud/asistencia-sanitaria-copago",
+  "document_references": [],
+  "analysis_path": null,
+  "fetched_at": null,
+  "metadata": {
+    "analyzed_at": "2026-12-01T13:25:32.483336+00:00",
+    "analyzer_version": "1.0.0",
+    "quality_flags": {
+      "has_known_quality_issues": false,
+      "untrusted": false,
+      "incomplete_inputs": false
+    },
+    "analysis_provenance": {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "schema_version": "1.0",
+      "input_hash": "b384693a792e15be9060199b54ece283431128ff4ccbea5248982014156a9d5f",
+      "markdown_hashes": {
+        "dips_salud_asistencia_esp.md": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+        "nota-informativa_salud_asistencia_esp.md": "cd05e90befc14b3e76c01bf9412749ea6267364c52331262f54b00c304e85dca"
+      },
+      "markdown_files": [
+        "dips_salud_asistencia_esp.md",
+        "nota-informativa_salud_asistencia_esp.md"
+      ]
+    }
+  },
+  "analysis": {
+    "product_summary": {
+      "product_type": "Seguro de Salud (Asistencia Sanitaria)",
+      "target_audience": "Particulares",
+      "description_es": "Seguro de salud que ofrece asistencia sanitaria completa con acceso a hospitales, centros médicos y una red de más de 40.000 profesionales para cualquier especialidad médico-quirúrgica. Incluye medios diagnósticos y terapéuticos, análisis, pruebas médicas, tratamientos de rehabilitación, reembolso de honorarios de ginecólogos y pediatras no concertados, reembolso de gastos farmacéuticos, salud dental, orientación médica telefónica, videoconsulta, segunda opinión médica, asistencia en viaje en el extranjero y medicina alternativa. Ofrece modalidades de contratación con diferentes niveles de copago (0€, 5€, 20€ y Advance).",
+      "description_en": "Health insurance providing comprehensive medical assistance with access to hospitals, medical centers, and a network of over 40,000 professionals for any medical-surgical specialty. Includes diagnostic and therapeutic means, medical tests, rehabilitation treatments, reimbursement of fees for non-contracted gynecologists and pediatricians, reimbursement of pharmaceutical expenses, dental health, telephone medical guidance, video consultation, second medical opinion, travel assistance abroad, and alternative medicine. Offers contracting modalities with different copayment levels (0€, 5€, 20€, and Advance).",
+      "key_benefits": [
+        "Acceso a medicina primaria (medicina general, pediatría y puericultura)",
+        "Asistencia sanitaria de urgencia",
+        "Cobertura de todas las especialidades médicas (dermatología, ginecología, traumatología, oftalmología, etc.)",
+        "Pruebas diagnósticas (análisis clínicos, diagnóstico por imagen, técnicas especiales, etc.)",
+        "Hospitalización (médica, pediátrica, psiquiátrica, etc.)",
+        "Intervenciones quirúrgicas (hospitalarias o extrahospitalarias)",
+        "Tratamientos especiales (oxigenoterapia, quimioterapia, radioterapia, diálisis, etc.)",
+        "Rehabilitación y fisioterapia",
+        "Medicina preventiva (infantil, ginecológica, riesgo cardiovascular, patología de la mama, etc.)",
+        "Medicina alternativa (homeopatía y acupuntura)",
+        "Psicología clínica",
+        "Chequeos médicos",
+        "Asistencia obstétrica y al neonato",
+        "Clases de preparación al parto",
+        "Reembolso de honorarios por consultas de ginecólogos y pediatras no concertados (80% hasta 50€ por consulta, máximo 3 visitas por especialidad)",
+        "Reembolso de gastos farmacéuticos (50% hasta 100€ por asegurado y año)",
+        "Salud dental (cobertura odontoestomatológica con actos gratuitos y franquiciados)",
+        "Orientación médica telefónica y servicio de videoconsulta médica",
+        "Segunda opinión médica para enfermedades graves e intervenciones quirúrgicas",
+        "Asistencia en viaje en el extranjero",
+        "Modalidades de contratación con diferentes niveles de copago (0€, 5€, 20€ y Advance)"
+      ],
+      "insurance_company": "OCCIDENT GCO, SOCIEDAD ANÓNIMA DE SEGUROS Y REASEGUROS",
+      "administrative_code": "C0468"
+    },
+    "coverages": [
+      {
+        "name": "Medicina primaria",
+        "category": "basic",
+        "description": "Cobertura de medicina general, pediatría y puericultura.",
+        "covered_events": [
+          "Consultas médicas de medicina general",
+          "Consultas pediátricas y puericultura"
+        ],
+        "benefits": [
+          "Acceso a consultas médicas de medicina general",
+          "Acceso a consultas pediátricas y puericultura"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Asistencia sanitaria de urgencia",
+        "category": "basic",
+        "description": "Cobertura de asistencia sanitaria de urgencia.",
+        "covered_events": [
+          "Urgencias médicas"
+        ],
+        "benefits": [
+          "Atención médica de urgencia"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Especialidades médicas",
+        "category": "basic",
+        "description": "Cobertura de todas las especialidades médicas (dermatología, ginecología, traumatología, oftalmología, etc.).",
+        "covered_events": [
+          "Consultas y tratamientos en especialidades médicas"
+        ],
+        "benefits": [
+          "Acceso a consultas y tratamientos en especialidades médicas"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Pruebas diagnósticas",
+        "category": "basic",
+        "description": "Cobertura de pruebas diagnósticas (análisis clínicos, diagnóstico por imagen, técnicas especiales, anatomía patológica, etc.).",
+        "covered_events": [
+          "Realización de pruebas diagnósticas"
+        ],
+        "benefits": [
+          "Acceso a pruebas diagnósticas"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": 180,
+        "conditions": [
+          "Requiere autorización previa"
+        ]
+      },
+      {
+        "name": "Hospitalización",
+        "category": "basic",
+        "description": "Cobertura de hospitalización médica, pediátrica, psiquiátrica, etc.",
+        "covered_events": [
+          "Hospitalización por motivos médicos"
+        ],
+        "benefits": [
+          "Hospitalización médica, pediátrica, psiquiátrica, etc."
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": 180,
+        "conditions": [
+          "Excluye hospitalización psiquiátrica (límite de 30 días por año)"
+        ]
+      },
+      {
+        "name": "Intervenciones quirúrgicas",
+        "category": "basic",
+        "description": "Cobertura de intervenciones quirúrgicas (hospitalarias o extrahospitalarias).",
+        "covered_events": [
+          "Intervenciones quirúrgicas"
+        ],
+        "benefits": [
+          "Realización de intervenciones quirúrgicas"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": 180,
+        "conditions": [
+          "Excluye intervenciones quirúrgicas de urgencia vital"
+        ]
+      },
+      {
+        "name": "Tratamientos especiales",
+        "category": "basic",
+        "description": "Cobertura de tratamientos especiales (oxigenoterapia, quimioterapia, radioterapia, diálisis, etc.).",
+        "covered_events": [
+          "Tratamientos especiales"
+        ],
+        "benefits": [
+          "Acceso a tratamientos especiales"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": 360,
+        "conditions": [
+          "Excluye diálisis y hemodiálisis en procesos crónicos"
+        ]
+      },
+      {
+        "name": "Rehabilitación y fisioterapia",
+        "category": "basic",
+        "description": "Cobertura de rehabilitación y fisioterapia.",
+        "covered_events": [
+          "Tratamientos de rehabilitación y fisioterapia"
+        ],
+        "benefits": [
+          "Acceso a tratamientos de rehabilitación y fisioterapia"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "Límite de 20 sesiones por asegurado y año (ampliable a 30 en caso de intervención quirúrgica traumatológica)"
+        ]
+      },
+      {
+        "name": "Medicina preventiva",
+        "category": "basic",
+        "description": "Cobertura de medicina preventiva (infantil, ginecológica, riesgo cardiovascular, patología de la mama, etc.).",
+        "covered_events": [
+          "Chequeos médicos preventivos"
+        ],
+        "benefits": [
+          "Acceso a medicina preventiva"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": 0,
+        "conditions": [
+          "Excluye prevención infantil (sin período de carencia)"
+        ]
+      },
+      {
+        "name": "Medicina alternativa",
+        "category": "basic",
+        "description": "Cobertura de medicina alternativa (homeopatía y acupuntura).",
+        "covered_events": [
+          "Tratamientos de homeopatía y acupuntura"
+        ],
+        "benefits": [
+          "Acceso a tratamientos de homeopatía y acupuntoria"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "Límite de 20 sesiones por asegurado y año"
+        ]
+      },
+      {
+        "name": "Psicología clínica",
+        "category": "basic",
+        "description": "Cobertura de psicología clínica.",
+        "covered_events": [
+          "Tratamientos de psicología clínica"
+        ],
+        "benefits": [
+          "Acceso a tratamientos de psicología clínica"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "Límite de 15 sesiones por asegurado y año"
+        ]
+      },
+      {
+        "name": "Chequeos médicos",
+        "category": "basic",
+        "description": "Cobertura de chequeos médicos.",
+        "covered_events": [
+          "Realización de chequeos médicos"
+        ],
+        "benefits": [
+          "Acceso a chequeos médicos"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Asistencia obstétrica y al neonato",
+        "category": "basic",
+        "description": "Cobertura de asistencia obstétrica y al neonato.",
+        "covered_events": [
+          "Asistencia durante el embarazo y parto",
+          "Atención al recién nacido"
+        ],
+        "benefits": [
+          "Acceso a asistencia obstétrica y al neonato"
+        ],
+        "capital_or_limit": "6.000€",
+        "waiting_period_days": 300,
+        "conditions": [
+          "Excluye asistencia obstétrica y al neonato resultado de tratamientos para superar infertilidad (carencia de 36 meses)"
+        ]
+      },
+      {
+        "name": "Clases de preparación al parto",
+        "category": "basic",
+        "description": "Cobertura de clases de preparación al parto.",
+        "covered_events": [
+          "Clases de preparación al parto"
+        ],
+        "benefits": [
+          "Acceso a clases de preparación al parto"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Reembolso de honorarios de ginecólogos y pediatras no concertados",
+        "category": "basic",
+        "description": "Reembolso del 80% de los honorarios de ginecólogos y pediatras no concertados, hasta 50€ por consulta (máximo 3 visitas por especialidad).",
+        "covered_events": [
+          "Consultas de ginecólogos y pediatras no concertados"
+        ],
+        "benefits": [
+          "Reembolso del 80% de los honorarios (hasta 50€ por consulta, máximo 3 visitas por especialidad)"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Reembolso de gastos farmacéuticos",
+        "category": "basic",
+        "description": "Reembolso del 50% de los gastos farmacéuticos, hasta 100€ por asegurado y año.",
+        "covered_events": [
+          "Gastos farmacéuticos"
+        ],
+        "benefits": [
+          "Reembolso del 50% de los gastos farmacéuticos (hasta 100€ por asegurado y año)"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Salud dental",
+        "category": "basic",
+        "description": "Cobertura odontoestomatológica que comprende actos gratuitos y franquiciados.",
+        "covered_events": [
+          "Tratamientos odontológicos"
+        ],
+        "benefits": [
+          "Acceso a cobertura odontoestomatológica (actos gratuitos y franquiciados)"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Orientación médica telefónica",
+        "category": "basic",
+        "description": "Servicio de orientación médica telefónica.",
+        "covered_events": [
+          "Consultas médicas por teléfono"
+        ],
+        "benefits": [
+          "Acceso a orientación médica telefónica"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Videoconsulta y chat médico",
+        "category": "basic",
+        "description": "Servicio de videoconsulta y chat médico.",
+        "covered_events": [
+          "Consultas médicas por videoconsulta o chat"
+        ],
+        "benefits": [
+          "Acceso a videoconsulta y chat médico"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Segunda opinión médica",
+        "category": "basic",
+        "description": "Segunda opinión médica para enfermedades graves e intervenciones quirúrgicas.",
+        "covered_events": [
+          "Enfermedades graves e intervenciones quirúrgicas"
+        ],
+        "benefits": [
+          "Acceso a segunda opinión médica"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Asistencia en viaje en el extranjero",
+        "category": "basic",
+        "description": "Cobertura de asistencia sanitaria en viaje en el extranjero.",
+        "covered_events": [
+          "Asistencia sanitaria durante viajes en el extranjero"
+        ],
+        "benefits": [
+          "Acceso a asistencia sanitaria en viaje en el extranjero"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      }
+    ],
+    "exclusions": [
+      {
+        "description": "Enfermedades o accidentes ocurridos con anterioridad a la fecha de inclusión de cada asegurado, así como la asistencia sanitaria derivada de las enfermedades congénitas.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Pruebas diagnósticas o tratamientos a realizar durante los periodos de carencia establecidos en las condiciones generales.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Enfermedades y accidentes derivados de la participación en carreras o competiciones realizadas a nivel profesional, de federación o que comporten la posibilidad de premios.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Abortos voluntarios y los tratamientos de fertilidad, fecundación artificial o invitro, así como las estancias en asilos, balnearios o similares.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Prótesis externas y aparatos auxiliares, tales como gafas y lentillas.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Análisis de tipo genético.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Asistencia sanitaria relacionada con cuestiones meramente estéticas.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Tratamientos de diálisis y hemodiálisis en procesos crónicos, así como los tratamientos de rehabilitación o mantenimiento ocupacional.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Cualquier otro gasto o cobertura no contemplados en las condiciones generales o particulares de la póliza, así como la asistencia sanitaria prestada en hospitales o por facultativos distintos a los que se relacionan en el cuadro médico.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Consecuencia de accidentes o enfermedades ocurridos con anterioridad a la fecha de inclusión de cada Asegurado, los procesos en curso al momento de la formalización de la póliza, y/o la asistencia sanitaria derivada de las enfermedades congénitas, se hayan o no manifestado.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Enfermedades o lesiones ocasionadas por negligencia o imprudencia del Asegurado, intento de suicidio o causadas intencionadamente por el Asegurado a sí mismo.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Enfermedades y accidentes a consecuencia de agresiones, alborotos, riñas, delitos, guerras civiles, internaciones o coloniales, rebeliones, revoluciones, motines, alzamientos, represiones y maniobras militares, aún en tiempo de paz, y las que guarden relación directa o indirecta con radiación nuclear o contaminación radiactiva, así como las que provengan de cataclismos, como terremotos, inundaciones, erupciones volcánicas y otros fenómenos sísmicos o meteorológicos, y las causadas por epidemias declaradas oficialmente.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Enfermedades y accidentes derivados de la participación en carreras o competiciones realizadas a nivel profesional, de federación o que comporten la posibilidad de premios en metálico y sus correspondientes pruebas o entrenamientos. Del mismo modo, aquellos accidentes y sus consecuencias derivadas de la práctica de deportes extremos o de alto riesgo, como actividades aéreas, boxeo, artes marciales, escalada, rugby, espeleología, submarinismo, carreras de vehículos, hípica, parapente, puenting, barranquismo, toreo y encierro de reses bravas, deportes de aventura o cualquier otra actividad de riesgo análogo.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Las cuestiones meramente estéticas, tratamientos capilares, dermoestéticos, cosméticos, relacionados con o para la transformación de sexo, las curas de adelgazamiento y cirugía de la obesidad, salvo cuando exista una patología orgánica subyacente, así como las infiltraciones o tratamientos de varices con fines estéticos.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Los abortos, salvo aquellos realizados a consecuencia de accidente o enfermedad.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Las estancias en asilos, residencias, balnearios y similares.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Los honorarios de las personas no autorizadas para ejercer la profesión médica o sanitaria requerida en cada caso.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Las consultas, pruebas y tratamientos dentales, orales y maxilares.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Las consultas, pruebas y tratamientos de fertilidad, fertilización e inseminación artificial, así como el tratamiento de la impotencia y de la disfunción eréctil.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Las desviaciones de tabique nasal y escoliosis, excepto las derivadas de accidente, así como el estrabismo, pies planos, pies cavos, hernias de hiato y malformaciones cardíacas.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "La infección por VIH, el SIDA y las enfermedades relacionadas con ésta.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "La asistencia meramente paliativa, siempre que existan procedimientos médicos o quirúrgicos resolutivos alternativos.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Trasplantes de órganos, excepto el trasplante autólogo de médula ósea por tumores malignos de estirpe hematológica, y el trasplante de córnea.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Análisis y otras exploraciones que sean precisos para la expedición de certificados, emisión de informes y el libramiento de cualquier tipo de documento que no tenga una clara función asistencial.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Todo lo relativo al psicoanálisis, hipnosis, psicoterapia individual o de grupo, test psicológicos y narcolepsia así como las terapias expresamente excluidas en el apartado de Psicología Clínica. Asimismo, se excluye la terapia educativa, como la educación del lenguaje en procesos congénitos o la educación especial en enfermos con afección psíquica.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Los gastos correspondientes a medicamentos y productos farmacéuticos, excepto los expresamente cubiertos por la póliza.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Los reconocimientos médicos generales de carácter preventivo, los estudios realizados con motivo de screening o detección inespecífica de patologías, incluidas las determinaciones genéticas encaminadas a detectar predisposición a padecer enfermedad propia o de su descendencia presente o futura, salvo los expresamente contemplados en las Condiciones Especiales.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "El coste de cualquier otro tipo de prótesis y su, los injertos óseos, las piezas anatómicas, ortopédicas y de osteosíntesis salvo las expresamente señaladas en las Condiciones Especiales.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Los procedimientos diagnósticos y terapéuticos derivados de naturopatía, masajes, drenajes linfáticos, quiropraxis, mesoterapia, magnetoterapia, presoterapia, y otras medicinas alternativas, así como las que consisten en meras actividades de ocio, descanso, confort o deporte. De igual forma, los tratamientos en balnearios y curas de reposo o sueño.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Las consultas, medios de diagnóstico o de tratamiento así como técnicas quirúrgicas consideradas como experimentales o en proceso de investigación, así como los que estén en ensayo clínico en todas sus fases o grados y su eficacia clínica no estén científicamente contrastadas y/o no hayan sido ratificadas por las Agencias de Evaluación de las Tecnologías Sanitarias, o se hayan quedado manifiestamente superadas por otras disponibles.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "La asistencia sanitaria prestada en hospitales o por facultativos distintos a los que se relacionan en el cuadro médico puesto a disposición del Asegurado y acorde a las coberturas contratadas, salvo que sea considerada de urgencia vital.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "La medicina regenerativa, biológica, la inmunoterapia o terapia biológica, la terapia génica o genética, así como sus aplicaciones.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "La hospitalización por razones de tipo social o familiar así como la que sea sustituible por una asistencia domiciliaria o ambulatoria.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "La cirugía robótica y los tratamientos que usan el láser y radiofrecuencia, salvo las expresamente cubiertas por la póliza, así como las técnicas diagnósticas quirúrgicas y tratamientos médicos de nueva aparición no incluidos en la presente póliza.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Los estudios para la determinación del mapa genético con fines predictivos o preventivos, y de cualquier otra técnica genética o de biología molecular, con la exclusiva excepción de la obtención del cariotipo.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Los gastos por uso de teléfono, televisión, pensión alimenticia del acompañante en clínica, los gastos por viaje y desplazamientos, salvo la ambulancia en los términos contemplados en la póliza, así como otros servicios no imprescindibles para la necesaria asistencia hospitalaria.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "El Asegurado, o en su defecto el Tomador, será el único obligado al pago por la asistencia sanitaria que pudiera recibir en los centros integrados en el Sistema Nacional de Salud, salvo compromiso expreso del Asegurador.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Se excluye cualquier tipo de servicio relacionado con patologías no cubiertas así como complicaciones que se deriven de éstas.",
+        "category": "General",
+        "legal_reference": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "coverage_name": "Hospitalización",
+        "limit_type": "days_per_year",
+        "limit_value": "60 días por año (excluye hospitalización psiquiátrica, límite de 30 días por año)",
+        "conditions": null
+      },
+      {
+        "coverage_name": "Hospitalización del recién nacido",
+        "limit_type": "maximum_amount",
+        "limit_value": "6.000€",
+        "conditions": null
+      },
+      {
+        "coverage_name": "Reembolso de honorarios de ginecólogos y pediatras no concertados",
+        "limit_type": "percentage_and_maximum_per_visit",
+        "limit_value": "80% hasta 50€ por consulta (máximo 3 visitas por especialidad)",
+        "conditions": null
+      },
+      {
+        "coverage_name": "Reembolso de gastos farmacéuticos",
+        "limit_type": "percentage_and_maximum_per_year",
+        "limit_value": "50% hasta 100€ por asegurado y año",
+        "conditions": null
+      },
+      {
+        "coverage_name": "Tratamientos de psicología clínica",
+        "limit_type": "sessions_per_year",
+        "limit_value": "15 sesiones por asegurado y año",
+        "conditions": null
+      },
+      {
+        "coverage_name": "Tratamientos de fisioterapia",
+        "limit_type": "sessions_per_year",
+        "limit_value": "20 sesiones por asegurado y año (ampliable a 30 en caso de intervención quirúrgica traumatológica)",
+        "conditions": null
+      },
+      {
+        "coverage_name": "Tratamientos de acupuntura y/o foniatría",
+        "limit_type": "sessions_per_year",
+        "limit_value": "20 sesiones por asegurado y año",
+        "conditions": null
+      },
+      {
+        "coverage_name": "Tratamientos de litotricia renal",
+        "limit_type": "sessions_per_year",
+        "limit_value": "2 sesiones por asegurado y año",
+        "conditions": null
+      },
+      {
+        "coverage_name": "Tratamientos de podología",
+        "limit_type": "sessions_per_year",
+        "limit_value": "5 sesiones por asegurado y año",
+        "conditions": null
+      }
+    ],
+    "obligations": {
+      "general_obligations": [
+        "Contestar verazmente al cuestionario de salud de la solicitud del seguro",
+        "Pagar los recibos estipulados en el contrato",
+        "Comunicar al asegurador cualquier cambio de domicilio de los asegurados en póliza"
+      ],
+      "claim_notification_deadline_days": null,
+      "claim_obligations": []
+    },
+    "contract_terms": {
+      "duration": "Anual",
+      "renewal_type": "automatic",
+      "cancellation_notice_days_policyholder": 30,
+      "cancellation_notice_days_insurer": 60,
+      "termination_causes": [
+        "Fallecimiento del asegurado",
+        "Traslado de residencia al extranjero o estancia permanente en el extranjero",
+        "Estancia acumulativa de más de tres meses en una institución o dependencias de enfermos mentales o de beneficencia pública"
+      ],
+      "payment_method": "Domiciliación bancaria",
+      "payment_frequency": [
+        "mensual",
+        "bimestral",
+        "trimestral",
+        "semestral",
+        "anual"
+      ]
+    },
+    "pricing": {
+      "base_premium": null,
+      "copay_info": "Modalidades de contratación con diferentes niveles de copago: 0€, 5€, 20€ y Advance. La prima anual puede fraccionarse con recargos: semestral (2%), trimestral (4%), bimestral (5%) y mensual (6,12%).",
+      "pricing_factors": [
+        "Edad alcanzada por cada asegurado",
+        "Modalidad de copago",
+        "Zona geográfica"
+      ],
+      "discounts": []
+    },
+    "geographic_coverage": {
+      "primary_territory": "España",
+      "worldwide_coverage": [],
+      "special_conditions_abroad": "Asistencia en viaje en el extranjero"
+    },
+    "source_documents": [
+      {
+        "filename": "dips_salud_asistencia_esp.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "nota-informativa_salud_asistencia_esp.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      }
+    ]
+  }
+}

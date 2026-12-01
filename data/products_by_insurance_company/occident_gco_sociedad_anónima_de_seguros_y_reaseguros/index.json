@@ -1,0 +1,372 @@
+[
+  {
+    "fetched_at": "2026-12-01T13:21:15.853224+00:00",
+    "version": "1.0",
+    "company_key": "C0468",
+    "status": "Active",
+    "products": [
+      {
+        "product_id": "urn:C0468-01",
+        "company_key": "C0468",
+        "product_name": "automovil_terceros_basico",
+        "branches": [
+          "03",
+          "10"
+        ],
+        "document_references": [
+          {
+            "filename": "dips_automoviles_esp.pdf",
+            "pdf_sha256": "f83b33c7c25f69acfd73911993b1a328f8bede565ee93cafa01c151fca561d58",
+            "doc_type": "ipid",
+            "markdown_sha256": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f"
+          },
+          {
+            "filename": "ccs_combinadas.pdf",
+            "pdf_sha256": "0a1bdcb864c24d2be35b275a10e19caca58c1823c17e98e9066ac637772fa4c2",
+            "doc_type": "other"
+          }
+        ],
+        "fetched_at": "2026-12-01T13:20:23.806882+00:00",
+        "source_url": "https://www.occident.com/sgi/seguros-coche/terceros-basico",
+        "analysis_path": "analysis/automovil_terceros_basico.json"
+      },
+      {
+        "product_id": "urn:C0468-02",
+        "company_key": "C0468",
+        "product_name": "automovil_terceros_completo",
+        "branches": [
+          "03",
+          "10"
+        ],
+        "document_references": [
+          {
+            "filename": "dips_automoviles_esp.pdf",
+            "pdf_sha256": "f83b33c7c25f69acfd73911993b1a328f8bede565ee93cafa01c151fca561d58",
+            "doc_type": "ipid",
+            "markdown_sha256": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f"
+          },
+          {
+            "filename": "ccs_combinadas.pdf",
+            "pdf_sha256": "0a1bdcb864c24d2be35b275a10e19caca58c1823c17e98e9066ac637772fa4c2",
+            "doc_type": "other"
+          }
+        ],
+        "fetched_at": "2026-12-01T13:20:23.806882+00:00",
+        "source_url": "https://www.occident.com/sgi/seguros-coche/terceros-completo",
+        "analysis_path": "analysis/automovil_terceros_completo.json"
+      },
+      {
+        "product_id": "urn:C0468-03",
+        "company_key": "C0468",
+        "product_name": "automovil_todo_riesgo_franquicia",
+        "branches": [
+          "03",
+          "10"
+        ],
+        "document_references": [
+          {
+            "filename": "dips_automoviles_esp.pdf",
+            "pdf_sha256": "f83b33c7c25f69acfd73911993b1a328f8bede565ee93cafa01c151fca561d58",
+            "doc_type": "ipid",
+            "markdown_sha256": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f"
+          },
+          {
+            "filename": "ccs_combinadas.pdf",
+            "pdf_sha256": "0a1bdcb864c24d2be35b275a10e19caca58c1823c17e98e9066ac637772fa4c2",
+            "doc_type": "other"
+          }
+        ],
+        "fetched_at": "2026-12-01T13:20:23.806882+00:00",
+        "source_url": "https://www.occident.com/sgi/seguros-coche/todo-riesgo-franquicia",
+        "analysis_path": "analysis/automovil_todo_riesgo_franquicia.json"
+      },
+      {
+        "product_id": "urn:C0468-04",
+        "company_key": "C0468",
+        "product_name": "automovil_todo_riesgo_sin_franquicia",
+        "branches": [
+          "03",
+          "10"
+        ],
+        "document_references": [
+          {
+            "filename": "dips_automoviles_esp.pdf",
+            "pdf_sha256": "f83b33c7c25f69acfd73911993b1a328f8bede565ee93cafa01c151fca561d58",
+            "doc_type": "ipid",
+            "markdown_sha256": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f"
+          },
+          {
+            "filename": "ccs_combinadas.pdf",
+            "pdf_sha256": "0a1bdcb864c24d2be35b275a10e19caca58c1823c17e98e9066ac637772fa4c2",
+            "doc_type": "other"
+          }
+        ],
+        "fetched_at": "2026-12-01T13:20:23.806882+00:00",
+        "source_url": "https://www.occident.com/sgi/seguros-coche/todo-riesgo-sin-franquicia",
+        "analysis_path": "analysis/automovil_todo_riesgo_sin_franquicia.json"
+      },
+      {
+        "product_id": "urn:C0468-05",
+        "company_key": "C0468",
+        "product_name": "motocicletas",
+        "branches": [
+          "03",
+          "10"
+        ],
+        "document_references": [
+          {
+            "filename": "dips_moto_quad_esp.pdf",
+            "pdf_sha256": "e5c4145ff3e1b87fb1c9dcc9c58bdd30e8c800648f928d60cb2c54b3735c9477",
+            "doc_type": "ipid",
+            "markdown_sha256": "bbf1654e2167c73bf5b1da0675b07a00763f44f3da6e8e4a0cc22fb5384e6f47"
+          },
+          {
+            "filename": "ccs_combinadas.pdf",
+            "pdf_sha256": "0a1bdcb864c24d2be35b275a10e19caca58c1823c17e98e9066ac637772fa4c2",
+            "doc_type": "other"
+          }
+        ],
+        "fetched_at": "2026-12-01T13:20:51.829014+00:00",
+        "source_url": "https://www.occident.com/sgi/seguros-moto/motocicleta",
+        "analysis_path": "analysis/motocicletas.json"
+      },
+      {
+        "product_id": "urn:C0468-06",
+        "company_key": "C0468",
+        "product_name": "hogar_multirriesgo",
+        "branches": [
+          "08",
+          "09"
+        ],
+        "document_references": [
+          {
+            "filename": "dips_hogar_esp.pdf",
+            "pdf_sha256": "f30c945e6a3deeb1ed5aeb85df595fadaf7a8848cefd5a5f5e3dd5b43b083fb2",
+            "doc_type": "ipid"
+          },
+          {
+            "filename": "ccs_bienes.pdf",
+            "pdf_sha256": "0bf3ca528344dc2945dd0973fda6d32460f8fc98d1bb64724a3d864c484f1e4e",
+            "doc_type": "other"
+          }
+        ],
+        "fetched_at": "2026-12-01T13:20:47.694056+00:00",
+        "source_url": "https://www.occident.com/sgi/seguros-hogar/multirriesgo-hogar"
+      },
+      {
+        "product_id": "urn:C0468-07",
+        "company_key": "C0468",
+        "product_name": "salud_asistencia_sanitaria",
+        "branches": [
+          "02"
+        ],
+        "document_references": [
+          {
+            "filename": "dips_salud_asistencia_esp.pdf",
+            "pdf_sha256": "ca8c0d9942a7fca551ceb6b650b92056b9c2c4b294fb9ce97c3a31a5ddecef2b",
+            "doc_type": "ipid",
+            "markdown_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2"
+          },
+          {
+            "filename": "nota-informativa_salud_asistencia_esp.pdf",
+            "pdf_sha256": "664d68babe7bf67ee0fd1428a51000ef378bc75dbedd068d2f4bb6e0e4aa0f86",
+            "doc_type": "nota_informativa",
+            "markdown_sha256": "cd05e90befc14b3e76c01bf9412749ea6267364c52331262f54b00c304e85dca"
+          },
+          {
+            "filename": "ccs_personas.pdf",
+            "pdf_sha256": "88d21dced8f82cd983a1ef3d55819e9d859a58d27120d1f120e4638cfab4c90d",
+            "doc_type": "other"
+          }
+        ],
+        "fetched_at": "2026-12-01T13:21:15.853224+00:00",
+        "source_url": "https://www.occident.com/sgi/seguros-salud/asistencia-sanitaria-copago",
+        "analysis_path": "analysis/salud_asistencia_sanitaria.json"
+      },
+      {
+        "product_id": "urn:C0468-08",
+        "company_key": "C0468",
+        "product_name": "salud_reembolso",
+        "branches": [
+          "02"
+        ],
+        "document_references": [
+          {
+            "filename": "dip---salud-reembolso-mixto.pdf",
+            "pdf_sha256": "e9f1dc836f44a21749499079dd1b98ae354ae731f1317a8f7de5391fc46f4e55",
+            "doc_type": "ipid",
+            "markdown_sha256": "82a862365842d5dfe468553f05be280d260e30aa0f470035218278fac35f81cf"
+          },
+          {
+            "filename": "dips_salud_reembolso_prime_esp.pdf",
+            "pdf_sha256": "b2f946d8933fcc230426d6508c6503c13b234c49dee45a78c514cd3be91808bc",
+            "doc_type": "ipid",
+            "markdown_sha256": "9ca0a1bf22739943635b467c38ed5f0b1da376935dd8207f1b74b2b129456e2e"
+          }
+        ],
+        "fetched_at": "2026-12-01T13:21:07.696586+00:00",
+        "source_url": "https://www.occident.com/sgi/seguros-salud/reembolso-medico",
+        "analysis_path": "analysis/salud_reembolso.json"
+      },
+      {
+        "product_id": "urn:C0468-09",
+        "company_key": "C0468",
+        "product_name": "salud_bienestar",
+        "branches": [
+          "02"
+        ],
+        "document_references": [
+          {
+            "filename": "dips_salud_bienestar_esp.pdf",
+            "pdf_sha256": "8f4ea2187bf3910259fde9915496bb054a49be471ec5285e5a82c32e04a5841a",
+            "doc_type": "ipid",
+            "markdown_sha256": "a0658f72eb86d34934d90d393a332404f9846b0d6ef149c91ac4b215895044c3"
+          },
+          {
+            "filename": "ccs_personas.pdf",
+            "pdf_sha256": "88d21dced8f82cd983a1ef3d55819e9d859a58d27120d1f120e4638cfab4c90d",
+            "doc_type": "other"
+          }
+        ],
+        "fetched_at": "2026-12-01T13:20:59.705574+00:00",
+        "source_url": "https://www.occident.com/sgi/seguros-salud/bienestar-medico-sin-carencia",
+        "analysis_path": "analysis/salud_bienestar.json"
+      },
+      {
+        "product_id": "urn:C0468-10",
+        "company_key": "C0468",
+        "product_name": "salud_subsidio_hospitalizacion",
+        "branches": [
+          "02"
+        ],
+        "document_references": [
+          {
+            "filename": "dips_salud_subsidio_esp.pdf",
+            "pdf_sha256": "c8cf28185392cb2d6343ef2eed792b5107fd44c878728842d89e277837dfa6c1",
+            "doc_type": "ipid",
+            "markdown_sha256": "5eaabc13d99c1117c3cc8c45b227310937d253d010f1e2f937a013cc81d2c0ab"
+          },
+          {
+            "filename": "ccs_personas.pdf",
+            "pdf_sha256": "88d21dced8f82cd983a1ef3d55819e9d859a58d27120d1f120e4638cfab4c90d",
+            "doc_type": "other"
+          }
+        ],
+        "fetched_at": "2026-12-01T13:21:11.708027+00:00",
+        "source_url": "https://www.occident.com/sgi/seguros-salud/hospitalizacion",
+        "analysis_path": "analysis/salud_subsidio_hospitalizacion.json"
+      },
+      {
+        "product_id": "urn:C0468-11",
+        "company_key": "C0468",
+        "product_name": "decesos_familiar",
+        "branches": [
+          "19"
+        ],
+        "document_references": [
+          {
+            "filename": "dips_decesos_resto_occ_90625_1.pdf",
+            "pdf_sha256": "7a198f1dcb08985aebe58c5bf09e2a75d6990fe40ec6add56417b3dfcde0cb71",
+            "doc_type": "ipid",
+            "markdown_sha256": "36e3235f937206027d8ef5ec4eb7ad3a63922018e8785dcdfa0a3cf55729fb13"
+          },
+          {
+            "filename": "dips_decesos_canaldecesos_occ_90625_1.pdf",
+            "pdf_sha256": "e9e4fc56e6da9f13490312e3a11e2add1dfe6907786995e7155c3b9a2d59415a",
+            "doc_type": "ipid",
+            "markdown_sha256": "e721d1228a734d75bd4a87eb88b761d788f8e3dea37ff5414cf5b2832a83bb6b"
+          },
+          {
+            "filename": "ccs_personas.pdf",
+            "pdf_sha256": "88d21dced8f82cd983a1ef3d55819e9d859a58d27120d1f120e4638cfab4c90d",
+            "doc_type": "other"
+          }
+        ],
+        "fetched_at": "2026-12-01T13:20:31.713747+00:00",
+        "source_url": "https://www.occident.com/sgi/seguros-decesos/familiar",
+        "analysis_path": "analysis/decesos_familiar.json"
+      },
+      {
+        "product_id": "urn:C0468-12",
+        "company_key": "C0468",
+        "product_name": "decesos_senior",
+        "branches": [
+          "19"
+        ],
+        "document_references": [
+          {
+            "filename": "dips_decesos_senior_esp.pdf",
+            "pdf_sha256": "8b71acc63efc33461a21a30e17792c02f040c9417e331d8e3e321a2fdd527939",
+            "doc_type": "ipid",
+            "markdown_sha256": "7f5aa59a377c7e29889c702c23b9be953ab610ce296461622177d4c2e919a977"
+          },
+          {
+            "filename": "ccs_personas.pdf",
+            "pdf_sha256": "88d21dced8f82cd983a1ef3d55819e9d859a58d27120d1f120e4638cfab4c90d",
+            "doc_type": "other"
+          }
+        ],
+        "fetched_at": "2026-12-01T13:20:43.605172+00:00",
+        "source_url": "https://www.occident.com/sgi/seguros-decesos/prima-unica",
+        "analysis_path": "analysis/decesos_senior.json"
+      },
+      {
+        "product_id": "urn:C0468-13",
+        "company_key": "C0468",
+        "product_name": "decesos_repatriacion",
+        "branches": [
+          "19"
+        ],
+        "document_references": [
+          {
+            "filename": "dips_decesos_repatriacion_esp.pdf",
+            "pdf_sha256": "25be53f19922bc3fef15f4c7d791bd24ced36e6782c6627d1828c736d58568ed",
+            "doc_type": "ipid",
+            "markdown_sha256": "b53bb90efbccd0a0310c66acc8f13d8168a464d0152c3a50839f0742bbcc1e70"
+          },
+          {
+            "filename": "dips_decesos_repatriacion_canal_decesos_38627_1.pdf",
+            "pdf_sha256": "0c43238325c8c7a31e4f8cab408a45af005520ae433148cf074a060fd4339b0f",
+            "doc_type": "ipid",
+            "markdown_sha256": "a49209e99a90f9c5247e7ba420c17d700be4bbb4e002c1e8284b0a0645ce4ba9"
+          },
+          {
+            "filename": "ccs_personas.pdf",
+            "pdf_sha256": "88d21dced8f82cd983a1ef3d55819e9d859a58d27120d1f120e4638cfab4c90d",
+            "doc_type": "other"
+          }
+        ],
+        "fetched_at": "2026-12-01T13:20:39.848559+00:00",
+        "source_url": "https://www.occident.com/sgi/seguros-decesos/repatriacion",
+        "analysis_path": "analysis/decesos_repatriacion.json"
+      },
+      {
+        "product_id": "urn:C0468-14",
+        "company_key": "C0468",
+        "product_name": "accidentes",
+        "branches": [
+          "01"
+        ],
+        "document_references": [
+          {
+            "filename": "dips_accidentes_esencial_esp.pdf",
+            "pdf_sha256": "2ad3d229dd30716dea714cdeeab37ab05b4b2b6d75f1f7b2f5bd03aba6d78106",
+            "doc_type": "ipid"
+          },
+          {
+            "filename": "dips_accidentes_individual_esp.pdf",
+            "pdf_sha256": "f2f95670f3923a49a6af2a90110f5f1b975f49a8c1dc76644f47ee09107becd9",
+            "doc_type": "ipid"
+          },
+          {
+            "filename": "ccs_personas.pdf",
+            "pdf_sha256": "88d21dced8f82cd983a1ef3d55819e9d859a58d27120d1f120e4638cfab4c90d",
+            "doc_type": "other"
+          }
+        ],
+        "fetched_at": "2026-12-01T13:20:20.124031+00:00",
+        "source_url": "https://www.occident.com/sgi/seguros-vida/accidentes"
+      }
+    ]
+  }
+]

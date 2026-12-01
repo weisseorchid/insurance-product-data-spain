@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "processed_at": "2026-12-01T13:21:44.124878+00:00",
+  "processor": {
+    "name": "process_pdfs",
+    "version": "1.0.0",
+    "converter": "markitdown[pdf]"
+  },
+  "company_key": "C0468",
+  "summary": {
+    "total_files": 6,
+    "successful": 0,
+    "failed": 6
+  },
+  "products": [
+    {
+      "product_name": "accidentes",
+      "total_files": 3,
+      "successful": 0,
+      "failed": 3,
+      "files": [
+        {
+          "file_name": "2ad3d229dd30716dea714cdeeab37ab05b4b2b6d75f1f7b2f5bd03aba6d78106.pdf",
+          "success": false,
+          "error": "Empty or near-empty markdown (15 chars < 100 required)"
+        },
+        {
+          "file_name": "f2f95670f3923a49a6af2a90110f5f1b975f49a8c1dc76644f47ee09107becd9.pdf",
+          "success": false,
+          "error": "Empty or near-empty markdown (18 chars < 100 required)"
+        },
+        {
+          "file_name": "88d21dced8f82cd983a1ef3d55819e9d859a58d27120d1f120e4638cfab4c90d.pdf",
+          "success": false,
+          "error": "Empty or near-empty markdown (2 chars < 100 required)"
+        }
+      ]
+    },
+    {
+      "product_name": "automovil_terceros_basico",
+      "total_files": 1,
+      "successful": 0,
+      "failed": 1,
+      "files": [
+        {
+          "file_name": "0a1bdcb864c24d2be35b275a10e19caca58c1823c17e98e9066ac637772fa4c2.pdf",
+          "success": false,
+          "error": "Empty or near-empty markdown (0 chars < 100 required)"
+        }
+      ]
+    },
+    {
+      "product_name": "hogar_multirriesgo",
+      "total_files": 2,
+      "successful": 0,
+      "failed": 2,
+      "files": [
+        {
+          "file_name": "f30c945e6a3deeb1ed5aeb85df595fadaf7a8848cefd5a5f5e3dd5b43b083fb2.pdf",
+          "success": false,
+          "error": "Empty or near-empty markdown (12 chars < 100 required)"
+        },
+        {
+          "file_name": "0bf3ca528344dc2945dd0973fda6d32460f8fc98d1bb64724a3d864c484f1e4e.pdf",
+          "success": false,
+          "error": "Empty or near-empty markdown (0 chars < 100 required)"
+        }
+      ]
+    }
+  ]
+}

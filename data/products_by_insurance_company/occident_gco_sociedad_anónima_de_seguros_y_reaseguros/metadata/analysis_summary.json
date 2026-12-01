@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "analyzed_at": "2026-12-01T13:27:40.088912+00:00",
+  "analyzer": {
+    "name": "analyze_products",
+    "version": "1.0.0",
+    "model": "mistral-small-latest",
+    "schema_version": "1.0"
+  },
+  "company_key": "C0468",
+  "summary": {
+    "total_products": 14,
+    "successful": 12,
+    "skipped": 0,
+    "failed": 2,
+    "quality_issues": 0,
+    "total_markdown_files": 16,
+    "by_provider_mistral": 12,
+    "fallbacks": 0
+  },
+  "products": [
+    {
+      "product_name": "automovil_terceros_basico",
+      "product_id": "urn:C0468-01",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 1,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "automovil_terceros_completo",
+      "product_id": "urn:C0468-02",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 1,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "automovil_todo_riesgo_franquicia",
+      "product_id": "urn:C0468-03",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 1,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "automovil_todo_riesgo_sin_franquicia",
+      "product_id": "urn:C0468-04",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 1,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "motocicletas",
+      "product_id": "urn:C0468-05",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 1,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "hogar_multirriesgo",
+      "product_id": "urn:C0468-06",
+      "success": false,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 0,
+      "error": "no_usable_documents",
+      "provider": null,
+      "model": null
+    },
+    {
+      "product_name": "salud_asistencia_sanitaria",
+      "product_id": "urn:C0468-07",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 2,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "salud_reembolso",
+      "product_id": "urn:C0468-08",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 2,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "salud_bienestar",
+      "product_id": "urn:C0468-09",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 1,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "salud_subsidio_hospitalizacion",
+      "product_id": "urn:C0468-10",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 1,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "decesos_familiar",
+      "product_id": "urn:C0468-11",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 2,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "decesos_senior",
+      "product_id": "urn:C0468-12",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 1,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "decesos_repatriacion",
+      "product_id": "urn:C0468-13",
+      "success": true,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 2,
+      "error": null,
+      "provider": "mistral",
+      "model": "mistral-small-latest"
+    },
+    {
+      "product_name": "accidentes",
+      "product_id": "urn:C0468-14",
+      "success": false,
+      "skipped": false,
+      "skip_reason": null,
+      "has_quality_issues": false,
+      "markdown_files_processed": 0,
+      "error": "no_usable_documents",
+      "provider": null,
+      "model": null
+    }
+  ]
+}

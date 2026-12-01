@@ -1,0 +1,273 @@
+{
+  "product_id": "urn:C0468-13",
+  "company_key": "C0468",
+  "product_name": "decesos_repatriacion",
+  "branches": [
+    "19"
+  ],
+  "source_url": "https://www.occident.com/sgi/seguros-decesos/repatriacion",
+  "document_references": [],
+  "analysis_path": null,
+  "fetched_at": null,
+  "metadata": {
+    "analyzed_at": "2026-12-01T13:27:40.084363+00:00",
+    "analyzer_version": "1.0.0",
+    "quality_flags": {
+      "has_known_quality_issues": false,
+      "untrusted": false,
+      "incomplete_inputs": false
+    },
+    "analysis_provenance": {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "schema_version": "1.0",
+      "input_hash": "515fd23f4d7f52a9de35af3c576a1a1621035d8b04c88c6e261535a649cac695",
+      "markdown_hashes": {
+        "dips_decesos_repatriacion_canal_decesos_38627_1.md": "a49209e99a90f9c5247e7ba420c17d700be4bbb4e002c1e8284b0a0645ce4ba9",
+        "dips_decesos_repatriacion_esp.md": "b53bb90efbccd0a0310c66acc8f13d8168a464d0152c3a50839f0742bbcc1e70"
+      },
+      "markdown_files": [
+        "dips_decesos_repatriacion_canal_decesos_38627_1.md",
+        "dips_decesos_repatriacion_esp.md"
+      ]
+    }
+  },
+  "analysis": {
+    "product_summary": {
+      "product_type": "Seguro de Decesos con Repatriación",
+      "target_audience": "Particulares con residencia en España",
+      "description_es": "Seguro de decesos que garantiza la prestación del servicio funerario contratado en caso de fallecimiento del asegurado. Incluye cobertura de repatriación nacional e internacional, traslado a cualquier cementerio del territorio nacional, billete ida/vuelta para un acompañante, y servicios adicionales como asesoría jurídica telefónica, orientación médica, segunda opinión premium, hospitalización élite y asistencia a mascotas. La cobertura es mundial siempre que la residencia del asegurado esté en territorio nacional. El capital asegurado actúa como límite para la prestación del servicio funerario si este difiere del estipulado en el contrato.",
+      "description_en": "Life insurance policy that guarantees the provision of the contracted funeral service in the event of the insured's death. Includes coverage for national and international repatriation, transfer to any cemetery in Spain, round-trip ticket for an accompanying person, and additional services such as telephone legal advice, medical guidance, premium second opinion, elite hospitalization, and pet assistance. Coverage is worldwide as long as the insured's residence is in Spain. The insured capital acts as a limit for the funeral service provision if it differs from that stipulated in the contract.",
+      "key_benefits": [
+        "Prestación del servicio funerario contratado",
+        "Repatriación nacional e internacional",
+        "Traslado a cualquier cementerio en España",
+        "Billete ida/vuelta para un acompañante",
+        "Asesoría jurídica telefónica",
+        "Orientación médica telefónica",
+        "Segunda opinión premium",
+        "Hospitalización élite",
+        "Asistencia a mascotas"
+      ],
+      "insurance_company": "OCCIDENT GCO, SOCIEDAD ANÓNIMA DE SEGUROS Y REASEGUROS",
+      "administrative_code": "C0468"
+    },
+    "coverages": [
+      {
+        "name": "Prestación de servicio funerario",
+        "category": "basic",
+        "description": "Garantía de prestación del servicio funerario contratado según lo estipulado en el contrato. Incluye una descripción exhaustiva del servicio en las condiciones generales o particulares del contrato. El capital asegurado actúa como límite en caso de que el servicio a prestar sea diferente al estipulado.",
+        "covered_events": [
+          "Fallecimiento del asegurado"
+        ],
+        "benefits": [
+          "Prestación del servicio funerario según lo contratado",
+          "Pago de la suma asegurada a los herederos si el servicio no puede ser proporcionado por causas ajenas a la voluntad del asegurador o fuerza mayor"
+        ],
+        "capital_or_limit": "Capital asegurado (límite para la prestación del servicio funerario si difiere del estipulado)",
+        "waiting_period_days": null,
+        "conditions": [
+          "El servicio debe estar detallado en las condiciones generales o particulares del contrato"
+        ]
+      },
+      {
+        "name": "Repatriación al país de origen",
+        "category": "basic",
+        "description": "Cobertura para repatriar los restos del asegurado fallecido desde cualquier lugar del mundo hasta su lugar de residencia en territorio nacional.",
+        "covered_events": [
+          "Fallecimiento del asegurado en el extranjero"
+        ],
+        "benefits": [
+          "Repatriación de los restos al lugar de residencia en España"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Traslado nacional",
+        "category": "basic",
+        "description": "Traslado del asegurado fallecido a cualquier cementerio del territorio nacional.",
+        "covered_events": [
+          "Fallecimiento del asegurado en España"
+        ],
+        "benefits": [
+          "Traslado a cualquier cementerio en España"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Traslado internacional",
+        "category": "basic",
+        "description": "Repatriación del asegurado fallecido desde cualquier lugar del mundo hasta el lugar de residencia en territorio nacional.",
+        "covered_events": [
+          "Fallecimiento del asegurado en el extranjero"
+        ],
+        "benefits": [
+          "Repatriación a España desde cualquier lugar del mundo"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Billete ida/vuelta para un acompañante",
+        "category": "basic",
+        "description": "Cobertura para el billete de ida y vuelta de un acompañante en caso de fallecimiento del asegurado.",
+        "covered_events": [
+          "Fallecimiento del asegurado"
+        ],
+        "benefits": [
+          "Billete ida y vuelta para un acompañante"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Asesoría jurídica telefónica",
+        "category": "included_service",
+        "description": "Servicio de asesoría jurídica telefónica incluido en el seguro.",
+        "covered_events": [],
+        "benefits": [
+          "Asesoría jurídica telefónica"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Orientación médica telefónica",
+        "category": "included_service",
+        "description": "Servicio de orientación médica telefónica incluido en el seguro.",
+        "covered_events": [],
+        "benefits": [
+          "Orientación médica telefónica"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Segunda opinión premium",
+        "category": "included_service",
+        "description": "Servicio de segunda opinión médica premium incluido en el seguro.",
+        "covered_events": [],
+        "benefits": [
+          "Segunda opinión médica premium"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Hospitalización élite",
+        "category": "included_service",
+        "description": "Cobertura de hospitalización en régimen élite incluido en el seguro.",
+        "covered_events": [],
+        "benefits": [
+          "Hospitalización en régimen élite"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Asistencia a mascotas",
+        "category": "included_service",
+        "description": "Servicio de asistencia a mascotas incluido en el seguro.",
+        "covered_events": [],
+        "benefits": [
+          "Asistencia a mascotas"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      }
+    ],
+    "exclusions": [
+      {
+        "description": "Cualquier gasto o cobertura no contemplados en las condiciones generales o particulares del contrato.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Servicios funerarios o de repatriación no contratados explícitamente en el contrato.",
+        "category": "Specific to coverage",
+        "legal_reference": null
+      },
+      {
+        "description": "Calidad de los servicios prestados por terceros (no responsabilidad del asegurador).",
+        "category": "General",
+        "legal_reference": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "coverage_name": "Prestación de servicio funerario",
+        "limit_type": "maximum_amount",
+        "limit_value": "Capital asegurado (límite para la prestación del servicio funerario si difiere del estipulado en el contrato)",
+        "conditions": "El capital asegurado actúa como límite cuando el servicio a prestar sea diferente al estipulado en el contrato."
+      }
+    ],
+    "obligations": {
+      "general_obligations": [
+        "Contestar verazmente al cuestionario de salud de la solicitud del seguro",
+        "Pagar los recibos estipulados en el contrato",
+        "Comunicar al asegurador cualquier cambio de domicilio de los asegurados en póliza"
+      ],
+      "claim_notification_deadline_days": 0,
+      "claim_obligations": [
+        "Comunicar inmediatamente al asegurador el fallecimiento de un asegurado llamando al centro de relación con el cliente (917 83 83 83) indicando el número de póliza y el nombre del asegurado fallecido (servicio 24 horas los 365 días del año)"
+      ]
+    },
+    "contract_terms": {
+      "duration": "Anual con prórroga automática",
+      "renewal_type": "automatic",
+      "cancellation_notice_days_policyholder": 30,
+      "cancellation_notice_days_insurer": null,
+      "termination_causes": [
+        "Fallecimiento del último asegurado del contrato",
+        "Petición expresa del tomador del contrato"
+      ],
+      "payment_method": "Domiciliación bancaria o en efectivo",
+      "payment_frequency": [
+        "mensual",
+        "trimestral",
+        "anual"
+      ]
+    },
+    "pricing": {
+      "base_premium": null,
+      "copay_info": null,
+      "pricing_factors": [
+        "Edad del asegurado",
+        "Coberturas contratadas",
+        "Modalidad elegida"
+      ],
+      "discounts": null
+    },
+    "geographic_coverage": {
+      "primary_territory": "España",
+      "worldwide_coverage": [
+        "Repatriación al país de origen",
+        "Traslado internacional"
+      ],
+      "special_conditions_abroad": "La cobertura es mundial siempre que la residencia del asegurado esté en territorio nacional."
+    },
+    "source_documents": [
+      {
+        "filename": "dips_decesos_repatriacion_canal_decesos_38627_1.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "dips_decesos_repatriacion_esp.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      }
+    ]
+  }
+}
