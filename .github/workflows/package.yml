@@ -1,0 +1,87 @@
+# Packaging and data checks. Job ids and names are kept identical to the
+# previous monoworkflow so required status checks keep matching.
+name: package
+
+on:
+  workflow_call:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+# Cancel superseded PR runs. Pushes to main are left to finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  data-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install uv and set the python version
+        uses: ./.github/actions/setup-python-uv
+        with:
+          python-version: "3.12"
+          sync: "true"
+
+      - name: Check data integrity
+        run: |
+          uv run python scripts/ci/check_data_integrity.py
+
+  build-and-test-package:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12"]
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install uv and set the python version
+        uses: ./.github/actions/setup-python-uv
+        with:
+          python-version: ${{ matrix.python-version }}
+          sync: "true"
+
+      - name: Build package
+        run: uv build
+
+      - name: Validate package
+        run: |
+          uv run python scripts/ci/check_package.py
+
+      - name: Store the distribution packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+
+  test-package-install:
+    needs:
+      - build-and-test-package
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12"]
+    steps:
+      - name: Download all the dists
+        uses: actions/download-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+
+      - name: Install uv and set the python version
+        uses: ./.github/actions/setup-python-uv
+        with:
+          python-version: ${{ matrix.python-version }}
+          activate-environment: "true"
+          enable-cache: "false"
+
+      - name: Install and verify package
+        run: |
+          uv pip install dist/*.whl
+          python -c "from insurance_product_data_sp import companies, distributors, branches, products; assert len(companies) > 1000; assert len(distributors) > 50000; assert len(branches) > 0; print(f'✓ Package smoke test passed: {len(companies)} companies, {len(distributors)} distributors, {len(branches)} branches, {len(products)} products')"

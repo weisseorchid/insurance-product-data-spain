@@ -97,6 +97,11 @@ Editable installs do not run the hook. From a checkout, run `uv run python -m sc
 
 ### 4. CI Workflow
 
+CI is split across two workflows, both of which run on every pull request and every push to `main`:
+
+- `.github/workflows/checks.yml` — code validation: hygiene, secrets, lockfile, lint (3.12), and tests (3.10, 3.11, 3.12).
+- `.github/workflows/package.yml` — packaging: `data-integrity`, `build-and-test-package`, and `test-package-install`.
+
 GitHub Actions automatically:
 1. Checks out code (includes JSONL files and the product tree)
 2. Installs dependencies (`uv sync --frozen --all-extras`, which includes the `pipeline` extra)
@@ -104,8 +109,6 @@ GitHub Actions automatically:
 4. Runs tests (against the built database)
 5. Builds the sdist and wheel with `uv build` (the hook rebuilds the database inside the isolated build)
 6. Verifies the wheel contains the database (`scripts/ci/check_package.py`)
-
-See `.github/workflows/checks.yml`
 
 ## Dependencies
 
@@ -134,7 +137,7 @@ PDFs and markdown are stored in a local cache (`.cache/insurance-docs/`) for dev
 
 ## CI Checks
 
-The repository runs automated checks on every PR and push to main:
+The repository runs automated checks on every PR and push to main. Code validation jobs live in `.github/workflows/checks.yml`; packaging and data-integrity jobs live in `.github/workflows/package.yml`.
 
 ### Running Checks Locally
 
