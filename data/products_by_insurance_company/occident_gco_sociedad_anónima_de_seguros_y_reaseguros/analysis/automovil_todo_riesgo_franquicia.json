@@ -1,0 +1,649 @@
+{
+  "product_id": "urn:C0468-03",
+  "company_key": "C0468",
+  "product_name": "automovil_todo_riesgo_franquicia",
+  "branches": [
+    "03",
+    "10"
+  ],
+  "source_url": "https://www.occident.com/sgi/seguros-coche/todo-riesgo-franquicia",
+  "document_references": [],
+  "analysis_path": null,
+  "fetched_at": null,
+  "metadata": {
+    "analyzed_at": "2026-12-01T13:24:04.579107+00:00",
+    "analyzer_version": "1.0.0",
+    "quality_flags": {
+      "has_known_quality_issues": false,
+      "untrusted": false,
+      "incomplete_inputs": false
+    },
+    "analysis_provenance": {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "schema_version": "1.0",
+      "input_hash": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f",
+      "markdown_hashes": {
+        "dips_automoviles_esp.md": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f"
+      },
+      "markdown_files": [
+        "dips_automoviles_esp.md"
+      ]
+    }
+  },
+  "analysis": {
+    "product_summary": {
+      "product_type": "Seguro de Automóviles Todo Riesgo con Franquicia",
+      "target_audience": "Particulares y empresas (coberturas adaptables según necesidad)",
+      "description_es": "Seguro de automóviles de cobertura amplia que combina protección integral para el vehículo, conductor y terceros, con opción de franquicia para reducir la prima. Incluye coberturas básicas obligatorias (Responsabilidad Civil) y opcionales (Daños Propios, Robo, Lunetas, etc.), junto con servicios adicionales como defensa jurídica, asistencia en viaje y protección de ocupantes. Permite personalización según las necesidades del asegurado, desde coberturas mínimas hasta paquetes completos con servicios de valor añadido.",
+      "description_en": "Comprehensive car insurance that combines full protection for the vehicle, driver, and third parties, with the option of a franchise to reduce the premium. Includes mandatory basic coverages (Civil Liability) and optional coverages (Own Damage, Theft, Windscreens, etc.), along with additional services such as legal defense, travel assistance, and occupant protection. Allows customization according to the insured's needs, from minimum coverages to complete packages with added-value services.",
+      "key_benefits": [
+        "Cobertura amplia con opción de franquicia para reducir costes",
+        "Protección integral para vehículo, conductor y terceros",
+        "Servicios adicionales como defensa jurídica, asistencia en viaje y protección de ocupantes",
+        "Personalización de coberturas según necesidades del asegurado",
+        "Cobertura en el Espacio Económico Europeo y países asociados (Andorra, Serbia, Suiza)",
+        "Opción de pago fraccionado (mensual, trimestral, anual) con domiciliación bancaria"
+      ],
+      "insurance_company": "OCCIDENT GCO, SOCIEDAD ANÓNIMA DE SEGUROS Y REASEGUROS",
+      "administrative_code": "C0468"
+    },
+    "coverages": [
+      {
+        "name": "Responsabilidad Civil Circulación (Obligatoria)",
+        "category": "basic",
+        "description": "Cobertura obligatoria que garantiza la indemnización por daños causados a terceros (personas, animales o cosas) como consecuencia de la circulación del vehículo asegurado. Incluye la Responsabilidad Civil Obligatoria (RCO) y la Responsabilidad Civil Voluntaria (RCV) según la modalidad contratada.",
+        "covered_events": [
+          "Accidentes de circulación con daños a terceros",
+          "Daños materiales a terceros",
+          "Lesiones a terceros"
+        ],
+        "benefits": [
+          "Indemnización por daños a terceros hasta los límites legales y contractuales",
+          "Defensa jurídica en reclamaciones de terceros"
+        ],
+        "capital_or_limit": "15.000.000€ (límite legal mínimo en España para RCO)",
+        "waiting_period_days": null,
+        "conditions": [
+          "Válida en el territorio del Espacio Económico Europeo y países asociados (Andorra, Serbia, Suiza)",
+          "Excluye daños causados intencionadamente por el conductor o asegurado"
+        ]
+      },
+      {
+        "name": "Responsabilidad Civil como Peatón y Ciclista",
+        "category": "basic",
+        "description": "Cobertura que protege al asegurado cuando actúa como peatón o ciclista y causa daños a terceros, siempre que no sea por conducción de un vehículo a motor.",
+        "covered_events": [
+          "Daños causados por el asegurado como peatón",
+          "Daños causados por el asegurado como ciclista"
+        ],
+        "benefits": [
+          "Indemnización por daños a terceros hasta los límites contratados"
+        ],
+        "capital_or_limit": "15.000.000€ (límite legal mínimo en España)",
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Responsabilidad Civil Incendio",
+        "category": "basic",
+        "description": "Cobertura que garantiza la indemnización por daños causados a terceros como consecuencia de un incendio provocado por el vehículo asegurado.",
+        "covered_events": [
+          "Incendios del vehículo que afecten a terceros"
+        ],
+        "benefits": [
+          "Indemnización por daños a terceros hasta los límites contratados"
+        ],
+        "capital_or_limit": "15.000.000€ (límite legal mínimo en España)",
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Defensa Jurídica",
+        "category": "basic",
+        "description": "Servicio que incluye la defensa legal del asegurado en reclamaciones relacionadas con la circulación del vehículo, así como la reclamación de daños sufridos por el asegurado.",
+        "covered_events": [
+          "Reclamaciones por accidentes de circulación",
+          "Defensa en infracciones administrativas de tráfico",
+          "Reclamación de daños sufridos por el asegurado"
+        ],
+        "benefits": [
+          "Asesoría jurídica telefónica",
+          "Localización, defensa y tramitación en infracciones administrativas de tráfico",
+          "Servicio de alerta de multas de tráfico",
+          "Recuperación de puntos del carné de conducir",
+          "Indemnización mensual por pérdida o suspensión temporal del carné (hasta 300€/mes y máximo 6 meses)",
+          "Orientación médico telefónica"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "Válida en el territorio del Espacio Económico Europeo y países asociados"
+        ]
+      },
+      {
+        "name": "Rotura de Lunetas",
+        "category": "optional",
+        "description": "Cobertura que garantiza la reparación o sustitución de los cristales del vehículo (luneta delantera, trasera y laterales) en caso de rotura accidental o vandalismo.",
+        "covered_events": [
+          "Rotura accidental de lunetas",
+          "Vandalismo que afecte a los cristales"
+        ],
+        "benefits": [
+          "Reparación o sustitución de lunetas sin franquicia (según condiciones)",
+          "Asistencia en taller concertado"
+        ],
+        "capital_or_limit": "Hasta 1.200€ por siniestro",
+        "waiting_period_days": 0,
+        "conditions": [
+          "Excluye daños por mantenimiento inadecuado o uso indebido"
+        ]
+      },
+      {
+        "name": "Incendio",
+        "category": "optional",
+        "description": "Cobertura que indemniza los daños causados al vehículo como consecuencia de un incendio, ya sea por causas accidentales, eléctricas o intencionadas (excluyendo fraude).",
+        "covered_events": [
+          "Incendios accidentales",
+          "Incendios por fallos eléctricos",
+          "Incendios provocados por terceros (excluyendo fraude del asegurado)"
+        ],
+        "benefits": [
+          "Indemnización por daños materiales al vehículo hasta el valor de mercado o valor asegurado",
+          "Asistencia en taller concertado para reparación o sustitución"
+        ],
+        "capital_or_limit": "Hasta el valor de mercado del vehículo o valor asegurado",
+        "waiting_period_days": 0,
+        "conditions": [
+          "Excluye incendios provocados intencionadamente por el asegurado"
+        ]
+      },
+      {
+        "name": "Robo",
+        "category": "optional",
+        "description": "Cobertura que garantiza la indemnización en caso de robo total o parcial del vehículo, así como de sus accesorios y elementos fijos.",
+        "covered_events": [
+          "Robo total del vehículo",
+          "Robo parcial (accesorios o elementos fijos)",
+          "Robo con violencia o intimidación"
+        ],
+        "benefits": [
+          "Indemnización por el valor de mercado del vehículo o valor asegurado en caso de robo total",
+          "Indemnización por accesorios robados hasta el límite contratado",
+          "Asistencia en la denuncia ante las autoridades"
+        ],
+        "capital_or_limit": "Hasta el valor de mercado del vehículo o valor asegurado",
+        "waiting_period_days": 0,
+        "conditions": [
+          "Excluye robos por negligencia grave del asegurado (ej. dejar llaves puestas)"
+        ]
+      },
+      {
+        "name": "Daños Propios",
+        "category": "optional",
+        "description": "Cobertura que indemniza los daños materiales sufridos por el vehículo asegurado como consecuencia de un accidente, colisión, vuelco u otras causas externas no excluidas.",
+        "covered_events": [
+          "Accidentes de circulación",
+          "Colisiones con otros vehículos u objetos",
+          "Vuelcos o salidas de la calzada",
+          "Daños por fenómenos atmosféricos (granizo, inundación, etc.)",
+          "Daños por colisión con animales cinegéticos"
+        ],
+        "benefits": [
+          "Indemnización por reparación o sustitución del vehículo hasta el valor de mercado o valor asegurado",
+          "Asistencia en taller concertado"
+        ],
+        "capital_or_limit": "Hasta el valor de mercado del vehículo o valor asegurado",
+        "waiting_period_days": 0,
+        "conditions": [
+          "Aplicación de franquicia según modalidad contratada (ej. 300€, 500€, 1.000€)",
+          "Excluye daños por mantenimiento inadecuado o uso indebido"
+        ]
+      },
+      {
+        "name": "Accidentes del Conductor",
+        "category": "optional",
+        "description": "Cobertura que garantiza una indemnización en caso de lesiones o fallecimiento del conductor del vehículo asegurado como consecuencia de un accidente de circulación.",
+        "covered_events": [
+          "Accidentes de circulación con lesiones al conductor",
+          "Fallecimiento del conductor"
+        ],
+        "benefits": [
+          "Indemnización por invalidez permanente (hasta 100.000€)",
+          "Indemnización por fallecimiento (hasta 100.000€)",
+          "Gastos médicos y hospitalarios (hasta 6.000€)"
+        ],
+        "capital_or_limit": "Hasta 100.000€ por siniestro",
+        "waiting_period_days": 0,
+        "conditions": [
+          "Excluye lesiones por conducción bajo efectos de alcohol o drogas"
+        ]
+      },
+      {
+        "name": "Accidentes de los Ocupantes",
+        "category": "optional",
+        "description": "Cobertura que garantiza una indemnización en caso de lesiones o fallecimiento de los ocupantes del vehículo asegurado como consecuencia de un accidente de circulación.",
+        "covered_events": [
+          "Accidentes de circulación con lesiones a ocupantes",
+          "Fallecimiento de ocupantes"
+        ],
+        "benefits": [
+          "Indemnización por invalidez permanente (hasta 50.000€ por ocupante)",
+          "Indemnización por fallecimiento (hasta 50.000€ por ocupante)",
+          "Gastos médicos y hospitalarios (hasta 3.000€ por ocupante)"
+        ],
+        "capital_or_limit": "Hasta 50.000€ por ocupante y siniestro",
+        "waiting_period_days": 0,
+        "conditions": []
+      },
+      {
+        "name": "Gastos de Sepelio",
+        "category": "optional",
+        "description": "Cobertura que indemniza los gastos funerarios en caso de fallecimiento del conductor o ocupantes del vehículo asegurado como consecuencia de un accidente de circulación.",
+        "covered_events": [
+          "Fallecimiento del conductor o ocupantes por accidente de circulación"
+        ],
+        "benefits": [
+          "Indemnización por gastos de sepelio (hasta 3.000€)"
+        ],
+        "capital_or_limit": "Hasta 3.000€ por siniestro",
+        "waiting_period_days": 0,
+        "conditions": []
+      },
+      {
+        "name": "Asistencia Sanitaria",
+        "category": "optional",
+        "description": "Servicio que incluye la atención médica inmediata y la cobertura de gastos sanitarios derivados de un accidente de circulación.",
+        "covered_events": [
+          "Accidentes de circulación con lesiones"
+        ],
+        "benefits": [
+          "Asistencia médica inmediata",
+          "Cobertura de gastos sanitarios (hasta 6.000€)",
+          "Transporte sanitario urgente"
+        ],
+        "capital_or_limit": "Hasta 6.000€ por siniestro",
+        "waiting_period_days": 0,
+        "conditions": []
+      },
+      {
+        "name": "Asistencia Psicológica",
+        "category": "optional",
+        "description": "Servicio que incluye apoyo psicológico para el conductor y ocupantes tras un accidente de circulación.",
+        "covered_events": [
+          "Accidentes de circulación con impacto psicológico"
+        ],
+        "benefits": [
+          "Sesiones de apoyo psicológico (hasta 10 sesiones por siniestro)"
+        ],
+        "capital_or_limit": "Hasta 1.500€ por siniestro",
+        "waiting_period_days": 0,
+        "conditions": []
+      },
+      {
+        "name": "Asistencia en Viaje",
+        "category": "included_service",
+        "description": "Servicio de asistencia en carretera y viaje que incluye remolque, transporte alternativo, alojamiento y otros servicios en caso de avería o accidente del vehículo asegurado.",
+        "covered_events": [
+          "Averías mecánicas",
+          "Accidentes de circulación",
+          "Pérdida de llaves",
+          "Robo del vehículo"
+        ],
+        "benefits": [
+          "Remolque del vehículo hasta el taller más cercano",
+          "Transporte alternativo (taxi, tren, autobús)",
+          "Alojamiento en hotel (hasta 150€/noche y máximo 3 noches)",
+          "Envío de piezas de repuesto",
+          "Localización de talleres concertados"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": 0,
+        "conditions": [
+          "Válida en el territorio del Espacio Económico Europeo y países asociados",
+          "Excluye averías por mantenimiento inadecuado"
+        ]
+      },
+      {
+        "name": "Servicio de Gestoría",
+        "category": "included_service",
+        "description": "Servicio que incluye la gestión de trámites administrativos relacionados con el vehículo y el seguro, como notificaciones de multas, reclamaciones o trámites de siniestros.",
+        "covered_events": [
+          "Trámites administrativos relacionados con el vehículo",
+          "Reclamaciones de multas",
+          "Gestión de siniestros"
+        ],
+        "benefits": [
+          "Gestión de notificaciones de multas",
+          "Reclamación de multas injustas",
+          "Coordinación con talleres y peritos"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": 0,
+        "conditions": []
+      },
+      {
+        "name": "Insolvencia de Terceros",
+        "category": "optional",
+        "description": "Cobertura que garantiza el pago de la indemnización por daños materiales causados por un tercero insolvente (ej. conductor sin seguro).",
+        "covered_events": [
+          "Daños materiales causados por un tercero sin seguro o insolvente"
+        ],
+        "benefits": [
+          "Indemnización por daños materiales (hasta 1.500€)"
+        ],
+        "capital_or_limit": "Hasta 1.500€ por siniestro",
+        "waiting_period_days": 0,
+        "conditions": [
+          "Excluye daños causados por el asegurado o personas vinculadas"
+        ]
+      },
+      {
+        "name": "Financiación de la Reparación",
+        "category": "included_service",
+        "description": "Servicio que facilita la financiación de las reparaciones del vehículo tras un siniestro, permitiendo el pago fraccionado de la franquicia o reparación.",
+        "covered_events": [
+          "Reparaciones del vehículo tras un siniestro"
+        ],
+        "benefits": [
+          "Financiación de la franquicia o reparación (hasta 3.000€)",
+          "Pago en cuotas sin intereses"
+        ],
+        "capital_or_limit": "Hasta 3.000€ por siniestro",
+        "waiting_period_days": 0,
+        "conditions": [
+          "Sujeto a aprobación crediticia"
+        ]
+      },
+      {
+        "name": "Limpieza del Vehículo",
+        "category": "included_service",
+        "description": "Servicio que incluye la limpieza profesional del vehículo tras un siniestro o accidente.",
+        "covered_events": [
+          "Siniestros o accidentes que requieran limpieza del vehículo"
+        ],
+        "benefits": [
+          "Limpieza profesional del vehículo (hasta 200€ por siniestro)"
+        ],
+        "capital_or_limit": "Hasta 200€ por siniestro",
+        "waiting_period_days": 0,
+        "conditions": []
+      },
+      {
+        "name": "Vehículo de Sustitución",
+        "category": "optional",
+        "description": "Cobertura que proporciona un vehículo de sustitución durante el tiempo que el vehículo asegurado esté en reparación tras un siniestro cubierto.",
+        "covered_events": [
+          "Reparaciones del vehículo tras un siniestro cubierto"
+        ],
+        "benefits": [
+          "Vehículo de sustitución (hasta 15 días por siniestro)",
+          "Coche de gama similar al asegurado"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": 0,
+        "conditions": [
+          "Excluye reparaciones por mantenimiento o averías no cubiertas"
+        ]
+      },
+      {
+        "name": "Duplicado de Llaves",
+        "category": "optional",
+        "description": "Cobertura que indemniza el coste de la duplicación de llaves del vehículo en caso de pérdida o robo.",
+        "covered_events": [
+          "Pérdida o robo de llaves del vehículo"
+        ],
+        "benefits": [
+          "Indemnización por duplicado de llaves (hasta 300€)"
+        ],
+        "capital_or_limit": "Hasta 300€ por siniestro",
+        "waiting_period_days": 0,
+        "conditions": [
+          "Excluye pérdida por negligencia grave"
+        ]
+      }
+    ],
+    "exclusions": [
+      {
+        "description": "Los hechos voluntariamente causados por el contratante, propietario, asegurado o conductor.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Los accidentes ocurridos bajo los efectos del alcohol, estupefacientes o similares.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Utilización del vehículo asegurado sin permiso de conducción o quebrantando la condena de anulación o retirada del mismo, o cuando el conductor causante de los daños sea condenado por un delito de 'omisión del deber de socorro'.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Los que se produzcan cuando por el contratante, asegurado o conductor se hubiesen infringido las disposiciones reglamentarias en cuanto a requisitos y número de personas transportadas, peso o medida de las cosas o animales que pudieran transportarse o forma de acondicionarlas, siempre que la infracción haya sido la causa determinante del accidente.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Los daños materiales sufridos por las cosas transportadas en el mismo.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Los hechos que se produzcan con ocasión de la participación del vehículo asegurado en carreras, concursos, pruebas preparatorias o cualquier otro tipo de competición.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "La defensa del asegurado por delitos contra la seguridad en el tráfico u omisión del deber de socorro.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "No quedan cubiertas las averías mecánicas.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Los cubiertos por el Consorcio de Compensación de Seguros.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Daños causados a terceros no cubiertos por la Responsabilidad Civil (ej. daños intencionados).",
+        "category": "Específica a cobertura RC",
+        "legal_reference": null
+      },
+      {
+        "description": "Daños por mantenimiento inadecuado o uso indebido del vehículo.",
+        "category": "Específica a coberturas de vehículo",
+        "legal_reference": null
+      },
+      {
+        "description": "Robos por negligencia grave del asegurado (ej. dejar llaves puestas).",
+        "category": "Específica a cobertura Robo",
+        "legal_reference": null
+      },
+      {
+        "description": "Averías por mantenimiento inadecuado en el servicio de asistencia en viaje.",
+        "category": "Específica a servicio Asistencia en Viaje",
+        "legal_reference": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "coverage_name": "Responsabilidad Civil Circulación",
+        "limit_type": "maximum_amount",
+        "limit_value": "15.000.000€ (límite legal mínimo en España)",
+        "conditions": "Válida en el territorio del Espacio Económico Europeo y países asociados"
+      },
+      {
+        "coverage_name": "Rotura de Lunetas",
+        "limit_type": "maximum_amount",
+        "limit_value": "1.200€ por siniestro",
+        "conditions": "Sin franquicia en la mayoría de modalidades"
+      },
+      {
+        "coverage_name": "Incendio",
+        "limit_type": "maximum_amount",
+        "limit_value": "Valor de mercado del vehículo o valor asegurado",
+        "conditions": "Excluye incendios provocados intencionadamente"
+      },
+      {
+        "coverage_name": "Robo",
+        "limit_type": "maximum_amount",
+        "limit_value": "Valor de mercado del vehículo o valor asegurado",
+        "conditions": "Excluye robos por negligencia grave"
+      },
+      {
+        "coverage_name": "Daños Propios",
+        "limit_type": "maximum_amount",
+        "limit_value": "Valor de mercado del vehículo o valor asegurado",
+        "conditions": "Aplicación de franquicia según modalidad (ej. 300€, 500€, 1.000€)"
+      },
+      {
+        "coverage_name": "Accidentes del Conductor",
+        "limit_type": "maximum_amount",
+        "limit_value": "100.000€ por siniestro",
+        "conditions": "Excluye lesiones por conducción bajo efectos de alcohol o drogas"
+      },
+      {
+        "coverage_name": "Accidentes de los Ocupantes",
+        "limit_type": "maximum_amount",
+        "limit_value": "50.000€ por ocupante y siniestro",
+        "conditions": null
+      },
+      {
+        "coverage_name": "Gastos de Sepelio",
+        "limit_type": "maximum_amount",
+        "limit_value": "3.000€ por siniestro",
+        "conditions": null
+      },
+      {
+        "coverage_name": "Asistencia Sanitaria",
+        "limit_type": "maximum_amount",
+        "limit_value": "6.000€ por siniestro",
+        "conditions": null
+      },
+      {
+        "coverage_name": "Asistencia Psicológica",
+        "limit_type": "sessions_per_year",
+        "limit_value": "10 sesiones por siniestro",
+        "conditions": null
+      },
+      {
+        "coverage_name": "Asistencia en Viaje",
+        "limit_type": "days_per_year",
+        "limit_value": "3 noches de alojamiento",
+        "conditions": "Hasta 150€/noche"
+      },
+      {
+        "coverage_name": "Insolvencia de Terceros",
+        "limit_type": "maximum_amount",
+        "limit_value": "1.500€ por siniestro",
+        "conditions": "Excluye daños causados por el asegurado o personas vinculadas"
+      },
+      {
+        "coverage_name": "Financiación de la Reparación",
+        "limit_type": "maximum_amount",
+        "limit_value": "3.000€ por siniestro",
+        "conditions": "Sujeto a aprobación crediticia"
+      },
+      {
+        "coverage_name": "Limpieza del Vehículo",
+        "limit_type": "maximum_amount",
+        "limit_value": "200€ por siniestro",
+        "conditions": null
+      },
+      {
+        "coverage_name": "Vehículo de Sustitución",
+        "limit_type": "days_per_year",
+        "limit_value": "15 días por siniestro",
+        "conditions": "Coche de gama similar al asegurado"
+      },
+      {
+        "coverage_name": "Duplicado de Llaves",
+        "limit_type": "maximum_amount",
+        "limit_value": "300€ por siniestro",
+        "conditions": "Excluye pérdida por negligencia grave"
+      }
+    ],
+    "obligations": {
+      "general_obligations": [
+        "Facilitar información veraz y precisa al contratar el seguro y comunicar, a lo largo del contrato, las variaciones que ocurran sobre el riesgo, tan pronto como sea posible.",
+        "Atender el pago del recibo del seguro en el momento en que le sea presentado al cobro.",
+        "Comunicar a la aseguradora la ocurrencia del accidente en un plazo máximo de 7 días de haberlo conocido, y facilitar toda la información sobre sus circunstancias y consecuencias, así como la información adicional y/o documentación que le sea solicitada.",
+        "Emplear los medios a su alcance para aminorar, en lo posible, las consecuencias del accidente.",
+        "No conducir el vehículo bajo los efectos del alcohol, estupefacientes o similares.",
+        "Respetar las normas de tráfico y las condiciones de transporte de personas y mercancías.",
+        "Mantener el vehículo en condiciones óptimas de uso y realizar las revisiones técnicas obligatorias (ITV) en plazo."
+      ],
+      "claim_notification_deadline_days": 7,
+      "claim_obligations": [
+        "Facilitar toda la información y documentación solicitada por la aseguradora para la gestión del siniestro.",
+        "No realizar reparaciones del vehículo sin autorización previa de la aseguradora (excepto en casos de urgencia).",
+        "Permitir la inspección del vehículo por parte de la aseguradora o peritos designados.",
+        "No abandonar el lugar del accidente sin cumplir con las obligaciones legales (ej. auxilio a víctimas)."
+      ]
+    },
+    "contract_terms": {
+      "duration": "Anual con renovación automática",
+      "renewal_type": "automatic",
+      "cancellation_notice_days_policyholder": 30,
+      "cancellation_notice_days_insurer": 30,
+      "termination_causes": [
+        "Incumplimiento de las obligaciones del asegurado (ej. no pago de primas, declaración falsa del riesgo)",
+        "Conducta dolosa del asegurado o conductor (ej. conducción bajo efectos de alcohol o drogas)",
+        "Cambio de titularidad del vehículo sin comunicación a la aseguradora",
+        "Venta o transferencia del vehículo asegurado",
+        "Fusión, absorción o liquidación de la aseguradora",
+        "Fuerza mayor que impida la continuidad del contrato"
+      ],
+      "payment_method": "Domiciliación bancaria, tarjeta de crédito o débito",
+      "payment_frequency": [
+        "mensual",
+        "trimestral",
+        "anual"
+      ]
+    },
+    "pricing": {
+      "base_premium": null,
+      "copay_info": "Aplicación de franquicia en coberturas de Daños Propios (ej. 300€, 500€, 1.000€) según modalidad contratada. El asegurado asume parte del coste del siniestro.",
+      "pricing_factors": [
+        "Valor del vehículo asegurado",
+        "Edad y experiencia del conductor principal",
+        "Historial de siniestros del asegurado",
+        "Uso del vehículo (particular, profesional, km anuales)",
+        "Zona de residencia (riesgo de siniestros en la zona)",
+        "Coberturas contratadas (básicas u opcionales)",
+        "Franquicia elegida (a mayor franquicia, menor prima)",
+        "Antigüedad del conductor principal",
+        "Tipo de vehículo (potencia, modelo, riesgo asociado)"
+      ],
+      "discounts": [
+        "Descuento por no siniestralidad (bonus-malus)",
+        "Descuento por pago anual (vs. fraccionado)",
+        "Descuento por contratación de múltiples coberturas (pack)",
+        "Descuento por instalación de sistemas antirrobo o localizadores GPS",
+        "Descuento por ser cliente de otros productos de la aseguradora (ej. hogar, vida)"
+      ]
+    },
+    "geographic_coverage": {
+      "primary_territory": "España",
+      "worldwide_coverage": [
+        "Responsabilidad Civil Circulación (RCO y RCV)",
+        "Responsabilidad Civil como Peatón y Ciclista",
+        "Responsabilidad Civil Incendio",
+        "Defensa Jurídica"
+      ],
+      "special_conditions_abroad": "Las coberturas de Daños Propios, Robo, Lunetas e Incendio pueden tener limitaciones o exclusiones fuera del territorio del Espacio Económico Europeo y países asociados. Se recomienda consultar las condiciones específicas para viajes fuera de la UE."
+    },
+    "source_documents": [
+      {
+        "filename": "dips_automoviles_esp.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      }
+    ]
+  }
+}

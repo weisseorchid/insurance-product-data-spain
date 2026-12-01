@@ -1,0 +1,249 @@
+{
+  "product_id": "urn:C0468-12",
+  "company_key": "C0468",
+  "product_name": "decesos_senior",
+  "branches": [
+    "19"
+  ],
+  "source_url": "https://www.occident.com/sgi/seguros-decesos/prima-unica",
+  "document_references": [],
+  "analysis_path": null,
+  "fetched_at": null,
+  "metadata": {
+    "analyzed_at": "2026-12-01T13:27:29.622254+00:00",
+    "analyzer_version": "1.0.0",
+    "quality_flags": {
+      "has_known_quality_issues": false,
+      "untrusted": false,
+      "incomplete_inputs": false
+    },
+    "analysis_provenance": {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "schema_version": "1.0",
+      "input_hash": "7f5aa59a377c7e29889c702c23b9be953ab610ce296461622177d4c2e919a977",
+      "markdown_hashes": {
+        "dips_decesos_senior_esp.md": "7f5aa59a377c7e29889c702c23b9be953ab610ce296461622177d4c2e919a977"
+      },
+      "markdown_files": [
+        "dips_decesos_senior_esp.md"
+      ]
+    }
+  },
+  "analysis": {
+    "product_summary": {
+      "product_type": "Seguro de Decesos",
+      "target_audience": "Personas mayores (Senior)",
+      "description_es": "Seguro de decesos a prima única que garantiza la prestación del servicio funerario contratado en caso de fallecimiento del asegurado. Incluye servicios adicionales como traslados nacionales e internacionales, consulta jurídica telefónica, orientación médica, gestión relacionada con el óbito, testamento online, borrado digital y testamento vital. La cobertura es mundial, siempre que la residencia del asegurado esté en territorio nacional. En caso de que el asegurador no pueda proporcionar el servicio funerario por causas ajenas a su voluntad, se abonará la suma asegurada a los herederos.",
+      "description_en": "Life insurance policy with a single premium that guarantees the provision of the contracted funeral service in the event of the insured's death. Includes additional services such as national and international transfers, telephone legal advice, medical guidance, management related to the death, online will, digital deletion, and living will. Coverage is worldwide as long as the insured's residence is in Spain. If the insurer cannot provide the funeral service due to reasons beyond its control, the insured sum will be paid to the heirs.",
+      "key_benefits": [
+        "Prestación del servicio funerario contratado",
+        "Traslado nacional e internacional incluido",
+        "Consulta jurídica y orientación médica telefónica",
+        "Servicios de gestión funeraria (gestoría, testamento online, borrado digital, testamento vital)",
+        "Cobertura mundial si la residencia está en España",
+        "Pago de suma asegurada si el servicio no puede ser proporcionado por causas ajenas al asegurador"
+      ],
+      "insurance_company": "OCCIDENT GCO, SOCIEDAD ANÓNIMA DE SEGUROS Y REASEGUROS",
+      "administrative_code": "C0468"
+    },
+    "coverages": [
+      {
+        "name": "Prestación de servicio funerario",
+        "category": "basic",
+        "description": "Garantía de prestación del servicio funerario contratado según lo descrito en el contrato. Incluye la descripción exhaustiva del servicio funerario. El capital asegurado actúa como límite de la prestación del servicio funerario en caso de que el servicio a prestar sea diferente al estipulado en el contrato.",
+        "covered_events": [
+          "Fallecimiento del asegurado"
+        ],
+        "benefits": [
+          "Prestación del servicio funerario contratado",
+          "Pago de la suma asegurada a los herederos si el servicio no puede ser proporcionado por causas ajenas al asegurador"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "El servicio funerario debe estar descrito en el contrato",
+          "El capital asegurado es el límite de la prestación del servicio funerario si este difiere del estipulado"
+        ]
+      },
+      {
+        "name": "Traslado nacional",
+        "category": "basic",
+        "description": "Traslado del asegurado fallecido a cualquier cementerio del territorio nacional.",
+        "covered_events": [
+          "Fallecimiento del asegurado"
+        ],
+        "benefits": [
+          "Traslado a cualquier cementerio en España"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Traslado internacional",
+        "category": "basic",
+        "description": "Repatriación del asegurado fallecido desde cualquier lugar del mundo hasta el lugar de residencia en el territorio nacional.",
+        "covered_events": [
+          "Fallecimiento del asegurado"
+        ],
+        "benefits": [
+          "Repatriación desde cualquier país al lugar de residencia en España"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Consulta jurídica telefónica",
+        "category": "included_service",
+        "description": "Servicio de consulta jurídica por teléfono para orientación legal.",
+        "covered_events": [
+          "Fallecimiento del asegurado",
+          "Necesidad de orientación legal"
+        ],
+        "benefits": [
+          "Asesoramiento jurídico telefónico"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Orientación médica telefónica",
+        "category": "included_service",
+        "description": "Servicio de orientación médica por teléfono para asesoramiento en situaciones de salud.",
+        "covered_events": [
+          "Fallecimiento del asegurado",
+          "Necesidad de orientación médica"
+        ],
+        "benefits": [
+          "Asesoramiento médico telefónico"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Servicio de gestoría relacionada con el óbito",
+        "category": "included_service",
+        "description": "Servicio de gestión administrativa relacionada con el fallecimiento del asegurado (trámites funerarios, documentación, etc.).",
+        "covered_events": [
+          "Fallecimiento del asegurado"
+        ],
+        "benefits": [
+          "Gestión de trámites funerarios y documentación"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Testamento online",
+        "category": "included_service",
+        "description": "Servicio de elaboración de testamento online.",
+        "covered_events": [
+          "Necesidad de testamento"
+        ],
+        "benefits": [
+          "Elaboración de testamento online"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Borrado digital",
+        "category": "included_service",
+        "description": "Servicio de borrado de perfiles digitales del asegurado fallecido.",
+        "covered_events": [
+          "Fallecimiento del asegurado"
+        ],
+        "benefits": [
+          "Borrado de perfiles digitales"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Testamento vital",
+        "category": "included_service",
+        "description": "Servicio de elaboración de testamento vital o documento de voluntades anticipadas.",
+        "covered_events": [
+          "Necesidad de testamento vital"
+        ],
+        "benefits": [
+          "Elaboración de testamento vital"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      }
+    ],
+    "exclusions": [
+      {
+        "description": "Cualquier gasto o cobertura no contemplados en las condiciones generales o particulares del contrato.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Gastos o servicios funerarios no incluidos en la descripción del servicio funerario estipulado en el contrato.",
+        "category": "Specific to coverage 'Prestación de servicio funerario'",
+        "legal_reference": null
+      }
+    ],
+    "limits_and_restrictions": [],
+    "obligations": {
+      "general_obligations": [
+        "Contestar verazmente al cuestionario de salud de la solicitud del seguro",
+        "Pagar los recibos estipulados en el contrato",
+        "Comunicar al asegurador cualquier cambio de domicilio de los asegurados en póliza"
+      ],
+      "claim_notification_deadline_days": null,
+      "claim_obligations": [
+        "En caso de fallecimiento de un asegurado, comunicar inmediatamente al asegurador llamando al centro de relación con el cliente de Occident (917 83 83 83) indicando el número de póliza y el nombre del asegurado fallecido. Servicio 24 horas los 365 días del año."
+      ]
+    },
+    "contract_terms": {
+      "duration": "Vitalicia (hasta el fallecimiento del último asegurado del contrato)",
+      "renewal_type": "No aplica (prima única)",
+      "cancellation_notice_days_policyholder": null,
+      "cancellation_notice_days_insurer": null,
+      "termination_causes": [
+        "Fallecimiento del último asegurado del contrato",
+        "Petición expresa del tomador del contrato"
+      ],
+      "payment_method": "Domiciliación bancaria o en efectivo",
+      "payment_frequency": [
+        "única"
+      ]
+    },
+    "pricing": {
+      "base_premium": null,
+      "copay_info": null,
+      "pricing_factors": [],
+      "discounts": []
+    },
+    "geographic_coverage": {
+      "primary_territory": "España",
+      "worldwide_coverage": [
+        "Traslado internacional",
+        "Consulta jurídica telefónica",
+        "Orientación médica telefónica",
+        "Servicio gestoría relacionada con el óbito",
+        "Testamento online",
+        "Borrado digital",
+        "Testamento vital"
+      ],
+      "special_conditions_abroad": "La cobertura es mundial siempre que la residencia del asegurado esté en territorio nacional. El traslado internacional cubre la repatriación desde cualquier lugar del mundo al lugar de residencia en España."
+    },
+    "source_documents": [
+      {
+        "filename": "dips_decesos_senior_esp.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,548 @@
+{
+  "product_id": "urn:C0468-09",
+  "company_key": "C0468",
+  "product_name": "salud_bienestar",
+  "branches": [
+    "02"
+  ],
+  "source_url": "https://www.occident.com/sgi/seguros-salud/bienestar-medico-sin-carencia",
+  "document_references": [],
+  "analysis_path": null,
+  "fetched_at": null,
+  "metadata": {
+    "analyzed_at": "2026-12-01T13:26:53.672802+00:00",
+    "analyzer_version": "1.0.0",
+    "quality_flags": {
+      "has_known_quality_issues": false,
+      "untrusted": false,
+      "incomplete_inputs": false
+    },
+    "analysis_provenance": {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "schema_version": "1.0",
+      "input_hash": "a0658f72eb86d34934d90d393a332404f9846b0d6ef149c91ac4b215895044c3",
+      "markdown_hashes": {
+        "dips_salud_bienestar_esp.md": "a0658f72eb86d34934d90d393a332404f9846b0d6ef149c91ac4b215895044c3"
+      },
+      "markdown_files": [
+        "dips_salud_bienestar_esp.md"
+      ]
+    }
+  },
+  "analysis": {
+    "product_summary": {
+      "product_type": "Seguro de Salud",
+      "target_audience": "Particulares (modalidades Bienestar y Bienestar Senior)",
+      "description_es": "Seguro de salud que ofrece asistencia sanitaria a precios reducidos mediante acceso a un cuadro médico franquiciado, así como servicios de bienestar y cuidado personal, salud dental, orientación médica telefónica y revisiones optométricas y auditivas. Incluye dos modalidades de contratación: Bienestar (para público general) y Bienestar Senior (para mayores de 65 años).",
+      "description_en": "Health insurance that provides reduced-price healthcare through access to a franchised medical network, as well as wellness and personal care services, dental health, telephone medical guidance, and optometric and auditory reviews. Includes two contracting modalities: Bienestar (for general public) and Bienestar Senior (for people over 65).",
+      "key_benefits": [
+        "Acceso a cuadro médico franquiciado con precios reducidos",
+        "Servicios de bienestar y cuidado personal",
+        "Salud dental incluida",
+        "Orientación médica telefónica 24/7",
+        "Revisión optométrica y auditiva anual",
+        "Segunda opinión médica",
+        "Cobertura en modalidad Bienestar Senior: rehabilitación cardíaca, atención domiciliaria y convalecencia posthospitalaria",
+        "Dos visitas anuales gratuitas en especialidades clave (dietista, psicología, pediatría en Bienestar; dietista, psicología, geriatría, fisioterapia y podología en Bienestar Senior)"
+      ],
+      "insurance_company": "Occident GCO, Sociedad Anónima de Seguros y Reaseguros",
+      "administrative_code": "C0468"
+    },
+    "coverages": [
+      {
+        "name": "Medicina general y atención primaria",
+        "category": "basic",
+        "description": "Cobertura de consultas y atención médica primaria en el cuadro médico franquiciado.",
+        "covered_events": [
+          "Consultas médicas de atención primaria",
+          "Tratamientos médicos básicos"
+        ],
+        "benefits": [
+          "Acceso a consultas con médicos de atención primaria"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Especialidades médico-quirúrgicas",
+        "category": "basic",
+        "description": "Cobertura de consultas y tratamientos en especialidades médico-quirúrgicas incluidas en el cuadro médico.",
+        "covered_events": [
+          "Consultas con especialistas médico-quirúrgicos",
+          "Tratamientos especializados"
+        ],
+        "benefits": [
+          "Acceso a especialistas médico-quirúrgicos"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Hospitalización e intervenciones quirúrgicas",
+        "category": "basic",
+        "description": "Cobertura de hospitalización y cirugías en centros concertados del cuadro médico.",
+        "covered_events": [
+          "Hospitalización por enfermedad o accidente",
+          "Intervenciones quirúrgicas"
+        ],
+        "benefits": [
+          "Gastos de hospitalización y cirugía en centros concertados"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Medios de diagnóstico y terapéuticos",
+        "category": "basic",
+        "description": "Cobertura de pruebas diagnósticas y tratamientos terapéuticos en el cuadro médico.",
+        "covered_events": [
+          "Pruebas diagnósticas (analíticas, radiografías, resonancias, etc.)",
+          "Tratamientos terapéuticos"
+        ],
+        "benefits": [
+          "Acceso a pruebas diagnósticas y tratamientos terapéuticos"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Cirugía ambulatoria",
+        "category": "basic",
+        "description": "Cobertura de intervenciones quirúrgicas que no requieren hospitalización.",
+        "covered_events": [
+          "Intervenciones quirúrgicas ambulatorias"
+        ],
+        "benefits": [
+          "Gastos de cirugía ambulatoria en centros concertados"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Medicina alternativa",
+        "category": "basic",
+        "description": "Cobertura de tratamientos de medicina alternativa en el cuadro médico.",
+        "covered_events": [
+          "Tratamientos de acupuntura, homeopatía, osteopatía, etc."
+        ],
+        "benefits": [
+          "Acceso a tratamientos de medicina alternativa"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Psicología, pedagogía, logopedia y foniatría",
+        "category": "basic",
+        "description": "Cobertura de servicios de psicología, pedagogía, logopedia y foniatría en el cuadro médico.",
+        "covered_events": [
+          "Consultas con psicólogos, pedagogos, logopedas y foniatras"
+        ],
+        "benefits": [
+          "Acceso a servicios de psicología, pedagogía, logopedia y foniatría"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Podología",
+        "category": "basic",
+        "description": "Cobertura de servicios de podología en el cuadro médico.",
+        "covered_events": [
+          "Consultas y tratamientos podológicos"
+        ],
+        "benefits": [
+          "Acceso a servicios de podología"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Ortopedia",
+        "category": "basic",
+        "description": "Cobertura de servicios de ortopedia en el cuadro médico.",
+        "covered_events": [
+          "Suministro de ortesis y prótesis"
+        ],
+        "benefits": [
+          "Acceso a servicios de ortopedia"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Óptica",
+        "category": "basic",
+        "description": "Cobertura de servicios ópticos en el cuadro médico.",
+        "covered_events": [
+          "Revisión optométrica",
+          "Suministro de gafas o lentes de contacto"
+        ],
+        "benefits": [
+          "Acceso a servicios ópticos"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Audífonos",
+        "category": "basic",
+        "description": "Cobertura de servicios de audiología en el cuadro médico.",
+        "covered_events": [
+          "Revisión auditiva",
+          "Suministro de audífonos"
+        ],
+        "benefits": [
+          "Acceso a servicios de audiología"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Veterinarios",
+        "category": "basic",
+        "description": "Cobertura de servicios veterinarios en el cuadro médico.",
+        "covered_events": [
+          "Consultas y tratamientos veterinarios"
+        ],
+        "benefits": [
+          "Acceso a servicios veterinarios"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Centros deportivos y medicina del deporte",
+        "category": "basic",
+        "description": "Cobertura de servicios en centros deportivos y medicina del deporte en el cuadro médico.",
+        "covered_events": [
+          "Consultas y tratamientos en centros deportivos",
+          "Rehabilitación deportiva"
+        ],
+        "benefits": [
+          "Acceso a servicios de medicina del deporte"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Centros de reconocimiento para el permiso de conducir",
+        "category": "basic",
+        "description": "Cobertura de servicios de reconocimiento médico para la obtención o renovación del permiso de conducir en el cuadro médico.",
+        "covered_events": [
+          "Reconocimientos médicos para permiso de conducir"
+        ],
+        "benefits": [
+          "Acceso a servicios de reconocimiento médico para permiso de conducir"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Tratamientos de cuidado personal",
+        "category": "basic",
+        "description": "Cobertura de tratamientos de cuidado personal en el cuadro médico.",
+        "covered_events": [
+          "Tratamientos de estética, masajes, etc."
+        ],
+        "benefits": [
+          "Acceso a tratamientos de cuidado personal"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Salud dental",
+        "category": "basic",
+        "description": "Cobertura de servicios odontológicos en el cuadro médico.",
+        "covered_events": [
+          "Consultas odontológicas",
+          "Tratamientos dentales básicos y especializados"
+        ],
+        "benefits": [
+          "Acceso a servicios de salud dental"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Orientación médica telefónica",
+        "category": "basic",
+        "description": "Servicio de orientación médica telefónica 24/7 para consultas no urgentes.",
+        "covered_events": [
+          "Consultas médicas no urgentes por teléfono"
+        ],
+        "benefits": [
+          "Asesoramiento médico telefónico"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Segunda opinión médica",
+        "category": "basic",
+        "description": "Servicio de segunda opinión médica para diagnósticos complejos.",
+        "covered_events": [
+          "Solicitud de segunda opinión médica"
+        ],
+        "benefits": [
+          "Acceso a segunda opinión médica"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Servicio optométrico y auditivo",
+        "category": "basic",
+        "description": "Cobertura de revisiones optométricas y auditivas anuales.",
+        "covered_events": [
+          "Revisión optométrica anual",
+          "Revisión auditiva anual"
+        ],
+        "benefits": [
+          "Acceso a revisiones optométricas y auditivas"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Rehabilitación cardíaca (modalidad Senior)",
+        "category": "basic",
+        "description": "Cobertura de rehabilitación cardíaca exclusiva para la modalidad Bienestar Senior.",
+        "covered_events": [
+          "Programas de rehabilitación cardíaca"
+        ],
+        "benefits": [
+          "Acceso a programas de rehabilitación cardíaca"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "Exclusivo para modalidad Bienestar Senior"
+        ]
+      },
+      {
+        "name": "Servicios de atención domiciliaria (modalidad Senior)",
+        "category": "basic",
+        "description": "Cobertura de servicios de atención domiciliaria exclusiva para la modalidad Bienestar Senior.",
+        "covered_events": [
+          "Atención médica y cuidados en domicilio"
+        ],
+        "benefits": [
+          "Acceso a servicios de atención domiciliaria"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "Exclusivo para modalidad Bienestar Senior"
+        ]
+      },
+      {
+        "name": "Servicio de convalecencia posthospitalaria",
+        "category": "basic",
+        "description": "Cobertura de servicios de convalecencia posthospitalaria.",
+        "covered_events": [
+          "Recuperación posthospitalaria"
+        ],
+        "benefits": [
+          "Acceso a servicios de convalecencia posthospitalaria"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Dos visitas anuales gratuitas (modalidad Bienestar)",
+        "category": "basic",
+        "description": "Dos visitas anuales gratuitas en especialidades clave para la modalidad Bienestar.",
+        "covered_events": [
+          "Consultas con dietista, psicólogo o pediatra"
+        ],
+        "benefits": [
+          "Dos visitas anuales gratuitas en dietista, psicología o pediatría"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "Exclusivo para modalidad Bienestar",
+          "Aplicable a dietista, psicología y pediatría"
+        ]
+      },
+      {
+        "name": "Dos visitas anuales gratuitas (modalidad Bienestar Senior)",
+        "category": "basic",
+        "description": "Dos visitas anuales gratuitas en especialidades clave para la modalidad Bienestar Senior.",
+        "covered_events": [
+          "Consultas con dietista, psicólogo, geriatra, fisioterapeuta o podólogo"
+        ],
+        "benefits": [
+          "Dos visitas anuales gratuitas en dietista, psicología, geriatría, fisioterapia o podología"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "Exclusivo para modalidad Bienestar Senior",
+          "Aplicable a dietista, psicología, geriatría, fisioterapia y podología"
+        ]
+      }
+    ],
+    "exclusions": [
+      {
+        "description": "Asistencia derivada de enfermedades o lesiones ocasionadas por negligencia o imprudencia del asegurado.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Asistencia derivada de enfermedades o lesiones ocasionadas por intento de suicidio.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Asistencia derivada de enfermedades o lesiones causadas intencionadamente por el asegurado a sí mismo.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Enfermedades y accidentes a consecuencia de agresiones, alborotos, riñas, delitos, guerras civiles, internaciones o coloniales, rebeliones, revoluciones, motines, alzamientos, represiones y maniobras militares, aún en tiempo de paz.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Enfermedades y accidentes relacionados directa o indirectamente con radiación nuclear o contaminación radiactiva.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Enfermedades y accidentes causadas por cataclismos como terremotos, inundaciones, erupciones volcánicas y otros fenómenos sísmicos o meteorológicos.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Enfermedades causadas por epidemias declaradas oficialmente.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Enfermedades y accidentes derivados de la participación en carreras o competiciones realizadas a nivel profesional, de federación o que comporten la posibilidad de premios.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Honorarios de personas no autorizadas para ejercer la profesión médica o sanitaria requerida en cada caso.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Gastos no contemplados en las condiciones generales o particulares de la póliza.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Asistencia sanitaria prestada en hospitales o por facultativos distintos a los que se relacionan en el cuadro médico ofrecido al asegurado.",
+        "category": "General",
+        "legal_reference": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "coverage_name": "Todas las coberturas",
+        "limit_type": "franquicia_con_cargo_asegurado",
+        "limit_value": "Todas las actuaciones médicas y asistenciales son franquiciadas con cargo al asegurado, excepto las dos visitas anuales gratuitas en especialidades clave.",
+        "conditions": "El asegurado debe abonar un copago por cada acto médico o asistencial, salvo en las dos visitas anuales gratuitas mencionadas."
+      },
+      {
+        "coverage_name": "Visitas gratuitas (modalidad Bienestar)",
+        "limit_type": "número_de_visitas_por_año",
+        "limit_value": "2 visitas anuales",
+        "conditions": "Exclusivo para modalidad Bienestar. Aplicable a dietista, psicología y pediatría."
+      },
+      {
+        "coverage_name": "Visitas gratuitas (modalidad Bienestar Senior)",
+        "limit_type": "número_de_visitas_por_año",
+        "limit_value": "2 visitas anuales",
+        "conditions": "Exclusivo para modalidad Bienestar Senior. Aplicable a dietista, psicología, geriatría, fisioterapia y podología."
+      }
+    ],
+    "obligations": {
+      "general_obligations": [
+        "Pagar los recibos estipulados en el contrato en los plazos pactados.",
+        "Comunicar al asegurador cualquier cambio de domicilio de los asegurados en póliza.",
+        "Facilitar información veraz y completa en el momento de la contratación y durante la vigencia del contrato.",
+        "Respetar las condiciones y limitaciones establecidas en la póliza y en el cuadro médico."
+      ],
+      "claim_notification_deadline_days": null,
+      "claim_obligations": [
+        "Presentar la documentación requerida por el asegurador para gestionar la asistencia médica.",
+        "Utilizar los servicios del cuadro médico concertado para recibir cobertura, salvo en situaciones de urgencia vital."
+      ]
+    },
+    "contract_terms": {
+      "duration": "Anual con renovación automática",
+      "renewal_type": "automatic",
+      "cancellation_notice_days_policyholder": 30,
+      "cancellation_notice_days_insurer": null,
+      "termination_causes": [
+        "Falta de pago de la prima",
+        "Incumplimiento grave de las obligaciones del asegurado",
+        "Falsedad en la declaración del riesgo",
+        "Decisión unilateral del asegurado con 1 mes de preaviso"
+      ],
+      "payment_method": "Transferencia, domiciliación bancaria o pago fraccionado (semestral, trimestral, bimestral o mensual con recargo)",
+      "payment_frequency": [
+        "anual",
+        "semestral",
+        "trimestral",
+        "bimestral",
+        "mensual"
+      ]
+    },
+    "pricing": {
+      "base_premium": null,
+      "copay_info": "Todas las actuaciones médicas y asistenciales son franquiciadas con cargo al asegurado, salvo las dos visitas anuales gratuitas en especialidades clave.",
+      "pricing_factors": [
+        "Edad del asegurado",
+        "Modalidad contratada (Bienestar o Bienestar Senior)",
+        "Número de asegurados en la póliza",
+        "Zona geográfica de residencia",
+        "Nivel de cobertura adicional (si aplica)"
+      ],
+      "discounts": [
+        "Descuentos por pago anual anticipado",
+        "Descuentos por familia numerosa",
+        "Descuentos por contratación de múltiples asegurados"
+      ]
+    },
+    "geographic_coverage": {
+      "primary_territory": "España",
+      "worldwide_coverage": null,
+      "special_conditions_abroad": "La asistencia se presta exclusivamente en España y en las localidades donde existan servicios concertados en el cuadro médico."
+    },
+    "source_documents": [
+      {
+        "filename": "dips_salud_bienestar_esp.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Coverage
 
-Snapshot of first-batch insurers currently in this repository: Nationale-Nederlanden (C0737), Mutua Madrileña (M0083), Mapfre España (C0058), Mapfre Vida (C0511) and VidaCaixa (C0611).
+Snapshot of first-batch insurers currently in this repository: Nationale-Nederlanden (C0737), Mutua Madrileña (M0083), Mapfre España (C0058), Mapfre Vida (C0511), VidaCaixa (C0611) and Occident GCO (C0468).
 
 This document records what is in `data/` today, including known gaps and data-quality issues. It is not a completeness claim for the Spanish market.
 
@@ -102,5 +102,46 @@ Three analyses were reviewed against their source markdown:
 - **`cabk_destino_pias`.** Correctly described as a unit-linked PIAS in which the policyholder bears investment risk, with target-date portfolios 2030/2040/2050, death benefit equal to the market value plus 3% capped at €600, legal PIAS contribution limits of €8,000 a year and €240,000 in total, and surrender at market value with the option to convert into a life annuity. Some contractual features (surrender, ESG policy) are listed under `coverages`, and market risks under `exclusions`. `administrative_code` is `G0021` (VidaCaixa’s DGSFP code as pension-fund manager, taken from the factsheet footer) rather than `C-0611`.
 - **`renta_vitalicia_tranquilidad`.** Matches the KIDs: single-premium lifelong monthly annuity, death capital that decreases over time to a minimum of 16% of the premium, possible surrender below the premium paid, and no expiry date. `administrative_code` is `00` (the branch code) instead of `C-0611`.
 - **`valor_futuro_10_unit_linked`.** Coherent unit-linked retirement-savings product with the three portfolios (Tranquilidad, Patrimonio, Inversión), periodic contributions from €50 a month and a €10,000 annual cap, death and total permanent disability cover, a 1% supplement capped at €100, and penalty-free surrender at market value. The KID also says that if the contract is taken out from age 57 the minimum guaranteed capital runs until age 67; the analysis simplifies this to 66. Tax features are listed under `coverages`. `administrative_code` is `C0611` (the company key, missing the hyphen).
+
+These quality observations are not recorded as `has_known_quality_issues` in the analysis files (the analyser left that flag `false`).
+
+## Occident GCO (C0468)
+
+First batch, fetched on 1 December 2026 from the public product pages on [occident.com](https://www.occident.com/). Document URLs were taken from each page’s “Consulta la documentación” block on that day (`source.type=url`, paths under `/doc/es/…pdf`). Filenames are versioned; a November 2025 decesos IPID URL already 404s, so the live links must be used at fetch time. All 19 listed documents were retrieved as real `%PDF-1.7` files. There was no bot-protection block (the site is fronted by Zenedge). `robots.txt` allows the product paths and `/doc/es/` (it only disallows `/*.file$`, `/blog/wp-admin/` and `*?q=*`).
+
+| Company | Products | Unique source docs | Fetched as PDF | Usable markdown | Analyses |
+|---------|----------|--------------------|----------------|-----------------|----------|
+| Occident GCO (C0468) | 14 | 19 | 19 | 13 | 12 of 14 |
+
+The 12 analyses were produced on 1 December 2026 with `--provider mistral` and `MISTRAL_MODEL=mistral-small-latest`. One product (`salud_reembolso`) needed a second Mistral attempt after a schema-validation failure; there were no `429` rate limits. Each analysis records provider and model under `metadata.analysis_provenance`. All 12 analyses validate against the product schema. Branch codes match the products: motor `03`+`10`, household `08`+`09`, health (including subsidio hospitalización) `02`, death `19`, accidents `01`. The subsidio IPID is titled “Seguro de Salud / Salud subsidio por hospitalización”, so `02` is the right branch rather than miscellaneous financial loss (`16`).
+
+Occident’s [aviso legal](https://www.occident.com/aviso-legal) says that free access to the general contents of the site does not grant a licence to reproduce or distribute them without express authorisation. Unlike Mapfre, VidaCaixa and Santalucía, it has **no explicit personal-use exception**. The repository follows the same rule as for those insurers: documents are processed for analysis and comparison only; PDFs and markdown stay in the gitignored cache; git holds the source manifest, `documents.jsonl` provenance, analyses and metadata, including the public source URLs.
+
+This batch is almost IPID-only. The only public prior note is for Salud asistencia sanitaria. No general conditions were found on the product pages or in the `/doc/es/` library. CCS (Consorcio de Compensación de Seguros) leaflets are linked on many pages; they were fetched as real PDFs but have no usable text layer (0–2 characters), so they are recorded as `validation_failed` fetch gaps and were not passed to the model.
+
+The four car products share a single Automóviles IPID, which lists coverages that “pueden asegurarse… según modalidad elegida”. The motorcycle product has its own IPID. Treat the motor analyses as a first pass, not as a faithful product-to-product comparison.
+
+### Fetch and processing gaps
+
+- **Hogar multirriesgo (`hogar_multirriesgo`, `urn:C0468-06`).** The household IPID and the CCS bienes leaflet are real PDFs, but both have an unusable text layer (12 and 0 characters). Conversion failed the 100-character check. No analysis was run, as planned. Recorded in `metadata/fetch_gaps.json` and `metadata/analysis_gaps.json` (both gitignored).
+- **Accidentes (`accidentes`, `urn:C0468-14`).** The esencial and individual IPIDs, and the CCS personas leaflet, are real PDFs with unusable text layers (15, 18 and 2 characters). No analysis was run. Same gap files as above.
+- **CCS leaflets** (`ccs_combinadas`, `ccs_personas`, `ccs_bienes`) failed conversion for every product that links them. They do not block analysis of products that also have a usable IPID or note.
+
+### Known gaps (not in this batch, or not analysable)
+
+- **Life-risk products** (Vida temporal, Vida amortización, Vida Sénior / mayores 60). Marketed on occident.com; the product pages have no public IPID, prior note, KID or general conditions.
+- **Savings and annuities** (PIAS, SIALP, Ahorro creciente, Ahorro capital, Inversión multifondos, Renta vitalicia, Hipoteca inversa vitalicia). No public insurance KID was found. A tax “declaración consideración PIAS” PDF exists in the document library but is not a KID.
+- **General conditions** for every ramo, and prior notes other than Salud asistencia sanitaria.
+- **Tail retail** (mascotas, viaje, comunidades, VMP, RC, ciberriesgo, objetos personales, caravanas and similar), autónomos and empresas products, all also issued by C0468.
+- **Pension plans, EPSV and investment funds** are out of scope (Occident Pensiones / GCO asset management, not C0468 insurance).
+- **Atradius Crédito y Caución (C0046)** is a separate group entity (credit and surety only) and is not part of this batch.
+
+### Spot-check notes (Mistral Small)
+
+Three analyses were reviewed against their source markdown:
+
+- **`automovil_terceros_basico`.** The model correctly treated the shared Automóviles IPID as a modular product and marked own-vehicle guarantees (windscreen, fire, theft, own damage) as `optional`, with compulsory and voluntary motor third-party liability as `basic`. `administrative_code` is `C0468`. The `key_benefits` list still advertises vehicle protection as if it were part of the basic offer. The other three car analyses, which share this IPID, are not a reliable modality comparison: `automovil_terceros_completo` marks own damage and related covers as `basic`, while both todo-riesgo analyses mark “Daños propios” as `optional`.
+- **`salud_asistencia_sanitaria`.** Matches the IPID and prior note: comprehensive health-care product with access to a large medical network, copayment options, reimbursement of non-network gynaecology and paediatrics at 80% up to €50 per visit (max. three visits per speciality), pharmaceutical reimbursement at 50% up to €100 a year, hospitalisation limited to 60 days a year (30 for psychiatric), newborn hospitalisation up to €6,000, and a six-month waiting period for diagnostics, hospitalisation and surgery. `administrative_code` is `C0468`.
+- **`decesos_familiar`.** Matches the two IPIDs on the product page: funeral-service benefit, national transfer, international repatriation, additional capitals for accidental death and accidental total permanent disability, a daily hospitalisation indemnity, telephone legal and medical advice, and death paperwork. `administrative_code` is `C0468`.
 
 These quality observations are not recorded as `has_known_quality_issues` in the analysis files (the analyser left that flag `false`).

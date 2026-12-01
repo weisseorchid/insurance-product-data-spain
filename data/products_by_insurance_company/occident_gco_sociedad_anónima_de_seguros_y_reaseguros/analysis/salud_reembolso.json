@@ -1,0 +1,641 @@
+{
+  "product_id": "urn:C0468-08",
+  "company_key": "C0468",
+  "product_name": "salud_reembolso",
+  "branches": [
+    "02"
+  ],
+  "source_url": "https://www.occident.com/sgi/seguros-salud/reembolso-medico",
+  "document_references": [],
+  "analysis_path": null,
+  "fetched_at": null,
+  "metadata": {
+    "analyzed_at": "2026-12-01T13:26:33.221889+00:00",
+    "analyzer_version": "1.0.0",
+    "quality_flags": {
+      "has_known_quality_issues": false,
+      "untrusted": false,
+      "incomplete_inputs": false
+    },
+    "analysis_provenance": {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "schema_version": "1.0",
+      "input_hash": "ee2b0efb98bc1a11083e81850fffc0af21ecccb3d222518c1e8f02cffaa65904",
+      "markdown_hashes": {
+        "dip---salud-reembolso-mixto.md": "82a862365842d5dfe468553f05be280d260e30aa0f470035218278fac35f81cf",
+        "dips_salud_reembolso_prime_esp.md": "9ca0a1bf22739943635b467c38ed5f0b1da376935dd8207f1b74b2b129456e2e"
+      },
+      "markdown_files": [
+        "dip---salud-reembolso-mixto.md",
+        "dips_salud_reembolso_prime_esp.md"
+      ]
+    }
+  },
+  "analysis": {
+    "product_summary": {
+      "product_type": "Seguro de Salud Reembolso",
+      "target_audience": null,
+      "description_es": "Seguro de salud que combina asistencia sanitaria con reembolso de gastos médicos. Ofrece acceso a un cuadro médico concertado en España y reembolsos por servicios médicos fuera del cuadro, incluyendo cobertura a nivel mundial bajo ciertas condiciones. Incluye servicios como medicina primaria, especialidades médicas, hospitalización, pruebas diagnósticas, tratamientos especiales, rehabilitación, medicina preventiva, alternativa, psicología clínica, asistencia obstétrica, salud dental, orientación médica telefónica, segunda opinión médica, asistencia en viaje y salud digital (videoconsulta y chat médico).",
+      "description_en": "Health insurance that combines healthcare assistance with reimbursement of medical expenses. It offers access to a contracted medical network in Spain and reimbursements for medical services outside the network, including worldwide coverage under certain conditions. Includes services such as primary care, medical specialties, hospitalization, diagnostic tests, special treatments, rehabilitation, preventive medicine, alternative medicine, clinical psychology, obstetric care, dental health, telephone medical guidance, second medical opinion, travel assistance, and digital health (video consultation and medical chat).",
+      "key_benefits": [
+        "Asistencia sanitaria completa con acceso a cuadro médico concertado en España",
+        "Reembolso de gastos médicos fuera del cuadro médico, incluyendo cobertura mundial bajo condiciones",
+        "Cobertura de medicina primaria, especialidades médicas y hospitalización",
+        "Inclusión de pruebas diagnósticas, tratamientos especiales y rehabilitación",
+        "Cobertura de medicina preventiva, alternativa y psicología clínica",
+        "Asistencia obstétrica, salud dental y orientación médica telefónica",
+        "Segunda opinión médica para enfermedades graves e intervenciones quirúrgicas",
+        "Asistencia en viaje en el extranjero y salud digital (videoconsulta y chat médico)"
+      ],
+      "insurance_company": "Occident GCO, S.A. de Seguros y Reaseguros, Sociedad Unipersonal",
+      "administrative_code": "C0468"
+    },
+    "coverages": [
+      {
+        "name": "Medicina primaria",
+        "category": "basic",
+        "description": "Cobertura de medicina general, pediatría, puericultura y enfermería.",
+        "covered_events": [
+          "Consultas médicas generales",
+          "Consultas de pediatría",
+          "Atención de puericultura",
+          "Atención de enfermería"
+        ],
+        "benefits": [
+          "Acceso a profesionales de medicina general, pediatría y enfermería dentro del cuadro médico concertado"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Asistencia sanitaria de urgencia",
+        "category": "basic",
+        "description": "Cobertura de asistencia sanitaria de urgencia.",
+        "covered_events": [
+          "Urgencias médicas"
+        ],
+        "benefits": [
+          "Atención médica urgente dentro del cuadro médico concertado"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Especialidades médicas",
+        "category": "basic",
+        "description": "Cobertura de especialidades médicas como dermatología, ginecología, traumatología, oftalmología, etc.",
+        "covered_events": [
+          "Consultas y tratamientos en especialidades médicas"
+        ],
+        "benefits": [
+          "Acceso a especialistas dentro del cuadro médico concertado"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Pruebas diagnósticas",
+        "category": "basic",
+        "description": "Cobertura de pruebas diagnósticas como análisis clínicos, diagnóstico por imagen y técnicas especiales.",
+        "covered_events": [
+          "Realización de pruebas diagnósticas"
+        ],
+        "benefits": [
+          "Acceso a pruebas diagnósticas dentro del cuadro médico concertado"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Hospitalización",
+        "category": "basic",
+        "description": "Cobertura de hospitalización médica, pediátrica, psiquiátrica, etc.",
+        "covered_events": [
+          "Hospitalización por cualquier causa médica"
+        ],
+        "benefits": [
+          "Gastos de hospitalización cubiertos dentro del cuadro médico concertado"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Intervenciones hospitalarias",
+        "category": "basic",
+        "description": "Cobertura de intervenciones hospitalarias quirúrgicas o extrahospitalarias.",
+        "covered_events": [
+          "Intervenciones quirúrgicas y extrahospitalarias"
+        ],
+        "benefits": [
+          "Gastos derivados de intervenciones quirúrgicas dentro del cuadro médico concertado"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Tratamientos especiales",
+        "category": "basic",
+        "description": "Cobertura de tratamientos especiales como oxigenoterapia, quimioterapia, radioterapia, diálisis, etc.",
+        "covered_events": [
+          "Tratamientos especiales médicos"
+        ],
+        "benefits": [
+          "Acceso a tratamientos especiales dentro del cuadro médico concertado"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Rehabilitación y fisioterapia",
+        "category": "basic",
+        "description": "Cobertura de rehabilitación y fisioterapia.",
+        "covered_events": [
+          "Sesiones de rehabilitación y fisioterapia"
+        ],
+        "benefits": [
+          "Acceso a sesiones de rehabilitación y fisioterapia dentro del cuadro médico concertado"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Medicina preventiva",
+        "category": "basic",
+        "description": "Cobertura de medicina preventiva como infantil, ginecológica, riesgo cardiovascular, patología de la mama, etc.",
+        "covered_events": [
+          "Chequeos preventivos y revisiones"
+        ],
+        "benefits": [
+          "Acceso a servicios de medicina preventiva dentro del cuadro médico concertado"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Medicina alternativa",
+        "category": "basic",
+        "description": "Cobertura de medicina alternativa como homeopatía y acupuntura.",
+        "covered_events": [
+          "Sesiones de homeopatía y acupuntura"
+        ],
+        "benefits": [
+          "Acceso a sesiones de medicina alternativa dentro del cuadro médico concertado"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Psicología clínica",
+        "category": "basic",
+        "description": "Cobertura de psicología clínica.",
+        "covered_events": [
+          "Sesiones de psicología clínica"
+        ],
+        "benefits": [
+          "Acceso a sesiones de psicología clínica dentro del cuadro médico concertado"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Asistencia obstétrica y al neonato",
+        "category": "basic",
+        "description": "Cobertura de asistencia obstétrica y al neonato, incluyendo clases de preparación al parto.",
+        "covered_events": [
+          "Asistencia durante el embarazo, parto y postparto",
+          "Atención al recién nacido"
+        ],
+        "benefits": [
+          "Acceso a servicios obstétricos y neonatales dentro del cuadro médico concertado"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Reembolso de gastos de hospitalización fuera de cuadro médico",
+        "category": "basic",
+        "description": "Reembolso del 90% de los gastos de hospitalización fuera del cuadro médico, hasta los límites indicados en las condiciones particulares.",
+        "covered_events": [
+          "Hospitalización fuera del cuadro médico concertado"
+        ],
+        "benefits": [
+          "Reembolso del 90% de los gastos de hospitalización fuera del cuadro médico"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "Válido en España y en el extranjero (hasta 90 días de viaje al año)",
+          "El asegurado debe residir habitualmente en España"
+        ]
+      },
+      {
+        "name": "Reembolso de gastos de asistencia médica ambulatoria fuera de cuadro médico",
+        "category": "basic",
+        "description": "Reembolso del 80% de los gastos de asistencia médica ambulatoria fuera del cuadro médico, hasta los límites indicados en las condiciones particulares.",
+        "covered_events": [
+          "Asistencia médica ambulatoria fuera del cuadro médico concertado"
+        ],
+        "benefits": [
+          "Reembolso del 80% de los gastos de asistencia médica ambulatoria fuera del cuadro médico"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "Válido en España y en el extranjero (hasta 90 días de viaje al año)",
+          "El asegurado debe residir habitualmente en España"
+        ]
+      },
+      {
+        "name": "Reembolso de gastos farmacéuticos",
+        "category": "basic",
+        "description": "Reembolso del 80% de los gastos farmacéuticos, hasta 250€ por asegurado y año.",
+        "covered_events": [
+          "Gastos farmacéuticos"
+        ],
+        "benefits": [
+          "Reembolso del 80% de los gastos farmacéuticos, con límite de 250€ por asegurado y año"
+        ],
+        "capital_or_limit": "250€ por asegurado y año",
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Indemnización diaria por hospitalización en la sanidad pública",
+        "category": "basic",
+        "description": "Indemnización diaria por hospitalización en la sanidad pública.",
+        "covered_events": [
+          "Hospitalización en la sanidad pública"
+        ],
+        "benefits": [
+          "Indemnización diaria por hospitalización en la sanidad pública"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Salud dental",
+        "category": "basic",
+        "description": "Cobertura odontoestomatológica que comprende actos gratuitos y franquiciados.",
+        "covered_events": [
+          "Tratamientos odontológicos"
+        ],
+        "benefits": [
+          "Acceso a servicios odontológicos dentro del cuadro médico concertado"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Orientación médica telefónica",
+        "category": "included_service",
+        "description": "Servicio de orientación médica telefónica.",
+        "covered_events": [
+          "Consultas médicas por teléfono"
+        ],
+        "benefits": [
+          "Asesoramiento médico telefónico"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Segunda opinión médica",
+        "category": "basic",
+        "description": "Segunda opinión médica para enfermedades graves e intervenciones quirúrgicas.",
+        "covered_events": [
+          "Enfermedades graves e intervenciones quirúrgicas"
+        ],
+        "benefits": [
+          "Acceso a segunda opinión médica especializada"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Asistencia en viaje en el extranjero",
+        "category": "basic",
+        "description": "Asistencia sanitaria en viaje en el extranjero.",
+        "covered_events": [
+          "Asistencia sanitaria durante viajes al extranjero"
+        ],
+        "benefits": [
+          "Cobertura de asistencia sanitaria durante viajes al extranjero (hasta 90 días al año)"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "Válido para viajes fuera de España hasta 90 días al año",
+          "El asegurado debe residir habitualmente en España"
+        ]
+      },
+      {
+        "name": "Salud Digital: Videoconsulta y chat médico",
+        "category": "included_service",
+        "description": "Servicio de videoconsulta y chat médico.",
+        "covered_events": [
+          "Consultas médicas mediante videollamada o chat"
+        ],
+        "benefits": [
+          "Acceso a consultas médicas digitales"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Reembolso del 100% de los gastos de hospitalización (Prime)",
+        "category": "optional",
+        "description": "Reembolso del 100% de los gastos de hospitalización, con límites según grupo de intervención.",
+        "covered_events": [
+          "Hospitalización"
+        ],
+        "benefits": [
+          "Reembolso del 100% de los gastos de hospitalización"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "Los casos de intervención quirúrgica están limitados en función del grupo de intervención (del I al VIII) según lo indicado en las condiciones particulares"
+        ]
+      },
+      {
+        "name": "Reembolso del 85% de los gastos de asistencia médica ambulatoria (Prime)",
+        "category": "optional",
+        "description": "Reembolso del 85% de los gastos de asistencia médica ambulatoria.",
+        "covered_events": [
+          "Asistencia médica ambulatoria"
+        ],
+        "benefits": [
+          "Reembolso del 85% de los gastos de asistencia médica ambulatoria"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Reembolso de gastos farmacéuticos (Prime)",
+        "category": "optional",
+        "description": "Reembolso del 50% de los gastos farmacéuticos, hasta 100€ por asegurado y año.",
+        "covered_events": [
+          "Gastos farmacéuticos"
+        ],
+        "benefits": [
+          "Reembolso del 50% de los gastos farmacéuticos, con límite de 100€ por asegurado y año"
+        ],
+        "capital_or_limit": "100€ por asegurado y año",
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Reembolso de sesiones de fisioterapia y/o psicología (Prime)",
+        "category": "optional",
+        "description": "Reembolso de gastos por sesiones de fisioterapia y/o psicología, hasta un máximo de 15 sesiones por asegurado y año.",
+        "covered_events": [
+          "Sesiones de fisioterapia y psicología"
+        ],
+        "benefits": [
+          "Reembolso de hasta 15 sesiones de fisioterapia y/o psicología por asegurado y año"
+        ],
+        "capital_or_limit": "15 sesiones por asegurado y año",
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Reembolso de medicina preventiva y chequeos (Prime)",
+        "category": "optional",
+        "description": "Reembolso de gastos por medicina preventiva y chequeos hasta 500€ por asegurado y año.",
+        "covered_events": [
+          "Medicina preventiva y chequeos"
+        ],
+        "benefits": [
+          "Reembolso de hasta 500€ por asegurado y año para medicina preventiva y chequeos"
+        ],
+        "capital_or_limit": "500€ por asegurado y año",
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Reembolso de homeopatía, osteopatía, logopedia, podología y acupuntura (Prime)",
+        "category": "optional",
+        "description": "Reembolso de gastos por homeopatía, osteopatía, logopedia, podología y acupuntura, hasta un máximo de 15 sesiones por año y 500€ por asegurado y año.",
+        "covered_events": [
+          "Sesiones de homeopatía, osteopatía, logopedia, podología y acupuntura"
+        ],
+        "benefits": [
+          "Reembolso de hasta 15 sesiones por año y 500€ por asegurado y año para estas terapias"
+        ],
+        "capital_or_limit": "15 sesiones por año y 500€ por asegurado y año",
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Hospitalización del recién nacido (Prime)",
+        "category": "optional",
+        "description": "Hospitalización del recién nacido hasta 10.485€.",
+        "covered_events": [
+          "Hospitalización del recién nacido"
+        ],
+        "benefits": [
+          "Cobertura de hospitalización del recién nacido hasta 10.485€"
+        ],
+        "capital_or_limit": "10.485€",
+        "waiting_period_days": null,
+        "conditions": []
+      }
+    ],
+    "exclusions": [
+      {
+        "description": "Enfermedades o accidentes ocurridos con anterioridad a la fecha de inclusión de cada asegurado.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Asistencia sanitaria derivada de las enfermedades congénitas.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Pruebas diagnósticas o tratamientos a realizar durante los periodos de carencia establecidos en las condiciones generales.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Enfermedades y accidentes derivados de la participación en carreras o competiciones realizadas a nivel profesional, de federación o que comporten la posibilidad de premios.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Abortos voluntarios y los tratamientos de fertilidad, fecundación artificial o invitro.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Estancias en asilos, balnearios o similares.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Prótesis externas y aparatos auxiliares, tales como gafas y lentillas.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Análisis de tipo genético.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Asistencia sanitaria relacionada con cuestiones meramente estéticas.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Tratamientos de diálisis y hemodiálisis en procesos crónicos, así como los rehabilitación o mantenimiento ocupacional.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Reembolso por aquellas asistencias prestadas en hospitales o por facultativos que conforman el cuadro médico concertado por el asegurador.",
+        "category": "Specific to coverage",
+        "legal_reference": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "coverage_name": "Reembolso de gastos hospitalarios fuera de cuadro médico",
+        "limit_type": "maximum_amount",
+        "limit_value": "Límites indicados en las condiciones particulares",
+        "conditions": "Reembolso al 90% de la factura"
+      },
+      {
+        "coverage_name": "Reembolso de gastos extrahospitalarios fuera de cuadro médico",
+        "limit_type": "maximum_amount",
+        "limit_value": "Límites indicados en las condiciones particulares",
+        "conditions": "Reembolso al 80% de la factura"
+      },
+      {
+        "coverage_name": "Reembolso de gastos farmacéuticos",
+        "limit_type": "maximum_amount",
+        "limit_value": "250€ por asegurado y año",
+        "conditions": "Reembolso al 80% de la factura"
+      },
+      {
+        "coverage_name": "Reembolso de gastos hospitalarios (Prime)",
+        "limit_type": "maximum_amount",
+        "limit_value": "Límites según grupo de intervención (del I al VIII) indicados en las condiciones particulares",
+        "conditions": "Reembolso al 100% de la factura"
+      },
+      {
+        "coverage_name": "Reembolso de gastos extrahospitalarios (Prime)",
+        "limit_type": "maximum_amount",
+        "limit_value": "Límites indicados en las condiciones particulares",
+        "conditions": "Reembolso al 85% de la factura"
+      },
+      {
+        "coverage_name": "Reembolso de gastos farmacéuticos (Prime)",
+        "limit_type": "maximum_amount",
+        "limit_value": "100€ por asegurado y año",
+        "conditions": "Reembolso al 50% de la factura"
+      },
+      {
+        "coverage_name": "Reembolso de sesiones de fisioterapia y/o psicología (Prime)",
+        "limit_type": "sessions_per_year",
+        "limit_value": "15 sesiones por asegurado y año",
+        "conditions": null
+      },
+      {
+        "coverage_name": "Reembolso de medicina preventiva y chequeos (Prime)",
+        "limit_type": "maximum_amount",
+        "limit_value": "500€ por asegurado y año",
+        "conditions": null
+      },
+      {
+        "coverage_name": "Reembolso de homeopatía, osteopatía, logopedia, podología y acupuntura (Prime)",
+        "limit_type": "sessions_per_year_and_maximum_amount",
+        "limit_value": "15 sesiones por año y 500€ por asegurado y año",
+        "conditions": null
+      },
+      {
+        "coverage_name": "Hospitalización del recién nacido (Prime)",
+        "limit_type": "maximum_amount",
+        "limit_value": "10.485€",
+        "conditions": null
+      }
+    ],
+    "obligations": {
+      "general_obligations": [
+        "Contestar verazmente al cuestionario de salud de la solicitud del seguro",
+        "Pagar los recibos estipulados en el contrato",
+        "Comunicar al asegurador cualquier cambio de domicilio de los asegurados en póliza"
+      ],
+      "claim_notification_deadline_days": null,
+      "claim_obligations": []
+    },
+    "contract_terms": {
+      "duration": "Anual con renovación automática",
+      "renewal_type": "automatic",
+      "cancellation_notice_days_policyholder": 30,
+      "cancellation_notice_days_insurer": null,
+      "termination_causes": [
+        "Rescisión por parte del tomador del seguro con 1 mes de antelación a la conclusión del periodo del seguro en curso"
+      ],
+      "payment_method": "Transferencia bancaria o domiciliación",
+      "payment_frequency": [
+        "anual",
+        "semestral",
+        "trimestral",
+        "bimestral",
+        "mensual"
+      ]
+    },
+    "pricing": {
+      "base_premium": null,
+      "copay_info": null,
+      "pricing_factors": [
+        "Edad del asegurado",
+        "Franquicias aplicables",
+        "Coberturas contratadas",
+        "Frecuencia de pago (recargo por fraccionamiento)"
+      ],
+      "discounts": null
+    },
+    "geographic_coverage": {
+      "primary_territory": "España",
+      "worldwide_coverage": [
+        "Reembolso de gastos de hospitalización fuera de cuadro médico",
+        "Reembolso de gastos de asistencia médica ambulatoria fuera de cuadro médico",
+        "Asistencia en viaje en el extranjero"
+      ],
+      "special_conditions_abroad": "Válido para viajes fuera de España hasta 90 días al año. El asegurado debe residir habitualmente en España."
+    },
+    "source_documents": [
+      {
+        "filename": "dip---salud-reembolso-mixto.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      },
+      {
+        "filename": "dips_salud_reembolso_prime_esp.md",
+        "document_type": "pid",
+        "extraction_confidence": 1.0
+      }
+    ]
+  }
+}

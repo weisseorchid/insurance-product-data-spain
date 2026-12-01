@@ -1,0 +1,368 @@
+{
+  "product_id": "urn:C0468-11",
+  "company_key": "C0468",
+  "product_name": "decesos_familiar",
+  "branches": [
+    "19"
+  ],
+  "source_url": "https://www.occident.com/sgi/seguros-decesos/familiar",
+  "document_references": [],
+  "analysis_path": null,
+  "fetched_at": null,
+  "metadata": {
+    "analyzed_at": "2026-12-01T13:27:19.148807+00:00",
+    "analyzer_version": "1.0.0",
+    "quality_flags": {
+      "has_known_quality_issues": false,
+      "untrusted": false,
+      "incomplete_inputs": false
+    },
+    "analysis_provenance": {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "schema_version": "1.0",
+      "input_hash": "24b7fb43733c27ba790e30c5ab1e1879f1c0e88968d0cd41d2faa25b9820ab76",
+      "markdown_hashes": {
+        "dips_decesos_canaldecesos_occ_90625_1.md": "e721d1228a734d75bd4a87eb88b761d788f8e3dea37ff5414cf5b2832a83bb6b",
+        "dips_decesos_resto_occ_90625_1.md": "36e3235f937206027d8ef5ec4eb7ad3a63922018e8785dcdfa0a3cf55729fb13"
+      },
+      "markdown_files": [
+        "dips_decesos_canaldecesos_occ_90625_1.md",
+        "dips_decesos_resto_occ_90625_1.md"
+      ]
+    }
+  },
+  "analysis": {
+    "product_summary": {
+      "product_type": "Seguro de Decesos",
+      "target_audience": "Particulares (individuos y familias)",
+      "description_es": "Seguro de decesos que garantiza la prestación de servicios funerarios y coberturas adicionales en caso de fallecimiento del asegurado. Incluye servicios de traslado nacional e internacional, capitales adicionales por accidente, indemnización diaria por hospitalización, acceso a servicios de bienestar y salud, asesoría jurídica, orientación médica, gestión de fallecimiento, servicios digitales (testamento, legado digital), apoyo psicológico y servicios para mascotas. La cobertura es mundial, siempre que la residencia del asegurado esté en territorio nacional.",
+      "description_en": "Funeral insurance that guarantees the provision of funeral services and additional coverages in the event of the insured's death. Includes national and international transfer services, additional accident capital, daily hospitalization compensation, access to wellness and health services, legal advice, medical guidance, death management, digital services (will, digital legacy), psychological support, and pet services. Coverage is worldwide as long as the insured's residence is in Spain.",
+      "key_benefits": [
+        "Prestación de servicio funerario completo según contrato",
+        "Traslado nacional e internacional sin restricciones geográficas",
+        "Capital adicional por muerte o invalidez permanente absoluta por accidente",
+        "Indemnización diaria por hospitalización",
+        "Acceso a medicina privada y servicios de bienestar a precios baremados",
+        "Asesoría jurídica y orientación médica telefónica 24/7",
+        "Gestión de fallecimiento y servicios digitales (testamento, legado digital)",
+        "Apoyo psicológico y servicios para mascotas",
+        "Cobertura mundial si la residencia está en España"
+      ],
+      "insurance_company": "OCCIDENT GCO, SOCIEDAD ANÓNIMA DE SEGUROS Y REASEGUROS",
+      "administrative_code": "C0468"
+    },
+    "coverages": [
+      {
+        "name": "Prestación servicio funerario",
+        "category": "basic",
+        "description": "Prestación del servicio funerario contratado según lo estipulado en el contrato. Incluye la organización y realización del servicio funerario completo, garantizando la calidad de los servicios prestados por la aseguradora o sus proveedores autorizados.",
+        "covered_events": [
+          "Fallecimiento del asegurado"
+        ],
+        "benefits": [
+          "Organización y realización del servicio funerario completo (entierro, cremación, etc.) según lo contratado"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "El servicio debe ajustarse a lo descrito en el contrato",
+          "No aplica límites en la cobertura siempre que el servicio sea el contratado"
+        ]
+      },
+      {
+        "name": "Traslado nacional",
+        "category": "basic",
+        "description": "Traslado del asegurado fallecido a cualquier cementerio del territorio nacional.",
+        "covered_events": [
+          "Fallecimiento del asegurado"
+        ],
+        "benefits": [
+          "Traslado del cuerpo a cualquier cementerio en España"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "Cobertura sin restricciones geográficas dentro del territorio nacional"
+        ]
+      },
+      {
+        "name": "Traslado internacional",
+        "category": "basic",
+        "description": "Repatriación del asegurado fallecido desde cualquier lugar del mundo hasta el lugar de residencia en territorio nacional.",
+        "covered_events": [
+          "Fallecimiento del asegurado"
+        ],
+        "benefits": [
+          "Repatriación del cuerpo desde cualquier país hasta el lugar de residencia en España"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "Cobertura sin restricciones geográficas",
+          "Aplicable siempre que la residencia del asegurado esté en España"
+        ]
+      },
+      {
+        "name": "Capital adicional muerte por accidente",
+        "category": "optional",
+        "description": "Capital adicional en caso de fallecimiento del asegurado por accidente.",
+        "covered_events": [
+          "Fallecimiento del asegurado por accidente"
+        ],
+        "benefits": [
+          "Pago de un capital adicional a los herederos"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Capital adicional invalidez permanente absoluta por accidente",
+        "category": "optional",
+        "description": "Capital adicional en caso de invalidez permanente absoluta del asegurado por accidente.",
+        "covered_events": [
+          "Invalidez permanente absoluta del asegurado por accidente"
+        ],
+        "benefits": [
+          "Pago de un capital adicional"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Indemnización diaria por hospitalización",
+        "category": "optional",
+        "description": "Indemnización diaria en caso de hospitalización del asegurado.",
+        "covered_events": [
+          "Hospitalización del asegurado"
+        ],
+        "benefits": [
+          "Pago de una indemnización diaria por cada día de hospitalización"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Bienestar y salud",
+        "category": "included_service",
+        "description": "Acceso a medicina privada y servicios de bienestar a precios baremados.",
+        "covered_events": [
+          "Solicitud del asegurado"
+        ],
+        "benefits": [
+          "Acceso a servicios médicos privados y de bienestar con tarifas preestablecidas"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Asesoría jurídica telefónica",
+        "category": "included_service",
+        "description": "Servicio de asesoría jurídica telefónica 24/7.",
+        "covered_events": [
+          "Solicitud del asegurado"
+        ],
+        "benefits": [
+          "Asesoramiento legal telefónico en cualquier momento"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Orientación médica telefónica",
+        "category": "included_service",
+        "description": "Servicio de orientación médica telefónica 24/7.",
+        "covered_events": [
+          "Solicitud del asegurado"
+        ],
+        "benefits": [
+          "Orientación médica telefónica en cualquier momento"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Gestión fallecimiento",
+        "category": "included_service",
+        "description": "Gestión de trámites relacionados con el óbito del asegurado.",
+        "covered_events": [
+          "Fallecimiento del asegurado"
+        ],
+        "benefits": [
+          "Gestión de trámites administrativos y logísticos relacionados con el fallecimiento"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Mi testamento + borrado digital",
+        "category": "included_service",
+        "description": "Servicio de redacción de testamento y borrado digital de datos personales.",
+        "covered_events": [
+          "Solicitud del asegurado"
+        ],
+        "benefits": [
+          "Redacción de testamento y eliminación de datos digitales del asegurado"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Mi legado digital",
+        "category": "included_service",
+        "description": "Servicio de homenaje al fallecido, árbol genealógico familiar, etc.",
+        "covered_events": [
+          "Solicitud del asegurado o familiares"
+        ],
+        "benefits": [
+          "Creación de un legado digital en homenaje al fallecido, incluyendo árbol genealógico"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Segunda opinión premium",
+        "category": "included_service",
+        "description": "Servicio de segunda opinión médica de alto nivel.",
+        "covered_events": [
+          "Solicitud del asegurado"
+        ],
+        "benefits": [
+          "Acceso a segunda opinión médica premium"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Hospitalización élite",
+        "category": "included_service",
+        "description": "Servicio de hospitalización en centros de élite.",
+        "covered_events": [
+          "Hospitalización del asegurado"
+        ],
+        "benefits": [
+          "Acceso a hospitalización en centros médicos de élite"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Asistencia mascotas",
+        "category": "included_service",
+        "description": "Servicio de asistencia para mascotas del asegurado.",
+        "covered_events": [
+          "Solicitud del asegurado"
+        ],
+        "benefits": [
+          "Asistencia y servicios para mascotas del asegurado"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Apoyo al duelo en el hogar",
+        "category": "included_service",
+        "description": "Servicio de apoyo al duelo en el hogar para familiares del asegurado fallecido.",
+        "covered_events": [
+          "Fallecimiento del asegurado"
+        ],
+        "benefits": [
+          "Apoyo psicológico y emocional en el hogar para familiares"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      },
+      {
+        "name": "Atención psicológica al duelo",
+        "category": "included_service",
+        "description": "Servicio de atención psicológica para el duelo.",
+        "covered_events": [
+          "Fallecimiento del asegurado o solicitud del asegurado"
+        ],
+        "benefits": [
+          "Atención psicológica especializada para superar el duelo"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": []
+      }
+    ],
+    "exclusions": [
+      {
+        "description": "Cualquier gasto o cobertura no contemplados en las condiciones generales o particulares del contrato.",
+        "category": "General",
+        "legal_reference": null
+      },
+      {
+        "description": "Coberturas o servicios que no se ajusten a lo descrito en el contrato de prestación de servicios funerarios.",
+        "category": "Específico a cobertura de servicio funerario",
+        "legal_reference": null
+      }
+    ],
+    "limits_and_restrictions": [],
+    "obligations": {
+      "general_obligations": [
+        "Contestar verazmente al cuestionario de salud de la solicitud del seguro",
+        "Pagar los recibos estipulados en el contrato",
+        "Comunicar al asegurador cualquier cambio de domicilio de los asegurados en póliza"
+      ],
+      "claim_notification_deadline_days": 0,
+      "claim_obligations": [
+        "En caso de fallecimiento de un asegurado, comunicar inmediatamente al asegurador llamando al centro de relación con el cliente (917 83 83 83) las 24 horas los 365 días del año, indicando el número de póliza y el nombre del asegurado fallecido"
+      ]
+    },
+    "contract_terms": {
+      "duration": "Anual con renovación automática",
+      "renewal_type": "automatic",
+      "cancellation_notice_days_policyholder": 30,
+      "cancellation_notice_days_insurer": null,
+      "termination_causes": [
+        "Finalización del periodo de seguro",
+        "Petición expresa del tomador del contrato",
+        "Incumplimiento de obligaciones por parte del tomador"
+      ],
+      "payment_method": "Domiciliación bancaria o en efectivo",
+      "payment_frequency": [
+        "mensual",
+        "trimestral",
+        "anual"
+      ]
+    },
+    "pricing": null,
+    "geographic_coverage": {
+      "primary_territory": "España",
+      "worldwide_coverage": [
+        "Traslado internacional",
+        "Asesoría jurídica telefónica",
+        "Orientación médica telefónica",
+        "Segunda opinión premium"
+      ],
+      "special_conditions_abroad": "La cobertura es mundial siempre que la residencia del asegurado esté en territorio nacional. En caso de fallecimiento en el extranjero, se garantiza la repatriación al lugar de residencia en España."
+    },
+    "source_documents": [
+      {
+        "filename": "dips_decesos_canaldecesos_occ_90625_1.md",
+        "document_type": "pid",
+        "extraction_confidence": 0.95
+      },
+      {
+        "filename": "dips_decesos_resto_occ_90625_1.md",
+        "document_type": "pid",
+        "extraction_confidence": 0.95
+      }
+    ]
+  }
+}
