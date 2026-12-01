@@ -18,11 +18,17 @@ To install `uv`, check the documentation on [Installing uv](https://docs.astral.
 
 #### Create an environment and sync it
 
-You can use the `uv sync` to create a project virtual environment (if it does not already exist) and sync
-the project's dependencies with the environment.
+You can use `uv sync --extra dev` to create a project virtual environment (if it does not already exist) and sync
+the project's development and pipeline dependencies with the environment.
 
 ```bash
-uv sync
+uv sync --extra dev
+```
+
+The core package depends only on `pydantic` and `sqlmodel`. Pipeline tools used by `scripts/` (`markitdown`, HTTP clients, LLM SDKs, and so on) are in the `pipeline` extra, which the `dev` extra includes. After syncing, build the database before running tests:
+
+```bash
+uv run python -m scripts.build_db
 ```
 
 #### Use a specific Python version (optional)
@@ -32,7 +38,7 @@ and run the sync command:
 
 ```bash
 uv venv --python 3.12
-uv sync
+uv sync --extra dev
 ```
 
 More detailed options are described on the [Using Python environments](https://docs.astral.sh/uv/pip/environments/) documentation.

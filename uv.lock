@@ -806,7 +806,6 @@ wheels = [
 name = "insurance-product-data-sp"
 source = { editable = "." }
 dependencies = [
-    { name = "markitdown", extra = ["pdf"] },
     { name = "pydantic" },
     { name = "sqlmodel" },
 ]
@@ -819,10 +818,14 @@ ai = [
 ]
 dev = [
     { name = "beautifulsoup4" },
+    { name = "google-genai" },
     { name = "loguru" },
+    { name = "markitdown", extra = ["pdf"] },
+    { name = "mistralai" },
     { name = "pre-commit" },
     { name = "pytest" },
     { name = "pytest-cov" },
+    { name = "python-dotenv" },
     { name = "requests" },
     { name = "ruff" },
     { name = "ty" },
@@ -830,6 +833,15 @@ dev = [
 docs = [
     { name = "sphinx" },
     { name = "sphinx-rtd-theme" },
+]
+pipeline = [
+    { name = "beautifulsoup4" },
+    { name = "google-genai" },
+    { name = "loguru" },
+    { name = "markitdown", extra = ["pdf"] },
+    { name = "mistralai" },
+    { name = "python-dotenv" },
+    { name = "requests" },
 ]
 sync = [
     { name = "beautifulsoup4" },
@@ -840,18 +852,28 @@ sync = [
 [package.metadata]
 requires-dist = [
     { name = "beautifulsoup4", marker = "extra == 'dev'", specifier = ">=4.12.0" },
+    { name = "beautifulsoup4", marker = "extra == 'pipeline'", specifier = ">=4.12.0" },
     { name = "beautifulsoup4", marker = "extra == 'sync'", specifier = ">=4.12.0" },
     { name = "google-genai", marker = "extra == 'ai'", specifier = ">=1.0.0" },
+    { name = "google-genai", marker = "extra == 'dev'", specifier = ">=1.0.0" },
+    { name = "google-genai", marker = "extra == 'pipeline'", specifier = ">=1.0.0" },
     { name = "loguru", marker = "extra == 'dev'", specifier = ">=0.7.3" },
+    { name = "loguru", marker = "extra == 'pipeline'", specifier = ">=0.7.3" },
     { name = "loguru", marker = "extra == 'sync'", specifier = ">=0.7.3" },
-    { name = "markitdown", extras = ["pdf"], specifier = ">=0.1.4" },
+    { name = "markitdown", extras = ["pdf"], marker = "extra == 'dev'", specifier = ">=0.1.4" },
+    { name = "markitdown", extras = ["pdf"], marker = "extra == 'pipeline'", specifier = ">=0.1.4" },
     { name = "mistralai", marker = "extra == 'ai'", specifier = ">=3.9.0" },
+    { name = "mistralai", marker = "extra == 'dev'", specifier = ">=3.9.0" },
+    { name = "mistralai", marker = "extra == 'pipeline'", specifier = ">=3.9.0" },
     { name = "pre-commit", marker = "extra == 'dev'", specifier = ">=3.0.0" },
     { name = "pydantic", specifier = ">=2.0.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=7.0.0" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=4.0.0" },
     { name = "python-dotenv", marker = "extra == 'ai'", specifier = ">=1.0.0" },
+    { name = "python-dotenv", marker = "extra == 'dev'", specifier = ">=1.0.0" },
+    { name = "python-dotenv", marker = "extra == 'pipeline'", specifier = ">=1.0.0" },
     { name = "requests", marker = "extra == 'dev'", specifier = ">=2.32.5" },
+    { name = "requests", marker = "extra == 'pipeline'", specifier = ">=2.32.5" },
     { name = "requests", marker = "extra == 'sync'", specifier = ">=2.32.5" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.1.0" },
     { name = "sphinx", marker = "extra == 'docs'", specifier = ">=7.0.0" },
@@ -859,7 +881,7 @@ requires-dist = [
     { name = "sqlmodel", specifier = ">=0.0.22" },
     { name = "ty", marker = "extra == 'dev'", specifier = ">=0.0.13" },
 ]
-provides-extras = ["ai", "dev", "docs", "sync"]
+provides-extras = ["ai", "dev", "docs", "pipeline", "sync"]
 
 [[package]]
 name = "jinja2"
