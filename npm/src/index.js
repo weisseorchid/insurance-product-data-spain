@@ -7,7 +7,7 @@
  */
 
 export const VERSION = "__VERSION__";
-const PACKAGE_NAME = "@weisseorchid/insurance-product-data-spain";
+const PACKAGE_NAME = "@winzu/insurance-product-data-spain";
 
 /**
  * @param {string} [version]

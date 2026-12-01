@@ -63,7 +63,7 @@ from insurance_product_data_sp.schemas.insurance_product import (
 )
 from scripts.config import PROJECT_ROOT
 
-PACKAGE_NAME = "@weisseorchid/insurance-product-data-spain"
+PACKAGE_NAME = "@winzu/insurance-product-data-spain"
 DEFAULT_PACKAGE_DIR = PROJECT_ROOT / "npm"
 VERSION_PLACEHOLDER = "__VERSION__"
 
