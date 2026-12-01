@@ -884,6 +884,7 @@ def test_database_not_found_error(tmp_path):
 
     assert str(missing_db) in str(exc_info.value)
     assert "not found" in str(exc_info.value).lower()
+    assert "uv run python -m scripts.build_db" in str(exc_info.value)
 
     # Cleanup
     set_database_path(None)

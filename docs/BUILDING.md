@@ -100,7 +100,9 @@ Editable installs do not run the hook. From a checkout, run `uv run python -m sc
 CI is split across two workflows, both of which run on every pull request and every push to `main`:
 
 - `.github/workflows/checks.yml` — code validation: hygiene, secrets, lockfile, lint (3.12), and tests (3.10, 3.11, 3.12).
-- `.github/workflows/package.yml` — packaging: `data-integrity`, `build-and-test-package`, and `test-package-install`.
+- `.github/workflows/package.yml` — packaging: `data-integrity`, `build-and-test-package`, `test-package-install`, and `npm-package`.
+
+A third workflow, `.github/workflows/release.yml`, runs on a `v*` tag (and as a dry run via `workflow_dispatch`). It does not run on pull requests. See [Release Process](#release-process).
 
 GitHub Actions automatically:
 1. Checks out code (includes JSONL files and the product tree)
@@ -138,7 +140,7 @@ PDFs and markdown are stored in a local cache (`.cache/insurance-docs/`) for dev
 
 ## CI Checks
 
-The repository runs automated checks on every PR and push to main. Code validation jobs live in `.github/workflows/checks.yml`; packaging and data-integrity jobs live in `.github/workflows/package.yml`.
+The repository runs automated checks on every PR and push to main. Code validation jobs live in `.github/workflows/checks.yml`; packaging, data-integrity and npm-package jobs live in `.github/workflows/package.yml`. Releases are handled separately by `.github/workflows/release.yml`.
 
 ### Running Checks Locally
 
@@ -294,22 +296,134 @@ uv run python -m scripts.build_npm --include-distributors=all
 persons and unclassified rows. Source markdown, PDFs, `runs.jsonl`,
 `documents.jsonl` and `gaps.json` are never written.
 
-The package is not published by this workflow. A later release job will
-publish to npm only with an explicit OK, using the same version as the Python
-package.
+The `package.yml` workflow generates and checks the npm package but does not
+publish it. Publishing happens only from `.github/workflows/release.yml` when
+a `v*` tag is pushed and the GitHub environment reviewers approve.
 
 ## Release Process
 
-Publishing to PyPI is not done from a laptop and is not enabled by this document. When a release is later cut from a tag:
+The single version source is `insurance_product_data_sp/__version__.py`. Hatch
+and the npm generator both read it. `npm/package.json` must be in lockstep in
+the same commit (the generator can rewrite it, but a release should not rely
+on that). The git tag must be exactly `v` plus that version, for example
+`v0.1.0`.
 
-1. Update version in `insurance_product_data_sp/__version__.py`
-2. `uv run python -m scripts.build_db` (optional; the hook rebuilds if needed)
-3. `uv build`
-4. `uv run python scripts/ci/check_package.py` (must pass)
-5. Confirm `unzip -l dist/*.whl` lists `insurance.db` and `NOTICE`
-6. Publish only through the agreed release workflow, and only with an explicit OK
+`.github/workflows/release.yml` runs on a push of a `v*` tag, and also as a
+dry run via `workflow_dispatch` (default; dry-run builds and verifies but
+never publishes). On a tag it:
 
-Do not run `uv publish` with stored credentials.
+1. Checks that the tag is `v` plus the version in `__version__.py`, and that
+   `npm/package.json` has the same version (`scripts/ci/check_release_version.py`).
+2. Builds the database (`scripts.build_db`), runs `pytest -m 'not live'`,
+   builds the sdist and wheel, and runs `scripts/ci/check_package.py`.
+3. Builds the npm package (`scripts.build_db` then `scripts.build_npm`), runs
+   `scripts/ci/check_npm_package.py`, typechecks the TypeScript consumer, and
+   runs `npm pack --dry-run`.
+4. Publishes the wheel and sdist to PyPI from the `pypi` environment, using
+   OIDC (`pypa/gh-action-pypi-publish`, no stored token). A version that
+   already exists on PyPI is skipped.
+5. Publishes `@winzu/insurance-product-data-spain` from `npm/` in the `npm`
+   environment, using OIDC (`npm publish --access public --provenance`, Node
+   >= 22.14 and npm >= 11.5.1, no stored token). A version that already
+   exists on the npm registry is skipped, so `0.1.0` (already published by
+   hand) will not be uploaded again.
+
+Do not run `uv publish` or `npm publish` with a long-lived token, and do not
+commit registry secrets. Creating the tag is what triggers a real publish;
+this repository does not create tags from CI.
+
+### One-time setup
+
+These steps are manual and only need doing once, before the first workflow
+publish to each registry.
+
+**GitHub environments.** In the repository settings, create two environments
+named `pypi` and `npm`. Giving each a required reviewer is recommended, so a
+tag push still waits for approval before the publish jobs run. Optional
+environment URLs:
+
+- `pypi`: `https://pypi.org/project/insurance-product-data-sp/`
+- `npm`: `https://www.npmjs.com/package/@winzu/insurance-product-data-spain`
+
+**npm trusted publisher.** `@winzu/insurance-product-data-spain@0.1.0` is
+already on the registry, so a trusted publisher can be configured now. Open
+[the package page](https://www.npmjs.com/package/@winzu/insurance-product-data-spain),
+go to *Package settings* → *Trusted Publisher*, choose GitHub Actions, and
+enter:
+
+- Organization or user: `weisseorchid`
+- Repository: `insurance-product-data-spain`
+- Workflow filename: `release.yml` (the filename only, not a path)
+- Environment name: `npm`
+
+Allow this publisher to run `npm publish` (direct publish), not only a
+staged publish.
+
+**PyPI pending publisher.** The Python package has not been published yet,
+so this is a *pending* publisher (it does not reserve the project name until
+the first successful upload). The current distribution name is
+`insurance-product-data-sp`; that name is still undecided, so do not
+register a different name, and do not push a `v*` tag that would publish to
+PyPI, until the name is settled. When you are ready, on
+[your PyPI publishing page](https://pypi.org/manage/account/publishing/)
+add a pending GitHub publisher with:
+
+- PyPI project name: `insurance-product-data-sp`
+- Owner: `weisseorchid`
+- Repository: `insurance-product-data-spain`
+- Workflow: `release.yml`
+- Environment: `pypi`
+
+A pending publisher may expire if it is unused; register it shortly before
+the first PyPI release. If someone else takes the name first, the pending
+publisher is invalidated and you will need to register again under whatever
+name you then use.
+
+### Cutting a release
+
+1. Land the version bump in `insurance_product_data_sp/__version__.py` and
+   the matching `npm/package.json` on `main`.
+2. Confirm CI on that commit is green.
+3. Once the one-time setup above is in place, push a tag: `git tag v0.2.0`
+   then `git push origin v0.2.0` (use the real version). Do this only with
+   an explicit OK to publish.
+4. Approve the `pypi` and `npm` environment deployments if required
+   reviewers are configured.
+
+`workflow_dispatch` on `release.yml` is a dry run: it verifies and builds,
+but it does not publish even if *dry-run* is turned off. Only a `v*` tag
+push publishes.
+
+### Local npm publish (emergency only)
+
+Prefer the release workflow. If you ever have to publish from a laptop
+anyway, from the repository root, with `main` checked out and clean:
+
+```bash
+git pull
+uv sync
+uv run python -m scripts.build_db
+uv run python -m scripts.build_npm
+uv run python scripts/ci/check_npm_package.py
+cd npm
+npm pack --dry-run
+npm login
+npm publish --access public
+```
+
+`scripts.build_db` is required: the npm generator reads `insurance.db`, which
+is not in git. On WSL, `npm login` may fail to open a browser (`Set the
+BROWSER environment variable to your desired browser`). Do not press Enter
+on the prompt; copy the printed `https://www.npmjs.com/login?next=/login/cli/...`
+URL into the Windows browser and finish the login there. Alternatively, set
+`BROWSER` to a Windows browser, for example:
+
+```bash
+export BROWSER="/mnt/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+```
+
+A published version cannot be reused. If you unpublish, that version number
+stays reserved.
 
 ## Troubleshooting
 
