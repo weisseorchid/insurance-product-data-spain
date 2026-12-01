@@ -74,12 +74,15 @@ jobs:
           name: python-package-distributions
           path: dist/
 
+      # This job intentionally does not check out the repo, so the install
+      # is isolated from the source tree. The local composite action is
+      # therefore unavailable; use setup-uv directly.
       - name: Install uv and set the python version
-        uses: ./.github/actions/setup-python-uv
+        uses: astral-sh/setup-uv@v6
         with:
           python-version: ${{ matrix.python-version }}
-          activate-environment: "true"
-          enable-cache: "false"
+          activate-environment: true
+          enable-cache: false
 
       - name: Install and verify package
         run: |
