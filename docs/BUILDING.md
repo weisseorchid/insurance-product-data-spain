@@ -302,6 +302,9 @@ a `v*` tag is pushed and the GitHub environment reviewers approve.
 
 ## Release Process
 
+The SemVer policy and the steps for bumping the version are in
+[CONTRIBUTING.md](../CONTRIBUTING.md#versioning).
+
 The single version source is `insurance_product_data_sp/__version__.py`. Hatch
 and the npm generator both read it. `npm/package.json` must be in lockstep in
 the same commit (the generator can rewrite it, but a release should not rely
