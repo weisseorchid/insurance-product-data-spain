@@ -1,0 +1,224 @@
+{
+  "gold_version": "1",
+  "product_id": "urn:C0511-06",
+  "company_key": "C0511",
+  "product_name": "pias_ahorro_inversion",
+  "documents": [
+    {
+      "filename": "pias_ahorro_inversion_nota_0900ab44c69164db.pdf",
+      "doc_sha256": "8bc9c03695f3fc91151d81b36c1edfcfa8860041b009693d1f47ecc79b79d89b",
+      "doc_type": "nota_informativa"
+    },
+    {
+      "filename": "pias_ahorro_inversion_kid_0900ab44c361ea6c.pdf",
+      "doc_sha256": "da05c9f6fef427022d8f262bba6bef7d18398fd5977c69bfe77c1cb2c493f98e",
+      "doc_type": "kid"
+    }
+  ],
+  "scalars": {
+    "product_summary.product_type": {
+      "value": "Plan Individual de Ahorro Sistemático (PIAS): seguro de ahorro temporal de primas únicas",
+      "evidence": [
+        {
+          "doc_sha256": "8bc9c03695f3fc91151d81b36c1edfcfa8860041b009693d1f47ecc79b79d89b",
+          "quote": "El Plan Individual de Ahorro Sistemático PIAS Ahorro Inversión es un seguro de ahorro\ntemporal  de  primas  Únicas",
+          "start": 1470,
+          "end": 1584
+        }
+      ],
+      "notes": null
+    },
+    "product_summary.administrative_code": {
+      "value": null,
+      "evidence": [],
+      "notes": "Not in the nota; the KID markdown is unreadable."
+    },
+    "contract_terms.duration": {
+      "value": "Según Condiciones Particulares (gastos por duraciones de hasta 5 a hasta 10 años)",
+      "evidence": [
+        {
+          "doc_sha256": "8bc9c03695f3fc91151d81b36c1edfcfa8860041b009693d1f47ecc79b79d89b",
+          "quote": "En  las  Condiciones  Particulares  se  indican  la  fecha  de  efecto  y  de  vencimiento  del\ncontrato.",
+          "start": 9127,
+          "end": 9232
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.cancellation_notice_days_policyholder": {
+      "value": null,
+      "evidence": [],
+      "notes": "No notice period: 'este contrato no otorga derecho de resolución unilateral del Tomador'. Exit via total surrender."
+    },
+    "contract_terms.cancellation_notice_days_insurer": {
+      "value": null,
+      "evidence": [],
+      "notes": "Not stated."
+    },
+    "contract_terms.termination_causes": {
+      "value": [
+        "Rescate",
+        "Fallecimiento del asegurado",
+        "Vencimiento sin renovación",
+        "Devolución o impago del recibo inicial"
+      ],
+      "evidence": [
+        {
+          "doc_sha256": "8bc9c03695f3fc91151d81b36c1edfcfa8860041b009693d1f47ecc79b79d89b",
+          "quote": "La rescisión del contrato se producirá por ejercer el Tomador el derecho de rescate, por\nfallecimiento del Asegurado, o por alcanzarse la fecha de vencimiento sin renovación\ndel contrato.",
+          "start": 9367,
+          "end": 9554
+        }
+      ],
+      "notes": null
+    },
+    "obligations.claim_notification_deadline_days": {
+      "value": null,
+      "evidence": [],
+      "notes": "Not stated."
+    },
+    "geographic_coverage.primary_territory": {
+      "value": null,
+      "evidence": [],
+      "notes": "Not stated."
+    },
+    "pricing.base_premium": {
+      "value": null,
+      "evidence": [],
+      "notes": "No premium amount; single premium plus optional extra contributions."
+    }
+  },
+  "lists": {
+    "coverages": [
+      {
+        "value": {
+          "name": "Supervivencia (renta vitalicia al vencimiento)",
+          "category": "basic",
+          "capital_or_limit": "Renta vitalicia según derechos económicos acumulados"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "8bc9c03695f3fc91151d81b36c1edfcfa8860041b009693d1f47ecc79b79d89b",
+            "quote": "Supervivencia: Si el Asegurado vive en la fecha de vencimiento, a partir de esa\nfecha  percibirá  la  renta  vitalicia  elegida  por  el  Tomador",
+            "start": 1781,
+            "end": 1926
+          }
+        ],
+        "notes": "TRAP: the 'tipo de seguro' paragraph says 'capital garantizado al vencimiento', but the benefit is a life annuity (capital only on request, losing the tax advantages)."
+      },
+      {
+        "value": {
+          "name": "Fallecimiento",
+          "category": "basic",
+          "capital_or_limit": "Valor del fondo + capital en riesgo del 5% (máx. 4.000 € hasta 65 años, 2.000 € mayores de 65)"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "8bc9c03695f3fc91151d81b36c1edfcfa8860041b009693d1f47ecc79b79d89b",
+            "quote": "Este importe será el 5% del valor asegurado del fondo",
+            "start": 3297,
+            "end": 3350
+          },
+          {
+            "doc_sha256": "8bc9c03695f3fc91151d81b36c1edfcfa8860041b009693d1f47ecc79b79d89b",
+            "quote": "4.000,00 euros",
+            "start": 3690,
+            "end": 3704
+          },
+          {
+            "doc_sha256": "8bc9c03695f3fc91151d81b36c1edfcfa8860041b009693d1f47ecc79b79d89b",
+            "quote": "2.000,00 euros",
+            "start": 3705,
+            "end": 3719
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "exclusions": [],
+    "limits_and_restrictions": [
+      {
+        "value": {
+          "coverage_name": "Fallecimiento - capital en riesgo",
+          "limit_type": "importe máximo por edad",
+          "limit_value": "4.000 € hasta 65 años; 2.000 € mayores de 65"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "8bc9c03695f3fc91151d81b36c1edfcfa8860041b009693d1f47ecc79b79d89b",
+            "quote": "Hasta 65 años\nMayor 65 años\n\nCapital en riesgo máximo\n\n4.000,00 euros\n2.000,00 euros",
+            "start": 3635,
+            "end": 3719
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "coverage_name": "Rescate total",
+          "limit_type": "coeficiente",
+          "limit_value": "99% durante la primera anualidad; 100% desde la segunda",
+          "conditions": "Applied to the lower of fund value and asset realisation value; no partial surrenders"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "8bc9c03695f3fc91151d81b36c1edfcfa8860041b009693d1f47ecc79b79d89b",
+            "quote": "99% durante la primera anualidad",
+            "start": 5624,
+            "end": 5656
+          },
+          {
+            "doc_sha256": "8bc9c03695f3fc91151d81b36c1edfcfa8860041b009693d1f47ecc79b79d89b",
+            "quote": "100% durante la segunda y siguientes anualidades",
+            "start": 5660,
+            "end": 5708
+          },
+          {
+            "doc_sha256": "8bc9c03695f3fc91151d81b36c1edfcfa8860041b009693d1f47ecc79b79d89b",
+            "quote": "No se admitirán rescates parciales.",
+            "start": 6740,
+            "end": 6775
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "coverage_name": "Gastos de gestión",
+          "limit_type": "porcentaje",
+          "limit_value": "Sobre prima 1,10% (hasta 5 años) a 2,00% (8-10 años); 0,0583% mensual sobre el fondo",
+          "conditions": "Table columns are detached in the markdown; align by position"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "8bc9c03695f3fc91151d81b36c1edfcfa8860041b009693d1f47ecc79b79d89b",
+            "quote": "Hasta 5 años\n\nHasta 6 años\n\nHasta 7 años\n\nHasta 8 años\n\nHasta 9 años\n\nHasta 10 años\n\n1,10%\n\n1,60%\n\n1,60%\n\n2,00%\n\n2,00%\n\n2,00%\n\n0,0583%",
+            "start": 4641,
+            "end": 4775
+          }
+        ],
+        "notes": null
+      }
+    ]
+  },
+  "must_not_include": {
+    "limits_and_restrictions": [
+      "Any value for 'TIR inicial' (the nota contains the template placeholder 'X,XX%')"
+    ],
+    "coverages": [
+      "Anything sourced from the KID (its markdown is only '(cid:120)' glyph codes)"
+    ]
+  },
+  "difficulty": "hard",
+  "tags": [
+    "vida_ahorro",
+    "pias",
+    "unusable_kid_markdown",
+    "template_placeholder",
+    "detached_table",
+    "schema_gap_savings",
+    "units_percent_eur_age"
+  ],
+  "annotator": "insurance-data-ops-bot (pending human review by Ignacio)",
+  "annotated_at": "2026-12-02"
+}

@@ -1,0 +1,391 @@
+{
+  "gold_version": "1",
+  "product_id": "urn:C0058-11",
+  "company_key": "C0058",
+  "product_name": "seguro_decesos_siempre",
+  "documents": [
+    {
+      "filename": "decesos_siempre_ipid_0900ab44c3a3dbf2.pdf",
+      "doc_sha256": "e8691f26eed5416dbd5fe182639f0229b835c4a2dc820d3a3b151d266934079e",
+      "doc_type": "ipid"
+    },
+    {
+      "filename": "decesos_siempre_nota_0900ab44c3a42aae.pdf",
+      "doc_sha256": "869d03d7561129372b81fa77a24b789f687ed3400c7b56e082c1ada5f0e7eef1",
+      "doc_type": "nota_informativa"
+    },
+    {
+      "filename": "decesos_siempre_cg_0900ab44c3f1917f.pdf",
+      "doc_sha256": "44ef9957bc6e3e667706414b5a64528681e823083563db0dd4664f9215205a51",
+      "doc_type": "condiciones_generales"
+    }
+  ],
+  "scalars": {
+    "product_summary.product_type": {
+      "value": "Seguro de Decesos",
+      "evidence": [
+        {
+          "doc_sha256": "e8691f26eed5416dbd5fe182639f0229b835c4a2dc820d3a3b151d266934079e",
+          "quote": "Seguro de DECESOS",
+          "start": 0,
+          "end": 17
+        }
+      ],
+      "notes": null
+    },
+    "product_summary.administrative_code": {
+      "value": "C-0058",
+      "evidence": [
+        {
+          "doc_sha256": "e8691f26eed5416dbd5fe182639f0229b835c4a2dc820d3a3b151d266934079e",
+          "quote": "Nº Autorización: C-0058",
+          "start": 160,
+          "end": 183
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.duration": {
+      "value": "Anual, prorrogable por periodos anuales",
+      "evidence": [
+        {
+          "doc_sha256": "869d03d7561129372b81fa77a24b789f687ed3400c7b56e082c1ada5f0e7eef1",
+          "quote": "El contrato de seguro tendrá una duración anual",
+          "start": 5076,
+          "end": 5123
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.renewal_type": {
+      "value": "automatic",
+      "evidence": [
+        {
+          "doc_sha256": "44ef9957bc6e3e667706414b5a64528681e823083563db0dd4664f9215205a51",
+          "quote": "El seguro se prorrogará automáticamente por periodos sucesivos de un año",
+          "start": 17162,
+          "end": 17234
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.cancellation_notice_days_policyholder": {
+      "value": 30,
+      "evidence": [
+        {
+          "doc_sha256": "869d03d7561129372b81fa77a24b789f687ed3400c7b56e082c1ada5f0e7eef1",
+          "quote": "al menos un mes de antelación a la conclusión del periodo en curso.",
+          "start": 5388,
+          "end": 5455
+        },
+        {
+          "doc_sha256": "e8691f26eed5416dbd5fe182639f0229b835c4a2dc820d3a3b151d266934079e",
+          "quote": "El  contratante  podrá  oponerse  a  la  prórroga  del  contrato  con,  al  menos,  un  mes  de  antelación",
+          "start": 3958,
+          "end": 4065
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.cancellation_notice_days_insurer": {
+      "value": null,
+      "evidence": [],
+      "notes": "TRAP: only the Tomador may oppose renewal (CG 'salvo que el Tomador se oponga'). The CG's 'dos meses de antelación' is the notice the insurer must give to MODIFY guarantees, not to cancel. Must be null, not 60."
+    },
+    "contract_terms.termination_causes": {
+      "value": [
+        "Oposición del tomador a la prórroga",
+        "Impago de la prima",
+        "Reserva o inexactitud en la declaración del riesgo"
+      ],
+      "evidence": [
+        {
+          "doc_sha256": "869d03d7561129372b81fa77a24b789f687ed3400c7b56e082c1ada5f0e7eef1",
+          "quote": "La Compañía podrá resolver el contrato en caso de impago de la prima, reserva o inexactitud en la\n\ndeclaración del riesgo por parte del Tomador.",
+          "start": 5457,
+          "end": 5601
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.payment_method": {
+      "value": "Domiciliación bancaria o tarjeta de crédito o débito",
+      "evidence": [
+        {
+          "doc_sha256": "e8691f26eed5416dbd5fe182639f0229b835c4a2dc820d3a3b151d266934079e",
+          "quote": "El  pago  podrá  efectuarse  mediante  domiciliación  bancaria  o\ntarjeta de crédito o débito.",
+          "start": 3665,
+          "end": 3759
+        }
+      ],
+      "notes": null
+    },
+    "pricing.pricing_factors": {
+      "value": [
+        "Edad de los asegurados",
+        "Evolución del coste de los servicios funerarios"
+      ],
+      "evidence": [
+        {
+          "doc_sha256": "869d03d7561129372b81fa77a24b789f687ed3400c7b56e082c1ada5f0e7eef1",
+          "quote": "Edad de los asegurados.",
+          "start": 3546,
+          "end": 3569
+        },
+        {
+          "doc_sha256": "869d03d7561129372b81fa77a24b789f687ed3400c7b56e082c1ada5f0e7eef1",
+          "quote": "Evolución del coste de los servicios funerarios.",
+          "start": 3573,
+          "end": 3621
+        }
+      ],
+      "notes": null
+    },
+    "obligations.claim_notification_deadline_days": {
+      "value": 7,
+      "evidence": [
+        {
+          "doc_sha256": "e8691f26eed5416dbd5fe182639f0229b835c4a2dc820d3a3b151d266934079e",
+          "quote": "el  plazo  de  siete  días  desde  que  se  conozcan",
+          "start": 3208,
+          "end": 3260
+        }
+      ],
+      "notes": null
+    },
+    "geographic_coverage.primary_territory": {
+      "value": "Mundial",
+      "evidence": [
+        {
+          "doc_sha256": "e8691f26eed5416dbd5fe182639f0229b835c4a2dc820d3a3b151d266934079e",
+          "quote": "El asegurado está cubierto en cualquier lugar del mundo.",
+          "start": 2722,
+          "end": 2778
+        }
+      ],
+      "notes": null
+    }
+  },
+  "lists": {
+    "coverages": [
+      {
+        "value": {
+          "name": "Servicio funerario",
+          "category": "basic",
+          "capital_or_limit": "Importe de la suma asegurada"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "e8691f26eed5416dbd5fe182639f0229b835c4a2dc820d3a3b151d266934079e",
+            "quote": "Servicio  Funerario:  arca,  coche  fúnebre  y  de",
+            "start": 1158,
+            "end": 1208
+          },
+          {
+            "doc_sha256": "e8691f26eed5416dbd5fe182639f0229b835c4a2dc820d3a3b151d266934079e",
+            "quote": "Importe de la Suma Asegurada",
+            "start": 2645,
+            "end": 2673
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Traslados dentro del territorio nacional",
+          "category": "basic"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "e8691f26eed5416dbd5fe182639f0229b835c4a2dc820d3a3b151d266934079e",
+            "quote": "Traslados dentro del territorio nacional.",
+            "start": 1367,
+            "end": 1408
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Ayuda psicológica",
+          "category": "service",
+          "capital_or_limit": "3 horas máximo"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "e8691f26eed5416dbd5fe182639f0229b835c4a2dc820d3a3b151d266934079e",
+            "quote": "Ayuda Psicológica...............................................................................  3 horas máx.",
+            "start": 2430,
+            "end": 2540
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Tramitación de documentos por fallecimiento",
+          "category": "service",
+          "capital_or_limit": "Realización de trámites o 60 € máximo"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "e8691f26eed5416dbd5fe182639f0229b835c4a2dc820d3a3b151d266934079e",
+            "quote": "Realización de trámites ó 60 € máx.",
+            "start": 2608,
+            "end": 2643
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Accidentes - indemnización por fallecimiento por accidente",
+          "category": "basic",
+          "capital_or_limit": "Doble capital por fallecimiento de ambos cónyuges"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "e8691f26eed5416dbd5fe182639f0229b835c4a2dc820d3a3b151d266934079e",
+            "quote": "Indemnización  por  fallecimiento  por  accidente",
+            "start": 1750,
+            "end": 1799
+          },
+          {
+            "doc_sha256": "e8691f26eed5416dbd5fe182639f0229b835c4a2dc820d3a3b151d266934079e",
+            "quote": "Doble  capital  por  fallecimiento  de  ambos",
+            "start": 1974,
+            "end": 2019
+          }
+        ],
+        "notes": "No euro amount in IPID/nota."
+      },
+      {
+        "value": {
+          "name": "Asistencia en viaje",
+          "category": "basic"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "e8691f26eed5416dbd5fe182639f0229b835c4a2dc820d3a3b151d266934079e",
+            "quote": "P ASISTENCIA EN VIAJE.",
+            "start": 1699,
+            "end": 1721
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Odontología",
+          "category": "optional"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "e8691f26eed5416dbd5fe182639f0229b835c4a2dc820d3a3b151d266934079e",
+            "quote": "Odontología:",
+            "start": 2053,
+            "end": 2065
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "exclusions": [
+      {
+        "value": {
+          "description": "Fallecimientos cuando se ocultó en el cuestionario una enfermedad grave"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "e8691f26eed5416dbd5fe182639f0229b835c4a2dc820d3a3b151d266934079e",
+            "quote": "los fallecimientos ocurridos cuando el contratante",
+            "start": 707,
+            "end": 757
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Asistencia en viaje: estados patológicos por alcohol, drogas o medicamentos no prescritos",
+          "category": "Asistencia en viaje"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "e8691f26eed5416dbd5fe182639f0229b835c4a2dc820d3a3b151d266934079e",
+            "quote": "asistencias por estados patológicos por ingesta de\nalcohol, drogas o medicamentos no prescritos.",
+            "start": 985,
+            "end": 1081
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "value": {
+          "coverage_name": "Servicio funerario (menor de catorce años)",
+          "limit_type": "reembolso",
+          "limit_value": "Gastos justificados hasta la suma asegurada"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "869d03d7561129372b81fa77a24b789f687ed3400c7b56e082c1ada5f0e7eef1",
+            "quote": "fallecimiento de un menor de catorce años, la Compañía solo resarcirá los gastos debidamente\n\njustiﬁcados y hasta el límite de la suma asegurada.",
+            "start": 6724,
+            "end": 6869
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "coverage_name": "Prima (componente mixto)",
+          "limit_type": "porcentaje máximo",
+          "limit_value": "80% de la prima total; asegurados hasta 65 años",
+          "conditions": "From 66 only level premium. The same nota also says the mixed component applies 'hasta los 60 años'."
+        },
+        "evidence": [
+          {
+            "doc_sha256": "869d03d7561129372b81fa77a24b789f687ed3400c7b56e082c1ada5f0e7eef1",
+            "quote": "que en ningún caso superará el 80% de la prima total",
+            "start": 2297,
+            "end": 2349
+          },
+          {
+            "doc_sha256": "869d03d7561129372b81fa77a24b789f687ed3400c7b56e082c1ada5f0e7eef1",
+            "quote": "Para los asegurados de hasta 65 años la prima incorpora un componente adicional de prima mixta",
+            "start": 2201,
+            "end": 2295
+          },
+          {
+            "doc_sha256": "869d03d7561129372b81fa77a24b789f687ed3400c7b56e082c1ada5f0e7eef1",
+            "quote": "prima mixta hasta los 60\n\naños.",
+            "start": 1683,
+            "end": 1714
+          }
+        ],
+        "notes": "TRAP / internal contradiction in the nota: 60 vs 65 years for the mixed-premium component."
+      }
+    ]
+  },
+  "must_not_include": {
+    "coverages": [
+      "A cash payout as the main decesos benefit: it is a service; the sum insured is paid to heirs only if the company cannot provide the service"
+    ],
+    "limits_and_restrictions": [
+      "A 60-day insurer cancellation notice"
+    ]
+  },
+  "difficulty": "medium",
+  "tags": [
+    "decesos",
+    "null_vs_distractor",
+    "internal_contradiction",
+    "premium_structure",
+    "worldwide",
+    "markdown_glyph_noise"
+  ],
+  "annotator": "insurance-data-ops-bot (pending human review by Ignacio)",
+  "annotated_at": "2026-12-02"
+}

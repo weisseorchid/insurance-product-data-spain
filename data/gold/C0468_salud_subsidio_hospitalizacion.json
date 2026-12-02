@@ -1,0 +1,246 @@
+{
+  "gold_version": "1",
+  "product_id": "urn:C0468-10",
+  "company_key": "C0468",
+  "product_name": "salud_subsidio_hospitalizacion",
+  "documents": [
+    {
+      "filename": "dips_salud_subsidio_esp.pdf",
+      "doc_sha256": "5eaabc13d99c1117c3cc8c45b227310937d253d010f1e2f937a013cc81d2c0ab",
+      "doc_type": "ipid"
+    }
+  ],
+  "scalars": {
+    "product_summary.product_type": {
+      "value": "Seguro de Salud (subsidio por hospitalización)",
+      "evidence": [
+        {
+          "doc_sha256": "5eaabc13d99c1117c3cc8c45b227310937d253d010f1e2f937a013cc81d2c0ab",
+          "quote": "Producto: Salud subsidio por hospitalización",
+          "start": 211,
+          "end": 255
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.duration": {
+      "value": "Anual con renovación automática",
+      "evidence": [
+        {
+          "doc_sha256": "5eaabc13d99c1117c3cc8c45b227310937d253d010f1e2f937a013cc81d2c0ab",
+          "quote": "La  duración  del  contrato  es  de  un  año.",
+          "start": 4313,
+          "end": 4358
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.renewal_type": {
+      "value": "automatic",
+      "evidence": [
+        {
+          "doc_sha256": "5eaabc13d99c1117c3cc8c45b227310937d253d010f1e2f937a013cc81d2c0ab",
+          "quote": "la  póliza  se  renueva\nautomáticamente por periodos anuales",
+          "start": 4437,
+          "end": 4497
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.cancellation_notice_days_policyholder": {
+      "value": 30,
+      "evidence": [
+        {
+          "doc_sha256": "5eaabc13d99c1117c3cc8c45b227310937d253d010f1e2f937a013cc81d2c0ab",
+          "quote": "efectuada con, al menos, un mes de antelación a la conclusión del\nperiodo del seguro en curso",
+          "start": 4751,
+          "end": 4844
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.cancellation_notice_days_insurer": {
+      "value": null,
+      "evidence": [],
+      "notes": "Not in the IPID."
+    },
+    "geographic_coverage.primary_territory": {
+      "value": "Mundial",
+      "evidence": [
+        {
+          "doc_sha256": "5eaabc13d99c1117c3cc8c45b227310937d253d010f1e2f937a013cc81d2c0ab",
+          "quote": "El seguro es válido para todo el mundo.",
+          "start": 3287,
+          "end": 3326
+        }
+      ],
+      "notes": null
+    },
+    "geographic_coverage.special_conditions_abroad": {
+      "value": "Fuera de Europa, prestaciones limitadas a tres meses por año",
+      "evidence": [
+        {
+          "doc_sha256": "5eaabc13d99c1117c3cc8c45b227310937d253d010f1e2f937a013cc81d2c0ab",
+          "quote": "En caso de tratamiento fuero de Europa, las prestaciones del Asegurador se limitarán a\n\ntres meses por año.",
+          "start": 3327,
+          "end": 3434
+        }
+      ],
+      "notes": "The source has the typo 'fuero de Europa'; the quote keeps it."
+    },
+    "pricing.base_premium": {
+      "value": null,
+      "evidence": [],
+      "notes": "Not stated; the daily amount is also not stated (condiciones particulares)."
+    }
+  },
+  "lists": {
+    "coverages": [
+      {
+        "value": {
+          "name": "Subsidio diario por hospitalización",
+          "category": "basic",
+          "capital_or_limit": "Hasta 365 días (maternidad 4 días, hospitalización domiciliaria 90 días)"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "5eaabc13d99c1117c3cc8c45b227310937d253d010f1e2f937a013cc81d2c0ab",
+            "quote": "Subsidio diario por hospitalización, sea o no",
+            "start": 830,
+            "end": 875
+          },
+          {
+            "doc_sha256": "5eaabc13d99c1117c3cc8c45b227310937d253d010f1e2f937a013cc81d2c0ab",
+            "quote": "general hasta 365 días, por maternidad hasta 4 días,\npor hospitalización domiciliaria hasta 90 días.",
+            "start": 2806,
+            "end": 2906
+          }
+        ],
+        "notes": "The euro amount per day is agreed in the condiciones particulares; it must not be invented."
+      },
+      {
+        "value": {
+          "name": "Subsidio domiciliario",
+          "category": "optional",
+          "capital_or_limit": "Máximo de días igual al período de hospitalización"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "5eaabc13d99c1117c3cc8c45b227310937d253d010f1e2f937a013cc81d2c0ab",
+            "quote": "Subsidio domiciliario.",
+            "start": 928,
+            "end": 950
+          },
+          {
+            "doc_sha256": "5eaabc13d99c1117c3cc8c45b227310937d253d010f1e2f937a013cc81d2c0ab",
+            "quote": "Subsidio domiciliario, hasta un máximo de días igual\n\nal período de hospitalización.",
+            "start": 2910,
+            "end": 2994
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Indemnización por intervención quirúrgica",
+          "category": "optional",
+          "capital_or_limit": "Según condiciones particulares, por grupo de intervención I a VIII"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "5eaabc13d99c1117c3cc8c45b227310937d253d010f1e2f937a013cc81d2c0ab",
+            "quote": "Indemnización por intervención quirúrgica.",
+            "start": 953,
+            "end": 995
+          },
+          {
+            "doc_sha256": "5eaabc13d99c1117c3cc8c45b227310937d253d010f1e2f937a013cc81d2c0ab",
+            "quote": "función del grupo de intervención (del I al VIII)",
+            "start": 3158,
+            "end": 3207
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "exclusions": [
+      {
+        "value": {
+          "description": "La asistencia sanitaria por cualquier tipo de enfermedad"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "5eaabc13d99c1117c3cc8c45b227310937d253d010f1e2f937a013cc81d2c0ab",
+            "quote": "La asistencia sanitaria por cualquier tipo de\n\nenfermedad.",
+            "start": 1470,
+            "end": 1528
+          }
+        ],
+        "notes": "Indemnity product: it pays cash, not medical care."
+      },
+      {
+        "value": {
+          "description": "Hospitalizaciones por enfermedades o accidentes anteriores a la inclusión y congénitas"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "5eaabc13d99c1117c3cc8c45b227310937d253d010f1e2f937a013cc81d2c0ab",
+            "quote": "Las hospitalizaciones como consecuencia de\nenfermedades o accidentes ocurridos con\nanterioridad",
+            "start": 1277,
+            "end": 1372
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Hospitalización relacionada con cuestiones meramente estéticas"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "5eaabc13d99c1117c3cc8c45b227310937d253d010f1e2f937a013cc81d2c0ab",
+            "quote": "La hospitalización relacionada con cuestiones\n\nmeramente estéticas.",
+            "start": 1968,
+            "end": 2035
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "value": {
+          "coverage_name": "Subsidio diario por hospitalización",
+          "limit_type": "duración mínima",
+          "limit_value": "1 noche",
+          "conditions": "Salvo intervención quirúrgica, urgencia vital o cirugía ambulatoria"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "5eaabc13d99c1117c3cc8c45b227310937d253d010f1e2f937a013cc81d2c0ab",
+            "quote": "con\nuna duración mínima de una noche, salvo en los\nsiguientes casos",
+            "start": 2196,
+            "end": 2263
+          }
+        ],
+        "notes": null
+      }
+    ]
+  },
+  "must_not_include": {
+    "coverages": [
+      "Asistencia sanitaria / medical care in a network (this is a cash-benefit product)",
+      "Any euro amount per day of hospitalisation"
+    ]
+  },
+  "difficulty": "easy",
+  "tags": [
+    "salud",
+    "indemnity",
+    "units_days_months",
+    "optional_coverages",
+    "markdown_typo"
+  ],
+  "annotator": "insurance-data-ops-bot (pending human review by Ignacio)",
+  "annotated_at": "2026-12-02"
+}

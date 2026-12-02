@@ -1,0 +1,454 @@
+{
+  "gold_version": "1",
+  "product_id": "urn:C0511-04",
+  "company_key": "C0511",
+  "product_name": "seguro_flexiaccidentes_modular",
+  "documents": [
+    {
+      "filename": "flexiaccidentes_modular_ipid_0900ab449070008f.pdf",
+      "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+      "doc_type": "ipid"
+    },
+    {
+      "filename": "flexiaccidentes_modular_nota_0900ab44988d5dfc.pdf",
+      "doc_sha256": "a3798110a0e3d99526aaac1ce70999501acaf2939d742e8ff43a833efe879c85",
+      "doc_type": "nota_informativa"
+    }
+  ],
+  "scalars": {
+    "product_summary.product_type": {
+      "value": "Seguro de Accidentes",
+      "evidence": [
+        {
+          "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+          "quote": "Seguro de ACCIDENTES",
+          "start": 0,
+          "end": 20
+        }
+      ],
+      "notes": null
+    },
+    "product_summary.administrative_code": {
+      "value": "C-0511",
+      "evidence": [
+        {
+          "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+          "quote": "Nº Autorización: C-0511",
+          "start": 315,
+          "end": 338
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.duration": {
+      "value": "Un año, prorrogable tácitamente por periodos anuales",
+      "evidence": [
+        {
+          "doc_sha256": "a3798110a0e3d99526aaac1ce70999501acaf2939d742e8ff43a833efe879c85",
+          "quote": "Las coberturas del seguro se contratan por un año de duración.",
+          "start": 3133,
+          "end": 3195
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.renewal_type": {
+      "value": "automatic",
+      "evidence": [
+        {
+          "doc_sha256": "a3798110a0e3d99526aaac1ce70999501acaf2939d742e8ff43a833efe879c85",
+          "quote": "El contrato se entenderá prorrogado tácitamente\npor periodos anuales",
+          "start": 3196,
+          "end": 3264
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.cancellation_notice_days_policyholder": {
+      "value": 30,
+      "evidence": [
+        {
+          "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+          "quote": "El contratante podrá oponerse a la prórroga del contrato con al menos un mes de antelación",
+          "start": 8431,
+          "end": 8521
+        },
+        {
+          "doc_sha256": "a3798110a0e3d99526aaac1ce70999501acaf2939d742e8ff43a833efe879c85",
+          "quote": "al menos, un mes de anticipación a la conclusión del período del\nseguro en curso cuando quien se oponga a la prórroga sea el tomador",
+          "start": 3411,
+          "end": 3543
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.cancellation_notice_days_insurer": {
+      "value": 60,
+      "evidence": [
+        {
+          "doc_sha256": "a3798110a0e3d99526aaac1ce70999501acaf2939d742e8ff43a833efe879c85",
+          "quote": "y de dos meses cuando sea el asegurador.",
+          "start": 3545,
+          "end": 3585
+        }
+      ],
+      "notes": null
+    },
+    "obligations.claim_notification_deadline_days": {
+      "value": 7,
+      "evidence": [
+        {
+          "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+          "quote": "en el plazo de siete días\ndesde  que  se  conozcan",
+          "start": 7568,
+          "end": 7618
+        }
+      ],
+      "notes": null
+    },
+    "geographic_coverage.primary_territory": {
+      "value": "Mundial",
+      "evidence": [
+        {
+          "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+          "quote": "En cualquier lugar del mundo, si bien el pago de las prestaciones será siempre en España.",
+          "start": 7063,
+          "end": 7152
+        }
+      ],
+      "notes": null
+    },
+    "geographic_coverage.special_conditions_abroad": {
+      "value": "Prestaciones pagadas siempre en España",
+      "evidence": [
+        {
+          "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+          "quote": "si bien el pago de las prestaciones será siempre en España.",
+          "start": 7093,
+          "end": 7152
+        }
+      ],
+      "notes": null
+    },
+    "pricing.base_premium": {
+      "value": null,
+      "evidence": [],
+      "notes": "No premium in the documents; the insured chooses the sum insured."
+    }
+  },
+  "lists": {
+    "coverages": [
+      {
+        "value": {
+          "name": "Fallecimiento accidental",
+          "category": "basic"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+            "quote": "Fallecimiento accidental.",
+            "start": 2292,
+            "end": 2317
+          },
+          {
+            "doc_sha256": "a3798110a0e3d99526aaac1ce70999501acaf2939d742e8ff43a833efe879c85",
+            "quote": "√    Fallecimiento accidental.",
+            "start": 2035,
+            "end": 2065
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Incapacidad permanente según tabla de valoración",
+          "category": "basic"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "a3798110a0e3d99526aaac1ce70999501acaf2939d742e8ff43a833efe879c85",
+            "quote": "Incapacidad permanente según la tabla de valoración incluida en el contrato.",
+            "start": 2072,
+            "end": 2148
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Incapacidad temporal accidental",
+          "category": "optional",
+          "capital_or_limit": "Hasta los 65 años, máximo 2 años"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+            "quote": "Incapacidad temporal accidental ………………………………………………………. Cubierta hasta los 65 años, con un máximo de 2 años.",
+            "start": 3518,
+            "end": 3625
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Gastos hospitalarios",
+          "category": "optional",
+          "capital_or_limit": "75 €/día, máximo 1.500 € por accidente"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+            "quote": "75 €/día, máximo de 1.500 € por accidente.",
+            "start": 6992,
+            "end": 7034
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Asistencia en viaje - gastos de curación en el extranjero",
+          "category": "optional",
+          "capital_or_limit": "Máximo 12.025 €"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+            "quote": "Gastos de curación por enfermedad o accidente en el extranjero: ... Máximo 12.025 €",
+            "start": 3851,
+            "end": 3934
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Garantía hipotecaria",
+          "category": "optional",
+          "capital_or_limit": "Máximo 600 €/mes y 12 mensualidades"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+            "quote": "Máximo 600 €/mes y 12 mensualidades.",
+            "start": 5953,
+            "end": 5989
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Accidentes vasculares",
+          "category": "optional",
+          "capital_or_limit": "Hasta los 65 años"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+            "quote": "Accidentes vasculares ……………………………………………………………………….. Cubierta hasta los 65 años.",
+            "start": 3634,
+            "end": 3713
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "exclusions": [
+      {
+        "value": {
+          "description": "Provocación intencionada del accidente por el asegurado"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+            "quote": "intencionada  del  accidente  por  el",
+            "start": 1231,
+            "end": 1268
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Accidentes anteriores a la entrada en vigor del seguro"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+            "quote": "Las consecuencias o secuelas de accidentes acaecidos con",
+            "start": 1273,
+            "end": 1329
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Tirones, roturas o desgarros musculares, lumbalgias y hernias"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+            "quote": "Los  tirones,  roturas  o  desgarros  musculares,  lumbalgias  y",
+            "start": 2027,
+            "end": 2091
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Infartos y episodios cardiovasculares o cerebrovasculares, salvo garantía opcional"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+            "quote": "infartos  y  otros  episodios  cardiovasculares  o",
+            "start": 2135,
+            "end": 2185
+          },
+          {
+            "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+            "quote": "sido asegurados como GARANTÍA OPCIONAL.",
+            "start": 2248,
+            "end": 2287
+          }
+        ],
+        "notes": "Conditional exclusion: covered if 'Accidentes vasculares' is contracted."
+      },
+      {
+        "value": {
+          "description": "Competiciones federadas y deportes o actividades peligrosas"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+            "quote": "competiciones  o  torneos  organizados  por  federaciones",
+            "start": 1441,
+            "end": 1498
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "value": {
+          "coverage_name": "Asistencia psicológica",
+          "limit_type": "sesiones",
+          "limit_value": "5 sesiones por beneficiario y 10 por accidente, en los 3 meses siguientes"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+            "quote": "Límite de 5 sesiones por beneficiario y 10 por accidente,",
+            "start": 5078,
+            "end": 5135
+          },
+          {
+            "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+            "quote": "durante los 3 meses siguientes al mismo.",
+            "start": 5275,
+            "end": 5315
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "coverage_name": "Gastos de acompañante (asistencia en viaje)",
+          "limit_type": "importe diario/total",
+          "limit_value": "125 €/día y 1.205 € en España; 155 €/día y 1.505 en el extranjero"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+            "quote": "Máximo 125 €/día y 1.205 € por accidente, en España y",
+            "start": 4030,
+            "end": 4083
+          },
+          {
+            "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+            "quote": "de 155 €/día y 1.505, en el extranjero",
+            "start": 4207,
+            "end": 4245
+          }
+        ],
+        "notes": "The source omits the € sign on 1.505."
+      },
+      {
+        "value": {
+          "coverage_name": "Fracturas",
+          "limit_type": "importe",
+          "limit_value": "180 € con intervención quirúrgica con reducción abierta; 100 € en otro caso"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+            "quote": "180 € fractura intervención quirúrgica con reducción",
+            "start": 5714,
+            "end": 5766
+          },
+          {
+            "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+            "quote": "abierta y 100 € en caso contrario.",
+            "start": 5812,
+            "end": 5846
+          }
+        ],
+        "notes": "Two-column layout splits the value line from 'Personal sustitutorio' text ('30 días desde la ocurrencia del accidente.' belongs to Personal sustitutorio)."
+      },
+      {
+        "value": {
+          "coverage_name": "Becas de estudio",
+          "limit_type": "importe",
+          "limit_value": "1.500 € al año por hijo y 15.000 € por accidente; hijos menores de 25 años"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+            "quote": "Máximo 1.500 € al año por cada hijo y 15.000€ por",
+            "start": 6213,
+            "end": 6262
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "coverage_name": "Incapacidad permanente total",
+          "limit_type": "edad",
+          "limit_value": "Hasta los 65 años"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "1d222872fc2cf36b22dc553a4dacf317ee0e2bf966f8919cbf534a8fa703ad76",
+            "quote": "Incapacidad permanente total ………………………………………………………….. Cubierta hasta los 65 años.",
+            "start": 3436,
+            "end": 3517
+          }
+        ],
+        "notes": null
+      }
+    ]
+  },
+  "must_not_include": {
+    "coverages": [
+      "Incapacidad temporal / gastos sanitarios / asistencia as basic coverages (all optional)"
+    ],
+    "limits_and_restrictions": [
+      "Limits on the basic coverages: the IPID says restrictions apply 'sólo en las GARANTÍAS OPCIONALES'"
+    ]
+  },
+  "difficulty": "easy",
+  "tags": [
+    "accidentes",
+    "many_optional_coverages",
+    "units_eur_day_month_sessions_age",
+    "duplicated_header_markdown"
+  ],
+  "annotator": "insurance-data-ops-bot (pending human review by Ignacio)",
+  "annotated_at": "2026-12-02"
+}
