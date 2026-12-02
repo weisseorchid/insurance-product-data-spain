@@ -9,11 +9,16 @@ names and addresses. Pass ``--include-distributors=legal-only`` or ``all``
 to include them. Legal-only keeps known legal-person mediator classes and
 drops natural persons and unclassified rows.
 
+Anonymous aggregates of distributors and companies are always written under
+``aggregates/`` (see ``scripts/build_aggregates.py``). Distributor cells with
+fewer than ``--suppression-threshold`` (default 5) entries are suppressed.
+
 Usage::
 
     uv run python -m scripts.build_db
     uv run python -m scripts.build_npm
     uv run python -m scripts.build_npm --include-distributors=legal-only
+    uv run python -m scripts.build_npm --suppression-threshold=10
 """
 
 from __future__ import annotations
@@ -61,7 +66,14 @@ from insurance_product_data_sp.schemas.insurance_product import (
     ProductSummary,
     SourceDocument,
 )
+from scripts.build_aggregates import (
+    AGGREGATE_SPECS,
+    AggregateResult,
+    compute_aggregates,
+    resolve_suppression_threshold,
+)
 from scripts.config import PROJECT_ROOT
+from scripts.constants.mediators import LEGAL_MEDIATOR_CLASSES, NATURAL_MEDIATOR_CLASSES
 
 PACKAGE_NAME = "@winzu/insurance-product-data-spain"
 DEFAULT_PACKAGE_DIR = PROJECT_ROOT / "npm"
@@ -76,27 +88,6 @@ INCLUDE_DISTRIBUTORS_CHOICES: tuple[IncludeDistributors, ...] = ("none", "legal-
 # 3.4 MiB-gzip distributor register.
 MAX_NPM_PACK_GZIP_BYTES = 2 * 1024 * 1024
 MIN_NPM_PACK_GZIP_BYTES = 50 * 1024
-
-# DGSFP mediator classes that identify a legal person (persona jurídica).
-# Unlisted or empty values are treated as unknown and excluded from legal-only.
-LEGAL_MEDIATOR_CLASSES = frozenset(
-    {
-        "Agente exclusivo PJ",
-        "Corredor de Seguros PJ",
-        "Agente de seguros vinculado Persona Juridica",
-        "Corredor de Reaseguros RJ",
-        "Operador de banca-seguros Vinculados",
-        "Agente exclusivo OBS",
-    }
-)
-
-NATURAL_MEDIATOR_CLASSES = frozenset(
-    {
-        "Agente exclusivo PF",
-        "Corredor de Seguros PF",
-        "Agente de seguros vinculado Persona Física",
-    }
-)
 
 SLIM_COMPANY_FIELDS: tuple[str, ...] = (
     "company_key",
@@ -179,6 +170,23 @@ class ManifestFileEntry(BaseModel):
     sha256: str
 
 
+class AggregateManifestEntry(ManifestFileEntry):
+    """Manifest record for one anonymous aggregate dataset under ``aggregates/``."""
+
+    file: str = Field(description="Path of the dataset relative to dist/")
+    source: str = Field(description="Repository data file the counts come from")
+    generated_at: str = Field(description="UTC ISO-8601 time the dataset was generated")
+    suppression_threshold: int | None = Field(
+        description="k-anonymity threshold applied to the counts; null for insurer datasets, which are not suppressed"
+    )
+    rows: int = Field(description="Number of rows, including suppressed ones")
+    suppressed_rows: int = Field(description="Rows whose count was replaced by null")
+    unmapped_province_values: list[str] = Field(
+        default_factory=list,
+        description="Registry province spellings with no INE code. They are counted in the null province bucket",
+    )
+
+
 class NpmManifest(BaseModel):
     """Package payload inventory written to manifest.json."""
 
@@ -189,6 +197,7 @@ class NpmManifest(BaseModel):
     include_distributors: IncludeDistributors
     counts: dict[str, int]
     files: dict[str, ManifestFileEntry]
+    aggregates: dict[str, AggregateManifestEntry] = Field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -297,7 +306,9 @@ def collect_json_schema(version: str) -> dict[str, Any]:
         *SCHEMA_MODELS,
         InsuranceCompanySlim,
         InsuranceProductIndexEntry,
+        *(spec.model for spec in AGGREGATE_SPECS),
         ManifestFileEntry,
+        AggregateManifestEntry,
         NpmManifest,
     ):
         schema = model_schema(model)
@@ -441,7 +452,21 @@ def emit_typescript(schema: dict[str, Any], version: str) -> str:
         else:
             chunks.append(f"export type {name} = {ts_type(definition)};")
             chunks.append("")
+    chunks.append(_jsdoc("Row types of the aggregates/<name>.json datasets, keyed by dataset name."))
+    chunks.append("export interface AggregateDatasets {")
+    for spec in AGGREGATE_SPECS:
+        chunks.append(f"  {spec.name}: Array<{spec.model.__name__}>;")
+    chunks.append("}")
+    chunks.append("")
+    chunks.append("export type AggregateName = keyof AggregateDatasets;")
+    chunks.append("")
     return "\n".join(chunks).rstrip() + "\n"
+
+
+def _camel(snake: str) -> str:
+    """Convert ``snake_case`` to ``camelCase``."""
+    first, *rest = snake.split("_")
+    return first + "".join(part.title() for part in rest)
 
 
 def json_module_dts(ts_type_name: str, named_export: str) -> str:
@@ -546,6 +571,14 @@ def write_types(dist_dir: Path, version: str) -> tuple[dict[str, Any], list[Writ
             "types/distributors.json.d.ts",
             json_module_dts("InsuranceDistributorDetails", "distributors"),
         ),
+        *(
+            write_text(
+                dist_dir,
+                f"types/aggregates.{spec.name}.json.d.ts",
+                json_module_dts(spec.model.__name__, _camel(spec.name)),
+            )
+            for spec in AGGREGATE_SPECS
+        ),
     ]
     return schema, written
 
@@ -560,6 +593,33 @@ def sync_package_version(package_dir: Path, version: str) -> None:
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def write_aggregates(
+    dist_dir: Path,
+    results: Sequence[AggregateResult],
+    generated_at: str,
+    written: list[WrittenFile],
+) -> dict[str, AggregateManifestEntry]:
+    """Write each aggregate dataset under ``aggregates/`` and return its manifest records."""
+    entries: dict[str, AggregateManifestEntry] = {}
+    for result, spec in zip(results, AGGREGATE_SPECS, strict=True):
+        if result.name != spec.name:
+            raise ValueError(f"Aggregate order mismatch: {result.name} != {spec.name}")
+        file = write_json_file(dist_dir, spec.relative_path, result.rows)
+        written.append(file)
+        entries[result.name] = AggregateManifestEntry(
+            bytes=file.size,
+            sha256=file.sha256,
+            file=spec.relative_path,
+            source=result.source,
+            generated_at=generated_at,
+            suppression_threshold=result.suppression_threshold,
+            rows=len(result.rows),
+            suppressed_rows=result.suppressed_rows,
+            unmapped_province_values=result.unmapped_province_values,
+        )
+    return entries
+
+
 def build_npm_package(
     *,
     package_dir: Path = DEFAULT_PACKAGE_DIR,
@@ -569,8 +629,14 @@ def build_npm_package(
     git_commit: str | None | object = ...,
     version: str | None = None,
     sync_version: bool = True,
+    suppression_threshold: int | None = None,
 ) -> NpmManifest:
-    """Generate the npm dist directory and return the written manifest."""
+    """Generate the npm dist directory and return the written manifest.
+
+    ``suppression_threshold`` is the k-anonymity threshold for distributor
+    aggregates; ``None`` reads ``IPDS_SUPPRESSION_THRESHOLD`` and then
+    falls back to the default of 5.
+    """
     if include_distributors not in INCLUDE_DISTRIBUTORS_CHOICES:
         raise ValueError(f"include_distributors must be one of {INCLUDE_DISTRIBUTORS_CHOICES}")
 
@@ -584,10 +650,12 @@ def build_npm_package(
     companies = [cast(InsuranceCompanyDetails, item) for item in sorted_models(get_companies(), "company_key")]
     branches = [cast(InsuranceBranch, item) for item in sorted_models(get_branches(), "code")]
     products = [cast(InsuranceProduct, item) for item in sorted_models(get_products(), "product_id")]
-    distributors = filter_distributors(
-        [cast(InsuranceDistributorDetails, item) for item in sorted_models(get_distributors(), "distributor_key")],
-        include_distributors,
-    )
+    all_distributors = [
+        cast(InsuranceDistributorDetails, item) for item in sorted_models(get_distributors(), "distributor_key")
+    ]
+    distributors = filter_distributors(all_distributors, include_distributors)
+    threshold = resolve_suppression_threshold(suppression_threshold)
+    aggregates = compute_aggregates(companies, all_distributors, suppression_threshold=threshold)
 
     reset_directory(output)
     written: list[WrittenFile] = []
@@ -613,6 +681,8 @@ def build_npm_package(
     if distributors:
         written.append(write_json_file(output, "distributors.json", [dump_model(item) for item in distributors]))
 
+    aggregate_entries = write_aggregates(output, aggregates, timestamp, written)
+
     _, type_files = write_types(output, package_version)
     written.extend(type_files)
     written.extend(write_helper(output, package_dir, package_version))
@@ -633,6 +703,7 @@ def build_npm_package(
             "distributors": len(distributors),
         },
         files={item.relative_path: ManifestFileEntry(bytes=item.size, sha256=item.sha256) for item in written},
+        aggregates=aggregate_entries,
     )
     write_json_file(output, "manifest.json", manifest.model_dump(mode="json"))
     if sync_version:
@@ -662,6 +733,15 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         help="Whether to ship distributor records (default: none)",
     )
     parser.add_argument(
+        "--suppression-threshold",
+        type=int,
+        default=None,
+        help=(
+            "k-anonymity threshold for distributor aggregates: cells with 0 < count < k get count=null "
+            "(default: $IPDS_SUPPRESSION_THRESHOLD, else 5; 1 disables suppression)"
+        ),
+    )
+    parser.add_argument(
         "--generated-at",
         default=None,
         help="ISO-8601 timestamp to write into manifest.json (default: now, UTC)",
@@ -688,12 +768,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         include_distributors=args.include_distributors,
         generated_at=args.generated_at,
         git_commit=git_commit,
+        suppression_threshold=args.suppression_threshold,
     )
     dist = args.output or (args.package_dir / "dist")
     print(f"Wrote npm package {manifest.name}@{manifest.version} to {dist}")
     print(f"  include_distributors={manifest.include_distributors}")
     for name, count in manifest.counts.items():
         print(f"  {name}: {count}")
+    for name, entry in manifest.aggregates.items():
+        print(f"  aggregates/{name}: {entry.rows} rows, {entry.suppressed_rows} suppressed")
     print(f"  files: {len(manifest.files)}")
     return 0
 

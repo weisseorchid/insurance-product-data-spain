@@ -16,6 +16,7 @@ from insurance_product_data_sp.core.engine import init_database, set_database_pa
 from insurance_product_data_sp.models import BranchTable, CompanyTable, DistributorTable, ProductTable
 from insurance_product_data_sp.models.products import ProductBranchAssociation
 from insurance_product_data_sp.schemas.insurance_product import InsuranceProduct
+from scripts.build_aggregates import AGGREGATE_SPECS, SUPPRESSION_ENV_VAR
 from scripts.build_npm import (
     FORBIDDEN_OUTPUT_NAMES,
     LEGAL_MEDIATOR_CLASSES,
@@ -29,7 +30,7 @@ from scripts.build_npm import (
     json_dumps,
     sha256_bytes,
 )
-from scripts.ci.check_npm_package import check_forbidden_files, check_manifest
+from scripts.ci.check_npm_package import check_aggregates, check_forbidden_files, check_manifest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 NPM_PACKAGE_DIR = REPO_ROOT / "npm"
@@ -403,6 +404,12 @@ def test_committed_package_json_is_in_lockstep_with_python() -> None:
     assert "./manifest.json" in exports
     assert "./types" in exports
     assert "./distributors.json" not in exports
+    for spec in AGGREGATE_SPECS:
+        assert exports[spec.export_key] == {
+            "types": f"./dist/types/aggregates.{spec.name}.json.d.ts",
+            "import": f"./dist/{spec.relative_path}",
+            "default": f"./dist/{spec.relative_path}",
+        }
     assert (NPM_PACKAGE_DIR / "LICENSE").read_bytes() == (REPO_ROOT / "LICENSE").read_bytes()
     assert (NPM_PACKAGE_DIR / "NOTICE").read_bytes() == (REPO_ROOT / "NOTICE").read_bytes()
 
@@ -415,7 +422,7 @@ def test_helper_loads_json_in_node(npm_fixture_db: Path, tmp_path: Path) -> None
     shutil.copytree(dist, package / "dist")
     script = package / "run.mjs"
     script.write_text(
-        "import { loadCompanies, getCompany, loadManifest, getPackageVersion } from './dist/index.js';\n"
+        "import { loadCompanies, getCompany, loadManifest, getPackageVersion, loadAggregate } from './dist/index.js';\n"
         "const companies = await loadCompanies();\n"
         "const company = await getCompany('C0001');\n"
         "const manifest = await loadManifest();\n"
@@ -423,6 +430,8 @@ def test_helper_loads_json_in_node(npm_fixture_db: Path, tmp_path: Path) -> None
         "if (company?.company_key !== 'C0001') throw new Error('missing C0001');\n"
         "if (manifest.counts.companies !== 2) throw new Error('bad manifest');\n"
         "if (!getPackageVersion()) throw new Error('missing version');\n"
+        "const byCountry = await loadAggregate('companies_by_country');\n"
+        "if (!Array.isArray(byCountry)) throw new Error('bad aggregate');\n"
         "console.log(JSON.stringify({\n"
         "  companies: companies.length,\n"
         "  key: company.company_key,\n"
@@ -433,3 +442,80 @@ def test_helper_loads_json_in_node(npm_fixture_db: Path, tmp_path: Path) -> None
     result = subprocess.run(["node", str(script)], check=True, capture_output=True, text=True)
     payload = json.loads(result.stdout)
     assert payload == {"companies": 2, "key": "C0001", "version": __version__}
+
+
+def _aggregate_rows(dist: Path, name: str) -> list[dict]:
+    return json.loads((dist / "aggregates" / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def test_aggregates_are_written_listed_and_typed(npm_fixture_db: Path, tmp_path: Path) -> None:
+    package_dir, dist, manifest = _build(tmp_path)
+    assert set(manifest.aggregates) == {spec.name for spec in AGGREGATE_SPECS}
+    for spec in AGGREGATE_SPECS:
+        entry = manifest.aggregates[spec.name]
+        assert entry.file == spec.relative_path
+        assert entry.generated_at == "2026-12-01T00:00:00Z"
+        assert entry.source == spec.source
+        assert entry.rows == len(_aggregate_rows(dist, spec.name))
+        assert manifest.files[spec.relative_path].sha256 == entry.sha256
+        assert manifest.files[spec.relative_path].bytes == entry.bytes
+        assert (dist / f"types/aggregates.{spec.name}.json.d.ts").is_file()
+        assert spec.model.__name__ in (dist / "types/index.d.ts").read_text(encoding="utf-8")
+    assert "AggregateDatasets" in (dist / "types/index.d.ts").read_text(encoding="utf-8")
+    errors: list[str] = []
+    check_manifest(dist, errors)
+    package_json = json.loads((package_dir / "package.json").read_text(encoding="utf-8"))
+    check_aggregates(dist, json.loads((dist / "manifest.json").read_text(encoding="utf-8")), package_json, errors)
+    assert errors == []
+
+
+def test_aggregates_suppress_small_distributor_cells_by_default(npm_fixture_db: Path, tmp_path: Path) -> None:
+    _, dist, manifest = _build(tmp_path)
+    entry = manifest.aggregates["distributors_by_province"]
+    assert entry.suppression_threshold == 5
+    rows = _aggregate_rows(dist, "distributors_by_province")
+    assert len(rows) == 3  # one cell per fixture distributor, all below the threshold but kept
+    assert all(row["count"] is None and row["suppressed"] for row in rows)
+    assert entry.rows == 3 and entry.suppressed_rows == 3
+    # Insurer datasets are never suppressed.
+    assert manifest.aggregates["companies_by_province"].suppression_threshold is None
+    assert manifest.aggregates["companies_by_province"].suppressed_rows == 0
+
+
+def test_suppression_threshold_argument_and_environment(
+    npm_fixture_db: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _, dist, manifest = _build(tmp_path / "arg", suppression_threshold=1)
+    assert manifest.aggregates["distributors_by_province"].suppression_threshold == 1
+    assert all(row["count"] == 1 and not row["suppressed"] for row in _aggregate_rows(dist, "distributors_by_province"))
+    monkeypatch.setenv(SUPPRESSION_ENV_VAR, "2")
+    _, _, from_env = _build(tmp_path / "env")
+    assert from_env.aggregates["distributors_by_province"].suppression_threshold == 2
+    _, _, flag_wins = _build(tmp_path / "flag", suppression_threshold=3)
+    assert flag_wins.aggregates["distributors_by_province"].suppression_threshold == 3
+
+
+def test_aggregates_never_contain_distributor_details(npm_fixture_db: Path, tmp_path: Path) -> None:
+    _, dist, manifest = _build(tmp_path, suppression_threshold=1)
+    assert manifest.counts["distributors"] == 0
+    assert not (dist / "distributors.json").exists()
+    for path in (dist / "aggregates").glob("*.json"):
+        text = path.read_text(encoding="utf-8")
+        for secret in ("JUAN GARCIA", "Calle Falsa", "Calle Mayor", "Agencia Legal", "D-NATURAL", "D-LEGAL"):
+            assert secret not in text, f"{secret} leaked into {path.name}"
+
+
+def test_check_aggregates_flags_inconsistent_suppression(npm_fixture_db: Path, tmp_path: Path) -> None:
+    package_dir, dist, _ = _build(tmp_path)
+    package_json = json.loads((package_dir / "package.json").read_text(encoding="utf-8"))
+    manifest = json.loads((dist / "manifest.json").read_text(encoding="utf-8"))
+    path = dist / "aggregates" / "distributors_by_province.json"
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    rows[0]["count"] = 2  # a small count leaking through while still flagged suppressed
+    path.write_text(json.dumps(rows), encoding="utf-8")
+    errors: list[str] = []
+    check_aggregates(dist, manifest, package_json, errors)
+    assert any("suppressed row still carries a count" in message for message in errors)
+    manifest_errors: list[str] = []
+    check_manifest(dist, manifest_errors)  # the edited file no longer matches its recorded hash
+    assert any("sha256" in message for message in manifest_errors)

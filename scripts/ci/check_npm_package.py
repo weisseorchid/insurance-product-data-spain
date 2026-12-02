@@ -5,6 +5,11 @@ Checks that npm/dist exists, manifest hashes match the files on disk,
 distributors are absent unless the manifest says otherwise, no forbidden
 source documents slipped in, package.json is in lockstep with the Python
 version, and `npm pack` stays under the gzip size budget.
+
+It also validates the anonymous aggregates: every dataset is listed in the
+manifest and in package.json ``exports``, rows hold only their model's
+fields (never a natural-person field), and suppression is consistent with the
+recorded threshold.
 """
 
 from __future__ import annotations
@@ -17,6 +22,7 @@ import tempfile
 from pathlib import Path
 
 from insurance_product_data_sp import __version__
+from scripts.build_aggregates import AGGREGATE_SPECS, FORBIDDEN_AGGREGATE_FIELDS
 from scripts.build_npm import (
     DEFAULT_PACKAGE_DIR,
     FORBIDDEN_OUTPUT_NAMES,
@@ -132,6 +138,65 @@ def check_distributor_policy(dist_dir: Path, manifest: dict, errors: list[str]) 
         _error(f"distributors.json is missing but include_distributors is {include!r}", errors)
 
 
+def check_aggregates(dist_dir: Path, manifest: dict, package_json: dict, errors: list[str]) -> None:
+    """Validate aggregate datasets: manifest records, exports, row fields and suppression."""
+    records = manifest.get("aggregates") or {}
+    expected = {spec.name for spec in AGGREGATE_SPECS}
+    if set(records) != expected:
+        _error(f"manifest aggregates {sorted(records)} != expected {sorted(expected)}", errors)
+    exports = package_json.get("exports") or {}
+    files = manifest.get("files") or {}
+    for spec in AGGREGATE_SPECS:
+        if spec.export_key not in exports:
+            _error(f"package.json exports is missing {spec.export_key}", errors)
+        record = records.get(spec.name)
+        path = dist_dir / spec.relative_path
+        if record is None or not path.is_file():
+            _error(f"{spec.relative_path}: missing file or manifest record", errors)
+            continue
+        entry = files.get(spec.relative_path) or {}
+        if record.get("sha256") != entry.get("sha256") or record.get("bytes") != entry.get("bytes"):
+            _error(f"{spec.relative_path}: aggregate record disagrees with the files entry", errors)
+        rows = json.loads(path.read_text(encoding="utf-8"))
+        threshold = record.get("suppression_threshold")
+        allowed = set(spec.model.model_fields)
+        forbidden = allowed & FORBIDDEN_AGGREGATE_FIELDS
+        if forbidden:
+            _error(f"{spec.name}: model declares forbidden fields {sorted(forbidden)}", errors)
+        suppressed = 0
+        for row in rows:
+            if set(row) != allowed:
+                _error(f"{spec.name}: row keys {sorted(row)} != model fields {sorted(allowed)}", errors)
+                break
+        if spec.distributor_derived:
+            if not isinstance(threshold, int) or threshold < 1:
+                _error(
+                    f"{spec.name}: distributor dataset needs an integer suppression_threshold, got {threshold!r}",
+                    errors,
+                )
+                continue
+            for row in rows:
+                count, flagged = row.get("count"), row.get("suppressed")
+                if flagged:
+                    suppressed += 1
+                    if count is not None:
+                        _error(f"{spec.name}: suppressed row still carries a count", errors)
+                        break
+                elif not isinstance(count, int) or count < threshold:
+                    _error(f"{spec.name}: unsuppressed row with count {count!r} below threshold {threshold}", errors)
+                    break
+        elif threshold is not None:
+            _error(f"{spec.name}: insurer dataset must not record a suppression threshold", errors)
+        if record.get("rows") != len(rows) or record.get("suppressed_rows") != suppressed:
+            _error(f"{spec.name}: manifest rows/suppressed_rows do not match the file", errors)
+        if record.get("unmapped_province_values"):
+            _error(
+                f"{spec.name}: unmapped province spellings {record['unmapped_province_values']}; "
+                "extend scripts/constants/provinces.py",
+                errors,
+            )
+
+
 def check_required_payload(dist_dir: Path, errors: list[str]) -> None:
     """The default payload files must exist and be non-empty."""
     required = (
@@ -212,11 +277,12 @@ def main(argv: list[str] | None = None) -> int:
         )
         print("npm package check FAILED")
         return 1
-    check_package_metadata(package_dir, errors)
+    package_json = check_package_metadata(package_dir, errors)
     check_notice_and_license(package_dir, dist_dir, errors)
     manifest = check_manifest(dist_dir, errors)
     check_forbidden_files(dist_dir, errors)
     check_distributor_policy(dist_dir, manifest, errors)
+    check_aggregates(dist_dir, manifest, package_json, errors)
     check_required_payload(dist_dir, errors)
     if not args.skip_pack:
         npm_pack_size(package_dir, errors)

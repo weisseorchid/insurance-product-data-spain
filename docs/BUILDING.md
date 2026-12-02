@@ -201,6 +201,7 @@ uv run pytest -m 'not live' -v
    - Builds `npm/dist/` from the SQLite database (JSON payloads, manifest, types, helper)
    - Manifest hashes and sizes must match the files on disk
    - Distributors are omitted unless the package was built with `--include-distributors`
+   - Anonymous aggregates under `aggregates/` must be listed in the manifest and in `package.json` `exports`, hold only their model's fields, and respect the recorded suppression threshold
    - `npm pack` tarball must be at least 50 KB and at most 2 MB gzip
    - `tsc --noEmit` on `tests/npm_consumer/consumer.ts`
 
@@ -295,6 +296,29 @@ uv run python -m scripts.build_npm --include-distributors=all
 `legal-only` keeps known legal-person mediator classes and drops natural
 persons and unclassified rows. Source markdown, PDFs, `runs.jsonl`,
 `documents.jsonl` and `gaps.json` are never written.
+
+### Anonymous aggregates
+
+Every build also writes ten small flat datasets to `npm/dist/aggregates/<name>.json`
+(see `scripts/build_aggregates.py` and the table in [npm/README.md](../npm/README.md#aggregates)).
+They count distributors and insurers by province, year, class, insurer and branch,
+so a frontend can chart the market without the raw distributor rows. The raw rows
+stay out of the package: distributors are still `counts.distributors: 0`.
+
+Distributor-derived cells with fewer entries than the suppression threshold `k` keep
+their row but get `count: null` and `suppressed: true`. The default is 5. Change it
+with a flag or an environment variable (the flag wins); the value used is written to
+`manifest.json` for each dataset:
+
+```bash
+uv run python -m scripts.build_npm --suppression-threshold=10
+IPDS_SUPPRESSION_THRESHOLD=10 uv run python -m scripts.build_npm
+```
+
+Province names are mapped to two-digit INE codes by `scripts/constants/provinces.py`.
+A spelling missing from that table lands in the `null` bucket and fails
+`check_npm_package.py` (it is listed in the manifest as `unmapped_province_values`), so
+add the alias there. A test also checks every province in `data/*.jsonl`.
 
 The `package.yml` workflow generates and checks the npm package but does not
 publish it. Publishing happens only from `.github/workflows/release.yml` when
