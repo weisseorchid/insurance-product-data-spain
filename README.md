@@ -120,7 +120,9 @@ https://cdn.jsdelivr.net/npm/@winzu/insurance-product-data-spain@0.1.0/dist/prod
 ```
 
 Distributors are omitted by default (many rows are natural persons with
-addresses). Source markdown, PDFs and run logs are never included. See
+addresses). The package does ship anonymous, precomputed aggregates of them
+(counts by province, year, class and insurer, with small cells suppressed) under
+`aggregates/`. Source markdown, PDFs and run logs are never included. See
 [npm/README.md](npm/README.md) for usage, types and the data-scope notes.
 
 ## For Users

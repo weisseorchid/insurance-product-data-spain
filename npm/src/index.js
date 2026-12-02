@@ -179,3 +179,14 @@ export async function getProduct(productId, options) {
 export function loadDistributors(options) {
   return loadJson("distributors.json", options);
 }
+
+/**
+ * Load one anonymous aggregate dataset from `aggregates/<name>.json`. Distributor
+ * counts below the suppression threshold are `null` with `suppressed: true`.
+ *
+ * @param {string} name Dataset name, e.g. `distributors_by_province`.
+ * @param {LoadOptions} [options]
+ */
+export function loadAggregate(name, options) {
+  return loadJson(`aggregates/${name}.json`, options);
+}

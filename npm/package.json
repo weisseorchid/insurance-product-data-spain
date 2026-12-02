@@ -58,6 +58,56 @@
       "default": "./dist/products/index.json"
     },
     "./products/by-company/*": "./dist/products/by-company/*",
+    "./aggregates/distributors_by_province.json": {
+      "types": "./dist/types/aggregates.distributors_by_province.json.d.ts",
+      "import": "./dist/aggregates/distributors_by_province.json",
+      "default": "./dist/aggregates/distributors_by_province.json"
+    },
+    "./aggregates/distributors_by_year.json": {
+      "types": "./dist/types/aggregates.distributors_by_year.json.d.ts",
+      "import": "./dist/aggregates/distributors_by_year.json",
+      "default": "./dist/aggregates/distributors_by_year.json"
+    },
+    "./aggregates/distributors_by_province_period.json": {
+      "types": "./dist/types/aggregates.distributors_by_province_period.json.d.ts",
+      "import": "./dist/aggregates/distributors_by_province_period.json",
+      "default": "./dist/aggregates/distributors_by_province_period.json"
+    },
+    "./aggregates/distributors_by_insurer.json": {
+      "types": "./dist/types/aggregates.distributors_by_insurer.json.d.ts",
+      "import": "./dist/aggregates/distributors_by_insurer.json",
+      "default": "./dist/aggregates/distributors_by_insurer.json"
+    },
+    "./aggregates/distributors_by_scope.json": {
+      "types": "./dist/types/aggregates.distributors_by_scope.json.d.ts",
+      "import": "./dist/aggregates/distributors_by_scope.json",
+      "default": "./dist/aggregates/distributors_by_scope.json"
+    },
+    "./aggregates/companies_by_country.json": {
+      "types": "./dist/types/aggregates.companies_by_country.json.d.ts",
+      "import": "./dist/aggregates/companies_by_country.json",
+      "default": "./dist/aggregates/companies_by_country.json"
+    },
+    "./aggregates/companies_by_province.json": {
+      "types": "./dist/types/aggregates.companies_by_province.json.d.ts",
+      "import": "./dist/aggregates/companies_by_province.json",
+      "default": "./dist/aggregates/companies_by_province.json"
+    },
+    "./aggregates/companies_by_authorization_year.json": {
+      "types": "./dist/types/aggregates.companies_by_authorization_year.json.d.ts",
+      "import": "./dist/aggregates/companies_by_authorization_year.json",
+      "default": "./dist/aggregates/companies_by_authorization_year.json"
+    },
+    "./aggregates/companies_by_branch.json": {
+      "types": "./dist/types/aggregates.companies_by_branch.json.d.ts",
+      "import": "./dist/aggregates/companies_by_branch.json",
+      "default": "./dist/aggregates/companies_by_branch.json"
+    },
+    "./aggregates/branch_approvals_by_year.json": {
+      "types": "./dist/types/aggregates.branch_approvals_by_year.json.d.ts",
+      "import": "./dist/aggregates/branch_approvals_by_year.json",
+      "default": "./dist/aggregates/branch_approvals_by_year.json"
+    },
     "./manifest.json": "./dist/manifest.json",
     "./types": {
       "types": "./dist/types/index.d.ts",

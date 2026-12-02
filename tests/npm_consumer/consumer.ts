@@ -1,4 +1,6 @@
 import type {
+  AggregateDatasets,
+  DistributorsByProvinceRow,
   InsuranceBranch,
   InsuranceCompanyDetails,
   InsuranceCompanySlim,
@@ -9,6 +11,7 @@ import type {
 } from "../../npm/dist/types/index.js";
 import {
   getCompany,
+  loadAggregate,
   loadBranches,
   loadCompaniesSlim,
   loadManifest,
@@ -38,4 +41,15 @@ export async function renderHome(baseUrl: string): Promise<{
     hasAnalysis: Boolean(analysis) || index.some((entry) => entry.has_analysis),
     denomination: denomination ?? undefined,
   };
+}
+
+export async function renderDistributorMap(baseUrl: string): Promise<number> {
+  const rows: DistributorsByProvinceRow[] = await loadAggregate("distributors_by_province", { baseUrl });
+  const authorizations: AggregateDatasets["companies_by_authorization_year"] = await loadAggregate(
+    "companies_by_authorization_year",
+    { baseUrl },
+  );
+  // Suppressed cells have a null count and must not be summed as zero.
+  const visible = rows.filter((row) => !row.suppressed).reduce((sum, row) => sum + (row.count ?? 0), 0);
+  return visible + authorizations.length;
 }

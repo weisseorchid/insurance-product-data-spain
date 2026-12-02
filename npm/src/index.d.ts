@@ -1,4 +1,6 @@
 import type {
+  AggregateDatasets,
+  AggregateName,
   InsuranceBranch,
   InsuranceCompanyDetails,
   InsuranceCompanySlim,
@@ -8,7 +10,7 @@ import type {
   NpmManifest,
 } from "./types/index.js";
 
-export type { InsuranceBranch, InsuranceCompanyDetails, InsuranceCompanySlim, InsuranceDistributorDetails, InsuranceProduct, InsuranceProductIndexEntry, NpmManifest };
+export type { AggregateDatasets, AggregateName, InsuranceBranch, InsuranceCompanyDetails, InsuranceCompanySlim, InsuranceDistributorDetails, InsuranceProduct, InsuranceProductIndexEntry, NpmManifest };
 
 export interface LoadOptions {
   /** Base URL or `file:` directory that contains the JSON files. */
@@ -34,3 +36,6 @@ export declare function loadProductIndex(options?: LoadOptions): Promise<Insuran
 export declare function loadProductsByCompany(companyKey: string, options?: LoadOptions): Promise<InsuranceProduct[]>;
 export declare function getProduct(productId: string, options?: LoadOptions): Promise<InsuranceProduct | null>;
 export declare function loadDistributors(options?: LoadOptions): Promise<InsuranceDistributorDetails[]>;
+
+/** Load one anonymous aggregate dataset, e.g. `loadAggregate("distributors_by_province")`. */
+export declare function loadAggregate<K extends AggregateName>(name: K, options?: LoadOptions): Promise<AggregateDatasets[K]>;
