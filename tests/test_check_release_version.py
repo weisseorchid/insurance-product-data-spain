@@ -32,10 +32,11 @@ def _write_checkout(root: Path, python_version: str, npm_version: str) -> Path:
 
 
 def test_repo_versions_are_in_lockstep():
+    # release-please bumps both files in the release PR, so do not hardcode a version.
     version = check_release_version(REPO_ROOT)
-    assert version == "0.1.0"
-    assert expected_tag(version) == "v0.1.0"
-    assert check_release_version(REPO_ROOT, tag="v0.1.0") == "0.1.0"
+    assert version == read_python_version(REPO_ROOT)
+    assert expected_tag(version) == f"v{version}"
+    assert check_release_version(REPO_ROOT, tag=f"v{version}") == version
 
 
 def test_matching_checkout_is_accepted(tmp_path: Path):
