@@ -1,0 +1,465 @@
+{
+  "gold_version": "1",
+  "product_id": "urn:C0468-07",
+  "company_key": "C0468",
+  "product_name": "salud_asistencia_sanitaria",
+  "documents": [
+    {
+      "filename": "dips_salud_asistencia_esp.pdf",
+      "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+      "doc_type": "ipid"
+    },
+    {
+      "filename": "nota-informativa_salud_asistencia_esp.pdf",
+      "doc_sha256": "cd05e90befc14b3e76c01bf9412749ea6267364c52331262f54b00c304e85dca",
+      "doc_type": "nota_informativa"
+    }
+  ],
+  "scalars": {
+    "product_summary.product_type": {
+      "value": "Seguro de Salud",
+      "evidence": [
+        {
+          "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+          "quote": "Seguro de Salud",
+          "start": 0,
+          "end": 15
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.duration": {
+      "value": "Anual con renovación automática",
+      "evidence": [
+        {
+          "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+          "quote": "La  duración  del  contrato  es  de  un  año.",
+          "start": 5877,
+          "end": 5922
+        },
+        {
+          "doc_sha256": "cd05e90befc14b3e76c01bf9412749ea6267364c52331262f54b00c304e85dca",
+          "quote": "El seguro se estipula por una duración anual, renovable tácitamente",
+          "start": 14246,
+          "end": 14313
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.renewal_type": {
+      "value": "automatic",
+      "evidence": [
+        {
+          "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+          "quote": "la  póliza  se  renueva\nautomáticamente por periodos anuales",
+          "start": 6001,
+          "end": 6061
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.cancellation_notice_days_policyholder": {
+      "value": 30,
+      "evidence": [
+        {
+          "doc_sha256": "cd05e90befc14b3e76c01bf9412749ea6267364c52331262f54b00c304e85dca",
+          "quote": "con dos meses de\nantelación a la conclusión del período anual si es el Asegurador quien realiza la comunicación, y de un mes si es el Tomador",
+          "start": 14360,
+          "end": 14501
+        },
+        {
+          "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+          "quote": "efectuada con, al menos, un mes de antelación a la conclusión del\nperiodo del seguro en curso",
+          "start": 6315,
+          "end": 6408
+        }
+      ],
+      "notes": "'un mes' -> 30 days."
+    },
+    "contract_terms.cancellation_notice_days_insurer": {
+      "value": 60,
+      "evidence": [
+        {
+          "doc_sha256": "cd05e90befc14b3e76c01bf9412749ea6267364c52331262f54b00c304e85dca",
+          "quote": "con dos meses de\nantelación a la conclusión del período anual si es el Asegurador quien realiza la comunicación",
+          "start": 14360,
+          "end": 14471
+        }
+      ],
+      "notes": "Only in the nota informativa; the IPID is silent. '2 meses' -> 60 days."
+    },
+    "contract_terms.payment_frequency": {
+      "value": [
+        "anual",
+        "semestral",
+        "trimestral",
+        "bimestral",
+        "mensual"
+      ],
+      "evidence": [
+        {
+          "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+          "quote": "las primas podrán establecerse y ser satisfechas por semestres, trimestres, bimestres o meses",
+          "start": 5625,
+          "end": 5718
+        }
+      ],
+      "notes": null
+    },
+    "pricing.copay_info": {
+      "value": "Modalidades copago 0 €, 5 €, 20 € y Advance",
+      "evidence": [
+        {
+          "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+          "quote": "Las opciones de contratación son: copago 0 €, copago 5 €, copago 20 € y Advance.",
+          "start": 975,
+          "end": 1055
+        },
+        {
+          "doc_sha256": "cd05e90befc14b3e76c01bf9412749ea6267364c52331262f54b00c304e85dca",
+          "quote": "Cosalud Asistencia Sanitaria ofrece tres modalidades distintas de contratación",
+          "start": 11862,
+          "end": 11940
+        }
+      ],
+      "notes": "TRAP: the nota says 'tres modalidades' but then lists four options; both documents list four. Expect four."
+    },
+    "pricing.pricing_factors": {
+      "value": [
+        "edad",
+        "modalidad de copago",
+        "zona geográfica"
+      ],
+      "evidence": [
+        {
+          "doc_sha256": "cd05e90befc14b3e76c01bf9412749ea6267364c52331262f54b00c304e85dca",
+          "quote": "La tarifa de primas del producto está estructurada en base a la edad alcanzada por cada uno de los Asegurados en cada renovación,\nmodalidad de copago y zona geográfica.",
+          "start": 13500,
+          "end": 13668
+        }
+      ],
+      "notes": null
+    },
+    "obligations.claim_notification_deadline_days": {
+      "value": null,
+      "evidence": [],
+      "notes": "Health-care service product: no claim notification deadline in IPID or nota."
+    },
+    "geographic_coverage.primary_territory": {
+      "value": "España (cuadro médico concertado)",
+      "evidence": [
+        {
+          "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+          "quote": "exclusivamente en España y en las localidades donde existan Servicios Médicos concertados",
+          "start": 4908,
+          "end": 4997
+        }
+      ],
+      "notes": null
+    }
+  },
+  "lists": {
+    "coverages": [
+      {
+        "value": {
+          "name": "Hospitalización",
+          "category": "basic",
+          "capital_or_limit": "60 días por año (psiquiátrica 30 días por año)",
+          "waiting_period_days": 180
+        },
+        "evidence": [
+          {
+            "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+            "quote": "Hospitalización no quirúrgica hasta 60 días por año",
+            "start": 3813,
+            "end": 3864
+          },
+          {
+            "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+            "quote": "para la\nque el límite será de 30 días por año.",
+            "start": 3914,
+            "end": 3960
+          },
+          {
+            "doc_sha256": "cd05e90befc14b3e76c01bf9412749ea6267364c52331262f54b00c304e85dca",
+            "quote": "6 meses para hospitalización e intervenciones quirúrgicas",
+            "start": 10967,
+            "end": 11024
+          }
+        ],
+        "notes": "Waiting period given as 6 meses (~180 days)."
+      },
+      {
+        "value": {
+          "name": "Asistencia obstétrica y al neonato",
+          "category": "basic",
+          "waiting_period_days": 300
+        },
+        "evidence": [
+          {
+            "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+            "quote": "Asistencia obstétrica y al neonato.",
+            "start": 1825,
+            "end": 1860
+          },
+          {
+            "doc_sha256": "cd05e90befc14b3e76c01bf9412749ea6267364c52331262f54b00c304e85dca",
+            "quote": "10 meses para los casos de embarazo y parto",
+            "start": 11122,
+            "end": 11165
+          }
+        ],
+        "notes": "10 meses (~300 days); 36 months if the pregnancy results from infertility treatment."
+      },
+      {
+        "value": {
+          "name": "Psicología clínica",
+          "category": "basic",
+          "capital_or_limit": "15 sesiones por asegurado y año"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+            "quote": "Tratamientos de psicología clínica, hasta un máximo",
+            "start": 4015,
+            "end": 4066
+          },
+          {
+            "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+            "quote": "de 15 sesiones por asegurado y año.",
+            "start": 4068,
+            "end": 4103
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Reembolso de gastos farmacéuticos",
+          "category": "basic",
+          "capital_or_limit": "50% de la factura, hasta 100 € por asegurado y año"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+            "quote": "Reembolso de gastos farmacéuticos del 50% de la",
+            "start": 3718,
+            "end": 3765
+          },
+          {
+            "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+            "quote": "factura y hasta 100 € por asegurado y año.",
+            "start": 3767,
+            "end": 3809
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Reembolso de honorarios de ginecólogos y pediatras no concertados",
+          "category": "basic",
+          "capital_or_limit": "80% de la factura, hasta 50 € por consulta, máximo 3 visitas por especialidad"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+            "quote": "Reembolso ginecológico y pediátrico del 80% de la",
+            "start": 3591,
+            "end": 3640
+          },
+          {
+            "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+            "quote": "factura y hasta 50 € por consulta. Máximo de 3 visitas",
+            "start": 3642,
+            "end": 3696
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Salud dental",
+          "category": "basic"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+            "quote": "Salud dental: cobertura odontoestomatológica que",
+            "start": 2018,
+            "end": 2066
+          },
+          {
+            "doc_sha256": "cd05e90befc14b3e76c01bf9412749ea6267364c52331262f54b00c304e85dca",
+            "quote": "Salud dental: cobertura odontoestomatológica que comprende actos gratuitos y franquiciados.",
+            "start": 3221,
+            "end": 3312
+          }
+        ],
+        "notes": "TRAP: nota section 6 also excludes 'Las consultas, pruebas y tratamientos dentales, orales y maxilares'. Covered via the dental module (gratuitos/franquiciados); the general exclusion must not wipe this coverage."
+      }
+    ],
+    "exclusions": [
+      {
+        "value": {
+          "description": "Enfermedades o accidentes anteriores a la fecha de inclusión y enfermedades congénitas"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+            "quote": "Las enfermedades o accidentes ocurridos con\nanterioridad a la fecha de inclusión de cada\nasegurado",
+            "start": 2335,
+            "end": 2433
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Tratamientos de fertilidad, fecundación artificial o in vitro y abortos voluntarios"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+            "quote": "Los abortos voluntarios y los tratamientos de",
+            "start": 2824,
+            "end": 2869
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Análisis de tipo genético"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+            "quote": "Los análisis de tipo genético.",
+            "start": 3057,
+            "end": 3087
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Infección por VIH, SIDA y enfermedades relacionadas"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "cd05e90befc14b3e76c01bf9412749ea6267364c52331262f54b00c304e85dca",
+            "quote": "La infección por VIH, el SIDA y las enfermedades relacionadas con ésta.",
+            "start": 6508,
+            "end": 6579
+          }
+        ],
+        "notes": "Only in the nota, not in the IPID."
+      },
+      {
+        "value": {
+          "description": "Consultas, pruebas y tratamientos dentales, orales y maxilares"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "cd05e90befc14b3e76c01bf9412749ea6267364c52331262f54b00c304e85dca",
+            "quote": "Las consultas, pruebas y tratamientos dentales, orales y maxilares.",
+            "start": 6083,
+            "end": 6150
+          }
+        ],
+        "notes": "Contradicts the IPID 'Salud dental' coverage; see coverage note."
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "value": {
+          "coverage_name": "Fisioterapia",
+          "limit_type": "sesiones",
+          "limit_value": "20 sesiones por asegurado y año (30 tras intervención traumatológica)"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+            "quote": "Tratamientos de fisioterapia, hasta un máximo de 20",
+            "start": 4107,
+            "end": 4158
+          },
+          {
+            "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+            "quote": "ampliable hasta 30 sesiones en caso de intervención",
+            "start": 4209,
+            "end": 4260
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "coverage_name": "Hospitalización del recién nacido",
+          "limit_type": "importe",
+          "limit_value": "6.000 €"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "0860407f0de2644bff30603175294250a1b5bbee1a50afc4b5b9124dbe81a4c2",
+            "quote": "Hospitalización del recién nacido hasta 6.000 €.",
+            "start": 3964,
+            "end": 4012
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "coverage_name": "Pruebas diagnósticas con autorización",
+          "limit_type": "carencia",
+          "limit_value": "6 meses"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "cd05e90befc14b3e76c01bf9412749ea6267364c52331262f54b00c304e85dca",
+            "quote": "6 meses para todos los medios de diagnóstico que requieran autorización.",
+            "start": 10894,
+            "end": 10966
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "coverage_name": "Diagnóstico de esterilidad",
+          "limit_type": "carencia",
+          "limit_value": "24 meses"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "cd05e90befc14b3e76c01bf9412749ea6267364c52331262f54b00c304e85dca",
+            "quote": "24 meses para el diagnóstico de esterilidad.",
+            "start": 11755,
+            "end": 11799
+          }
+        ],
+        "notes": null
+      }
+    ]
+  },
+  "must_not_include": {
+    "coverages": [
+      "Cirugía refractiva / cirugía estética / reproducción asistida as covered benefits: the nota lists them as 'Tratamientos concertados con coste para el Asegurado'"
+    ],
+    "limits_and_restrictions": [
+      "Network size 37.000 (nota) vs 40.000 (IPID) is marketing, not a limit"
+    ]
+  },
+  "difficulty": "hard",
+  "tags": [
+    "salud",
+    "ipid_vs_nota_contradiction",
+    "waiting_periods_months",
+    "copago",
+    "units_eur_sessions_days"
+  ],
+  "annotator": "insurance-data-ops-bot (pending human review by Ignacio)",
+  "annotated_at": "2026-12-02"
+}

@@ -1,0 +1,488 @@
+{
+  "gold_version": "1",
+  "product_id": "urn:C0058-06",
+  "company_key": "C0058",
+  "product_name": "seguro_hogar_familiar",
+  "documents": [
+    {
+      "filename": "hogar_familiar_ipid_0900ab44c324410d.pdf",
+      "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+      "doc_type": "ipid"
+    },
+    {
+      "filename": "hogar_familiar_nota_0900ab44c32452e2.pdf",
+      "doc_sha256": "67b35b2e7ceea7d894edd5f76ba7ab05810a3ae76e51be3d72b2132d42637bcf",
+      "doc_type": "nota_informativa"
+    },
+    {
+      "filename": "hogar_familiar_cg_0900ab44c8af8e52.pdf",
+      "doc_sha256": "1d109dc1dab8f6d8aba4a1316193e2a0f2338e91dd7c901327b2d9749d36c32a",
+      "doc_type": "condiciones_generales"
+    }
+  ],
+  "scalars": {
+    "product_summary.product_type": {
+      "value": "Seguro de Hogar",
+      "evidence": [
+        {
+          "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+          "quote": "Seguro de HOGAR",
+          "start": 0,
+          "end": 15
+        }
+      ],
+      "notes": null
+    },
+    "product_summary.administrative_code": {
+      "value": "C-0058",
+      "evidence": [
+        {
+          "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+          "quote": "Nº Autorización: C-0058",
+          "start": 156,
+          "end": 179
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.renewal_type": {
+      "value": "automatic",
+      "evidence": [
+        {
+          "doc_sha256": "1d109dc1dab8f6d8aba4a1316193e2a0f2338e91dd7c901327b2d9749d36c32a",
+          "quote": "se prorro-\ngará automáticamente por periodos sucesivos de un año cada vez",
+          "start": 45856,
+          "end": 45929
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.cancellation_notice_days_policyholder": {
+      "value": 30,
+      "evidence": [
+        {
+          "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+          "quote": "El contratante podrá oponerse a la prórroga del contrato con, al menos, un mes de antelación a la conclusión del periodo",
+          "start": 7595,
+          "end": 7715
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.cancellation_notice_days_insurer": {
+      "value": 60,
+      "evidence": [
+        {
+          "doc_sha256": "1d109dc1dab8f6d8aba4a1316193e2a0f2338e91dd7c901327b2d9749d36c32a",
+          "quote": "mador y de dos meses cuando sea el asegurador.",
+          "start": 46172,
+          "end": 46218
+        }
+      ],
+      "notes": null
+    },
+    "obligations.claim_notification_deadline_days": {
+      "value": 7,
+      "evidence": [
+        {
+          "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+          "quote": "en el plazo de siete\ndías desde que se conozcan",
+          "start": 6791,
+          "end": 6838
+        },
+        {
+          "doc_sha256": "1d109dc1dab8f6d8aba4a1316193e2a0f2338e91dd7c901327b2d9749d36c32a",
+          "quote": "como máximo dentro de los siete días siguientes de haber sido\nconocido",
+          "start": 255998,
+          "end": 256068
+        }
+      ],
+      "notes": null
+    },
+    "geographic_coverage.primary_territory": {
+      "value": "España",
+      "evidence": [
+        {
+          "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+          "quote": "En España, salvo Asistencia en Viaje.",
+          "start": 5778,
+          "end": 5815
+        }
+      ],
+      "notes": null
+    },
+    "geographic_coverage.worldwide_coverage": {
+      "value": [
+        "Asistencia en viaje",
+        "Desplazamiento temporal de los bienes asegurados",
+        "Robo en el exterior de la vivienda",
+        "Responsabilidad Civil"
+      ],
+      "evidence": [
+        {
+          "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+          "quote": "Y en todo el mundo en determinados supuestos de las siguientes coberturas:",
+          "start": 5818,
+          "end": 5892
+        }
+      ],
+      "notes": "Temporary displacement and RC abroad are limited to stays of up to 3 months."
+    },
+    "pricing.base_premium": {
+      "value": null,
+      "evidence": [],
+      "notes": "No premium in any document."
+    }
+  },
+  "lists": {
+    "coverages": [
+      {
+        "value": {
+          "name": "Incendio, explosión, humo, rayo y otros daños materiales",
+          "category": "basic",
+          "capital_or_limit": "Sin límite específico"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+            "quote": "Daños  materiales  por  incendio,  explosión,  humo,  rayo,",
+            "start": 976,
+            "end": 1035
+          },
+          {
+            "doc_sha256": "67b35b2e7ceea7d894edd5f76ba7ab05810a3ae76e51be3d72b2132d42637bcf",
+            "quote": "Incendio y otros daños (Garantía Obligatoria):",
+            "start": 11393,
+            "end": 11439
+          }
+        ],
+        "notes": "Mandatory cover ('COBERTURAS INCLUIDAS en todo caso')."
+      },
+      {
+        "value": {
+          "name": "Asistencia urgente y conexión con profesionales",
+          "category": "basic"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+            "quote": "Asistencia urgente y conexión con profesionales.",
+            "start": 1291,
+            "end": 1339
+          },
+          {
+            "doc_sha256": "67b35b2e7ceea7d894edd5f76ba7ab05810a3ae76e51be3d72b2132d42637bcf",
+            "quote": "ASISTENCIA URGENTE Y CONEXIÓN CON PROFESIONALES (Garantía Obligatoria)",
+            "start": 22596,
+            "end": 22666
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Fenómenos atmosféricos",
+          "category": "optional",
+          "capital_or_limit": "Lluvia > 40 l/m2/h; viento > 80 km/h"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+            "quote": "Fenómenos atmosféricos.",
+            "start": 1443,
+            "end": 1466
+          },
+          {
+            "doc_sha256": "67b35b2e7ceea7d894edd5f76ba7ab05810a3ae76e51be3d72b2132d42637bcf",
+            "quote": "Lluvia superior a 40 l/m2/h",
+            "start": 12661,
+            "end": 12688
+          },
+          {
+            "doc_sha256": "67b35b2e7ceea7d894edd5f76ba7ab05810a3ae76e51be3d72b2132d42637bcf",
+            "quote": "Viento superior a 80 km/h",
+            "start": 12689,
+            "end": 12714
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Robo en la vivienda (hurto y apropiación indebida)",
+          "category": "optional",
+          "capital_or_limit": "Robo sin límite específico; hurto 1.500 euros/siniestro"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+            "quote": "Robo  en  la  vivienda:  robo,  hurto,  apropiación  indebida  y",
+            "start": 1565,
+            "end": 1629
+          },
+          {
+            "doc_sha256": "1d109dc1dab8f6d8aba4a1316193e2a0f2338e91dd7c901327b2d9749d36c32a",
+            "quote": "1.500 euros/siniestro",
+            "start": 4873,
+            "end": 4894
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Todo riesgo accidental y tecnológico",
+          "category": "optional",
+          "capital_or_limit": "Suma asegurada; franquicia 100 euros"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+            "quote": "Todo riesgo accidental y tecnológico.",
+            "start": 1644,
+            "end": 1681
+          },
+          {
+            "doc_sha256": "67b35b2e7ceea7d894edd5f76ba7ab05810a3ae76e51be3d72b2132d42637bcf",
+            "quote": "Franquicia 100 euros",
+            "start": 14081,
+            "end": 14101
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Animales de compañía - daños",
+          "category": "optional",
+          "capital_or_limit": "1.000 euros/animal",
+          "waiting_period_days": 15
+        },
+        "evidence": [
+          {
+            "doc_sha256": "67b35b2e7ceea7d894edd5f76ba7ab05810a3ae76e51be3d72b2132d42637bcf",
+            "quote": "1.000 euros/animal",
+            "start": 21469,
+            "end": 21487
+          },
+          {
+            "doc_sha256": "67b35b2e7ceea7d894edd5f76ba7ab05810a3ae76e51be3d72b2132d42637bcf",
+            "quote": "15 días de carencia",
+            "start": 21488,
+            "end": 21507
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "exclusions": [
+      {
+        "value": {
+          "description": "Daños provocados intencionadamente por el asegurado"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+            "quote": "Provocados intencionadamente por el asegurado.",
+            "start": 2762,
+            "end": 2808
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Daños cubiertos por el Consorcio de Compensación de Seguros"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+            "quote": "Los cubiertos por el Consorcio de Compensación de Seguros.",
+            "start": 3032,
+            "end": 3090
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Daños materiales: deterioro gradual y falta de mantenimiento",
+          "category": "Daños materiales"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+            "quote": "El  deterioro  gradual  y  la  falta  de  mantenimiento  y",
+            "start": 3630,
+            "end": 3688
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Robo: simples pérdidas o extravíos",
+          "category": "Robo"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+            "quote": "Las simples pérdidas o extravíos.",
+            "start": 3815,
+            "end": 3848
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Todo riesgo accidental: hechos en el exterior de la vivienda",
+          "category": "Todo riesgo accidental"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+            "quote": "Hechos ocurridos en el exterior de la vivienda.",
+            "start": 3956,
+            "end": 4003
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Responsabilidad civil: razas de perros expresamente excluidas",
+          "category": "Responsabilidad civil"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+            "quote": "Daños  ocasionados  por  razas  de  perros  expresamente",
+            "start": 4303,
+            "end": 4359
+          },
+          {
+            "doc_sha256": "1d109dc1dab8f6d8aba4a1316193e2a0f2338e91dd7c901327b2d9749d36c32a",
+            "quote": "dan expresamente excluidos los perros que pertenezcan a las siguientes\nrazas y a sus cruces:",
+            "start": 161805,
+            "end": 161897
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "value": {
+          "coverage_name": "Roturas",
+          "limit_type": "importe por pieza",
+          "limit_value": "3.000 € por pieza"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+            "quote": "!  Roturas",
+            "start": 4797,
+            "end": 4807
+          },
+          {
+            "doc_sha256": "67b35b2e7ceea7d894edd5f76ba7ab05810a3ae76e51be3d72b2132d42637bcf",
+            "quote": "100 % máximo de\n3.000 euros/pieza",
+            "start": 13327,
+            "end": 13360
+          }
+        ],
+        "notes": "TRAP: in the IPID markdown the limit values are detached from their labels (two-column table). The label list and value list must be aligned by position: Roturas -> 'Máximo 3.000 € por pieza.'"
+      },
+      {
+        "value": {
+          "coverage_name": "Asistencia urgente",
+          "limit_type": "mano de obra",
+          "limit_value": "3 horas de mano de obra por intervención"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+            "quote": "Máximo 3 horas de mano de obra por intervención.",
+            "start": 5199,
+            "end": 5247
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "coverage_name": "Atascos y localización de averías",
+          "limit_type": "intervenciones/importe",
+          "limit_value": "1 intervención anual, máximo 300 €"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+            "quote": "1 intervención anual. Máximo 300 €.",
+            "start": 5590,
+            "end": 5625
+          },
+          {
+            "doc_sha256": "67b35b2e7ceea7d894edd5f76ba7ab05810a3ae76e51be3d72b2132d42637bcf",
+            "quote": "1 intervención por anualidad\ny 300 euros máximo",
+            "start": 16888,
+            "end": 16935
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "coverage_name": "Asistencia a personas +55",
+          "limit_type": "horas/intervenciones",
+          "limit_value": "Máximo 8 horas y 3 intervenciones por anualidad"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "b299e942648a1628ba2d47e394f78396877d13a2750c5a8268b678c4e85bacd9",
+            "quote": "Máximo 8 horas por anualidad. 3 intervenciones por anualidad.",
+            "start": 5528,
+            "end": 5589
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "coverage_name": "Inhabitabilidad - alquiler de vivienda provisional",
+          "limit_type": "duración/importe",
+          "limit_value": "12 meses y 12.000 euros/siniestro"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "67b35b2e7ceea7d894edd5f76ba7ab05810a3ae76e51be3d72b2132d42637bcf",
+            "quote": "12 meses y\n12.000 euros/ siniestro",
+            "start": 15151,
+            "end": 15185
+          }
+        ],
+        "notes": null
+      }
+    ]
+  },
+  "must_not_include": {
+    "coverages": [
+      "Daños por agua / fenómenos atmosféricos / robo as mandatory (basic) covers: they are 'COBERTURAS DE CONTRATACIÓN VOLUNTARIA'"
+    ],
+    "exclusions": [
+      "Reclamaciones de compraventa de inmuebles as a general Defensa Jurídica exclusion: excluded only in the opción básica"
+    ]
+  },
+  "difficulty": "hard",
+  "tags": [
+    "hogar",
+    "two_column_markdown",
+    "detached_limits_table",
+    "units_eur_l_m2_kmh_hours",
+    "franquicia",
+    "carencia_days"
+  ],
+  "annotator": "insurance-data-ops-bot (pending human review by Ignacio)",
+  "annotated_at": "2026-12-02"
+}

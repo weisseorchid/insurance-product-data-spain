@@ -1,0 +1,460 @@
+{
+  "gold_version": "1",
+  "product_id": "urn:C0058-01",
+  "company_key": "C0058",
+  "product_name": "seguro_terceros",
+  "documents": [
+    {
+      "filename": "terceros_ipid_0900ab44c48adb6a.pdf",
+      "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+      "doc_type": "ipid"
+    },
+    {
+      "filename": "terceros_nota_0900ab44c48b450d.pdf",
+      "doc_sha256": "c7f5f3c2fb63337b42b3a7dcb08aa09911767597fcdca65c09f1a4818b106506",
+      "doc_type": "nota_informativa"
+    },
+    {
+      "filename": "coche_cg_0900ab44c391e066.pdf",
+      "doc_sha256": "c861fc92af77cbc922df309b83ac3af744e6a1e16041260900041140ec8cc0ab",
+      "doc_type": "condiciones_generales"
+    }
+  ],
+  "scalars": {
+    "product_summary.product_type": {
+      "value": "Seguro de Automóviles (Terceros)",
+      "evidence": [
+        {
+          "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+          "quote": "Seguro de AUTOMÓVILES",
+          "start": 0,
+          "end": 21
+        },
+        {
+          "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+          "quote": "“TERCEROS”",
+          "start": 197,
+          "end": 207
+        }
+      ],
+      "notes": null
+    },
+    "product_summary.administrative_code": {
+      "value": "C-0058",
+      "evidence": [
+        {
+          "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+          "quote": "Nº Autorización: C-0058",
+          "start": 162,
+          "end": 185
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.renewal_type": {
+      "value": "automatic",
+      "evidence": [
+        {
+          "doc_sha256": "c861fc92af77cbc922df309b83ac3af744e6a1e16041260900041140ec8cc0ab",
+          "quote": "se pro-\nrrogará automáticamente por periodos sucesivos de un año cada vez",
+          "start": 36483,
+          "end": 36556
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.cancellation_notice_days_policyholder": {
+      "value": 30,
+      "evidence": [
+        {
+          "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+          "quote": "El contratante podrá oponerse a la prórroga del contrato con, al menos, un mes de antelación",
+          "start": 7894,
+          "end": 7986
+        },
+        {
+          "doc_sha256": "c861fc92af77cbc922df309b83ac3af744e6a1e16041260900041140ec8cc0ab",
+          "quote": "un mes de antelación a la\nconclusión del periodo en curso cuando quien se oponga a la prórroga sea el\ntomador",
+          "start": 36693,
+          "end": 36802
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.cancellation_notice_days_insurer": {
+      "value": 60,
+      "evidence": [
+        {
+          "doc_sha256": "c861fc92af77cbc922df309b83ac3af744e6a1e16041260900041140ec8cc0ab",
+          "quote": "y de dos meses cuando sea el asegurador.",
+          "start": 36804,
+          "end": 36844
+        }
+      ],
+      "notes": "Only in the condiciones generales (shared by all Mapfre car products)."
+    },
+    "contract_terms.payment_method": {
+      "value": "Domiciliación bancaria, tarjeta de crédito o débito u otros medios aceptados",
+      "evidence": [
+        {
+          "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+          "quote": "ya sea\ndomiciliación bancaria o tarjeta de crédito o débito u otros medios aceptados por la aseguradora.",
+          "start": 7593,
+          "end": 7697
+        }
+      ],
+      "notes": null
+    },
+    "obligations.claim_notification_deadline_days": {
+      "value": 7,
+      "evidence": [
+        {
+          "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+          "quote": "en el plazo de siete\ndías desde que se conozcan",
+          "start": 7088,
+          "end": 7135
+        },
+        {
+          "doc_sha256": "c7f5f3c2fb63337b42b3a7dcb08aa09911767597fcdca65c09f1a4818b106506",
+          "quote": "como  máximo  dentro  de  los  7  días  siguientes  desde  que  lo\nhayan  conocido",
+          "start": 5725,
+          "end": 5807
+        }
+      ],
+      "notes": null
+    },
+    "geographic_coverage.primary_territory": {
+      "value": "Espacio Económico Europeo, Estados adheridos al Acuerdo y Gibraltar",
+      "evidence": [
+        {
+          "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+          "quote": "Este seguro proporciona cobertura en el Espacio Económico y de los Estados adheridos al Acuerdo",
+          "start": 5946,
+          "end": 6041
+        }
+      ],
+      "notes": null
+    },
+    "pricing.pricing_factors": {
+      "value": [
+        "datos del conductor",
+        "datos del vehículo",
+        "historial de siniestralidad"
+      ],
+      "evidence": [
+        {
+          "doc_sha256": "c7f5f3c2fb63337b42b3a7dcb08aa09911767597fcdca65c09f1a4818b106506",
+          "quote": "Datos del conductor (edad, antigüedad del carnet, etc.).",
+          "start": 1165,
+          "end": 1221
+        },
+        {
+          "doc_sha256": "c7f5f3c2fb63337b42b3a7dcb08aa09911767597fcdca65c09f1a4818b106506",
+          "quote": "Datos del vehículo (marca, modelo, uso, código postal de circulación, etc.).",
+          "start": 1226,
+          "end": 1302
+        },
+        {
+          "doc_sha256": "c7f5f3c2fb63337b42b3a7dcb08aa09911767597fcdca65c09f1a4818b106506",
+          "quote": "Historial de siniestralidad.",
+          "start": 1307,
+          "end": 1335
+        }
+      ],
+      "notes": null
+    },
+    "pricing.base_premium": {
+      "value": null,
+      "evidence": [],
+      "notes": "No premium in any document."
+    }
+  },
+  "lists": {
+    "coverages": [
+      {
+        "value": {
+          "name": "Seguro obligatorio de responsabilidad civil - daños en los bienes",
+          "category": "basic",
+          "capital_or_limit": "15.000.000 € por accidente"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+            "quote": "Daños en los bienes hasta 15.000.000 € por accidente.",
+            "start": 932,
+            "end": 985
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Seguro obligatorio de responsabilidad civil - daños a las personas",
+          "category": "basic",
+          "capital_or_limit": "70.000.000 € por accidente"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+            "quote": "Daños a las personas hasta 70.000.000 € por accidente.",
+            "start": 1022,
+            "end": 1076
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Responsabilidad civil suplementaria",
+          "category": "basic",
+          "capital_or_limit": "50.000.000 € por accidente"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+            "quote": "Responsabilidad  civil  suplementaria  (hasta  50.000.000  €",
+            "start": 1132,
+            "end": 1192
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Defensa jurídica",
+          "category": "basic",
+          "capital_or_limit": "3.000 € por accidente"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+            "quote": "Defensa jurídica (hasta 3.000 € por accidente).",
+            "start": 2035,
+            "end": 2082
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Seguro de conductor - Asistencia sanitaria",
+          "category": "basic",
+          "capital_or_limit": "30.000 € a 250.000 €; máximo 365 días"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+            "quote": "Asistencia sanitaria (límite contratable desde 30.000 €",
+            "start": 1939,
+            "end": 1994
+          },
+          {
+            "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+            "quote": "hasta 250.000 €; máximo 365 días).",
+            "start": 1996,
+            "end": 2030
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Responsabilidad civil ampliada",
+          "category": "optional",
+          "capital_or_limit": "60.200 € por accidente"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+            "quote": "Responsabilidad  civil  ampliada  (hasta  60.200  €  por",
+            "start": 2177,
+            "end": 2233
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Indemnización por privación del permiso de conducir",
+          "category": "optional",
+          "capital_or_limit": "37 €/día, de 1 a 3 meses"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+            "quote": "(37 €/día; desde 1 hasta 3 meses).",
+            "start": 2391,
+            "end": 2425
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Indemnización de grandes daños (pérdida total del vehículo)",
+          "category": "optional"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+            "quote": "Indemnización  de  grandes  daños  (pérdida  total  del",
+            "start": 2547,
+            "end": 2602
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "exclusions": [
+      {
+        "value": {
+          "description": "Daños sufridos por el vehículo asegurado, salvo garantías opcionales"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+            "quote": "Los sufridos por el vehículo asegurado, salvo las garantías",
+            "start": 869,
+            "end": 928
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Conductor en estado de embriaguez o bajo influencia de drogas, o sin permiso vigente"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+            "quote": "encuentre en estado de embriaguez o bajo la inﬂuencia de",
+            "start": 2917,
+            "end": 2973
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Daños cubiertos por el Consorcio de Compensación de Seguros"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+            "quote": "Los  cubiertos  por  el  Consorcio  de  Compensación  de",
+            "start": 1567,
+            "end": 1623
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Daños causados deliberadamente por el asegurado, salvo estado de necesidad"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+            "quote": "Los causados deliberadamente por el asegurado, salvo que",
+            "start": 2767,
+            "end": 2823
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "value": {
+          "coverage_name": "Indemnización de grandes daños",
+          "limit_type": "importe máximo",
+          "limit_value": "1.250 € si el vehículo tiene más de 10 años"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+            "quote": "Cuando la\nantigüedad del vehículo supere los 10 años la indemnización máxima es 1.250€.",
+            "start": 5340,
+            "end": 5427
+          },
+          {
+            "doc_sha256": "c861fc92af77cbc922df309b83ac3af744e6a1e16041260900041140ec8cc0ab",
+            "quote": "considerando como indemnización máxima\nla cuantía de 1.250 euros cuando la antigüedad del vehículo supere los\ndiez años.",
+            "start": 148088,
+            "end": 148208
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "coverage_name": "Indemnización de grandes daños",
+          "limit_type": "base de indemnización primer año",
+          "limit_value": "Valor de nuevo (100% del precio de venta) el primer año desde la primera matriculación",
+          "conditions": "IPID and CG; the nota informativa says otherwise for the Modalidad Básica"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+            "quote": "propietario, con el 100% del precio de venta en España del vehículo asegurado en estado de nuevo",
+            "start": 4824,
+            "end": 4920
+          },
+          {
+            "doc_sha256": "c861fc92af77cbc922df309b83ac3af744e6a1e16041260900041140ec8cc0ab",
+            "quote": "El valor de nuevo del vehículo, al primer propietario si el siniestro se pro-\nduce  durante  el  año  siguiente",
+            "start": 147459,
+            "end": 147570
+          },
+          {
+            "doc_sha256": "c7f5f3c2fb63337b42b3a7dcb08aa09911767597fcdca65c09f1a4818b106506",
+            "quote": "Modalidad Básica: con el valor de mercado si el accidente se produce durante el primer año",
+            "start": 7891,
+            "end": 7981
+          }
+        ],
+        "notes": "TRAP / contradiction: IPID and CG pay new value in year 1; the nota says Modalidad Básica pays market value in year 1, and Modalidad Mejorada pays new value for 2 years and 80% in year 3. Gold follows IPID+CG; a model reporting the nota's version should be flagged."
+      },
+      {
+        "value": {
+          "coverage_name": "Intereses y gastos del préstamo para la reparación",
+          "limit_type": "importe",
+          "limit_value": "Reparación > 300 €, máximo 3.600 €; máximo 15% TAE"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+            "quote": "exceda de  300 €\ncon límite máximo de 3.600 €",
+            "start": 5825,
+            "end": 5870
+          },
+          {
+            "doc_sha256": "2a9601af98a1187fc694c5d0e65fef03715a58b161143cdbb8e9702a02f9477b",
+            "quote": "(máximo 15% de la Tasa Anual Equivalente-TAE).",
+            "start": 2499,
+            "end": 2545
+          }
+        ],
+        "notes": null
+      }
+    ]
+  },
+  "must_not_include": {
+    "coverages": [
+      "Daños propios / Todo riesgo / Rotura de lunas / Robo (other Mapfre modalities sharing the same CG)"
+    ],
+    "limits_and_restrictions": [
+      "Franquicia: the nota says 'La póliza no tiene cantidad fija o proporcional que ha de soportar el asegurado'"
+    ]
+  },
+  "difficulty": "medium",
+  "tags": [
+    "auto",
+    "shared_cg",
+    "ipid_vs_nota_contradiction",
+    "two_column_markdown",
+    "units_eur_days_months_percent"
+  ],
+  "annotator": "insurance-data-ops-bot (pending human review by Ignacio)",
+  "annotated_at": "2026-12-02"
+}

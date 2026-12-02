@@ -1,0 +1,237 @@
+{
+  "gold_version": "1",
+  "product_id": "urn:C0511-03",
+  "company_key": "C0511",
+  "product_name": "seguro_amortizacion_cuota_constante",
+  "documents": [
+    {
+      "filename": "amortizacion_cuota_constante_nota_0900ab44c6a27dc0.pdf",
+      "doc_sha256": "d02e4303fa6f6375e7e55e4c58acd67dc4626279ef5de2732d56890436bfd529",
+      "doc_type": "nota_informativa"
+    }
+  ],
+  "scalars": {
+    "product_summary.product_type": {
+      "value": "Seguro de vida a plazo determinado vinculado a préstamo",
+      "evidence": [
+        {
+          "doc_sha256": "d02e4303fa6f6375e7e55e4c58acd67dc4626279ef5de2732d56890436bfd529",
+          "quote": "El Seguro Amortización Cuota Constante es un seguro de vida a plazo determinado",
+          "start": 1480,
+          "end": 1559
+        }
+      ],
+      "notes": null
+    },
+    "product_summary.administrative_code": {
+      "value": null,
+      "evidence": [],
+      "notes": "Not in the nota."
+    },
+    "contract_terms.duration": {
+      "value": "Duración establecida en las Condiciones Particulares",
+      "evidence": [
+        {
+          "doc_sha256": "d02e4303fa6f6375e7e55e4c58acd67dc4626279ef5de2732d56890436bfd529",
+          "quote": "Las coberturas del seguro se contratan por la duración establecida en las Condiciones\nParticulares.",
+          "start": 11620,
+          "end": 11719
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.renewal_type": {
+      "value": null,
+      "evidence": [],
+      "notes": "No renewal clause in the nota (fixed term). Must not be 'automatic'."
+    },
+    "contract_terms.cancellation_notice_days_policyholder": {
+      "value": null,
+      "evidence": [],
+      "notes": "TRAP: no opposition-to-renewal notice exists. The 'treinta días' is the cooling-off right to resolve after receiving the policy, not a cancellation notice."
+    },
+    "contract_terms.cancellation_notice_days_insurer": {
+      "value": null,
+      "evidence": [],
+      "notes": "Not stated (insurer rescission only under LCS arts. 10 and 89)."
+    },
+    "contract_terms.termination_causes": {
+      "value": [
+        "Amortización anticipada del préstamo a petición del tomador (con reintegro de prima no consumida)"
+      ],
+      "evidence": [
+        {
+          "doc_sha256": "d02e4303fa6f6375e7e55e4c58acd67dc4626279ef5de2732d56890436bfd529",
+          "quote": "En el caso de amortización anticipada del préstamo, total o parcial, el Tomador podrá\nsolicitar a la Entidad Aseguradora la disminución del capital asegurado y, en su caso,\nla extinción del contrato de seguro.",
+          "start": 13025,
+          "end": 13234
+        }
+      ],
+      "notes": null
+    },
+    "obligations.claim_notification_deadline_days": {
+      "value": null,
+      "evidence": [],
+      "notes": "Not stated."
+    },
+    "geographic_coverage.primary_territory": {
+      "value": null,
+      "evidence": [],
+      "notes": "No general territory. Only accident-derived covers are 'mundial' (minus countries advised against); not the primary territory."
+    }
+  },
+  "lists": {
+    "coverages": [
+      {
+        "value": {
+          "name": "Fallecimiento por cualquier causa",
+          "category": "basic",
+          "capital_or_limit": "Cancelación del préstamo; edad máxima de permanencia 75 años"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "d02e4303fa6f6375e7e55e4c58acd67dc4626279ef5de2732d56890436bfd529",
+            "quote": "GARANTÍA PRINCIPAL: FALLECIMIENTO POR CUALQUIER CAUSA.",
+            "start": 4289,
+            "end": 4343
+          },
+          {
+            "doc_sha256": "d02e4303fa6f6375e7e55e4c58acd67dc4626279ef5de2732d56890436bfd529",
+            "quote": "Garantía principal: 75 años.",
+            "start": 4651,
+            "end": 4679
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Invalidez absoluta permanente",
+          "category": "optional",
+          "capital_or_limit": "Edad máxima de permanencia 67 años"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "d02e4303fa6f6375e7e55e4c58acd67dc4626279ef5de2732d56890436bfd529",
+            "quote": "puede cubrir de manera opcional, un capital por invalidez absoluta permanente.",
+            "start": 1740,
+            "end": 1818
+          },
+          {
+            "doc_sha256": "d02e4303fa6f6375e7e55e4c58acd67dc4626279ef5de2732d56890436bfd529",
+            "quote": "Garantía complementaria: 67 años.",
+            "start": 4682,
+            "end": 4715
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "exclusions": [
+      {
+        "value": {
+          "description": "Suicidio durante el primer año (después solo cubre fallecimiento)"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "d02e4303fa6f6375e7e55e4c58acd67dc4626279ef5de2732d56890436bfd529",
+            "quote": "de suicidio una vez transcurrido el primer año de vigencia del Contrato",
+            "start": 7224,
+            "end": 7295
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Enfermedad o accidente previo no declarado en el cuestionario de salud"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "d02e4303fa6f6375e7e55e4c58acd67dc4626279ef5de2732d56890436bfd529",
+            "quote": "Los que sean consecuencia de enfermedad o accidente conocida por el Asegurado",
+            "start": 5787,
+            "end": 5864
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Motocicletas de más de 250 c.c. y quads, salvo inclusión expresa en Condiciones Particulares",
+          "category": "Garantías complementarias"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "d02e4303fa6f6375e7e55e4c58acd67dc4626279ef5de2732d56890436bfd529",
+            "quote": "motocicletas con cilindrada superior a 250 c.c., así como la utilización de quads de\ncualquier cilindrada.",
+            "start": 9626,
+            "end": 9732
+          }
+        ],
+        "notes": "Conditional: excluded 'salvo que expresamente se incluyan en las Condiciones Particulares'. Its lettering (c-e) continues the complementary-guarantees list, so read as complementary-only; the layout is ambiguous. OPEN QUESTION for the reviewer."
+      },
+      {
+        "value": {
+          "description": "Aeronaves de menos de diez plazas",
+          "category": "Garantías complementarias"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "d02e4303fa6f6375e7e55e4c58acd67dc4626279ef5de2732d56890436bfd529",
+            "quote": "aeronaves de capacidad inferior a diez plazas de pasajeros.",
+            "start": 9821,
+            "end": 9880
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "value": {
+          "coverage_name": "Fallecimiento",
+          "limit_type": "edad máxima de permanencia",
+          "limit_value": "75 años"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "d02e4303fa6f6375e7e55e4c58acd67dc4626279ef5de2732d56890436bfd529",
+            "quote": "Garantía principal: 75 años.",
+            "start": 4651,
+            "end": 4679
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "coverage_name": "Invalidez absoluta permanente",
+          "limit_type": "edad máxima de permanencia",
+          "limit_value": "67 años"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "d02e4303fa6f6375e7e55e4c58acd67dc4626279ef5de2732d56890436bfd529",
+            "quote": "Garantía complementaria: 67 años.",
+            "start": 4682,
+            "end": 4715
+          }
+        ],
+        "notes": null
+      }
+    ]
+  },
+  "must_not_include": {},
+  "difficulty": "medium",
+  "tags": [
+    "vida_riesgo",
+    "loan_protection",
+    "nota_only",
+    "null_vs_distractor",
+    "age_limits",
+    "conditional_exclusions"
+  ],
+  "annotator": "insurance-data-ops-bot (pending human review by Ignacio)",
+  "annotated_at": "2026-12-02"
+}

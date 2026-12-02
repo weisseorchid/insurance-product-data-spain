@@ -1,0 +1,224 @@
+{
+  "gold_version": "1",
+  "product_id": "urn:C0468-12",
+  "company_key": "C0468",
+  "product_name": "decesos_senior",
+  "documents": [
+    {
+      "filename": "dips_decesos_senior_esp.pdf",
+      "doc_sha256": "7f5aa59a377c7e29889c702c23b9be953ab610ce296461622177d4c2e919a977",
+      "doc_type": "ipid"
+    }
+  ],
+  "scalars": {
+    "product_summary.product_type": {
+      "value": "Seguro de decesos",
+      "evidence": [
+        {
+          "doc_sha256": "7f5aa59a377c7e29889c702c23b9be953ab610ce296461622177d4c2e919a977",
+          "quote": "Seguro de decesos",
+          "start": 0,
+          "end": 17
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.duration": {
+      "value": "Vitalicio: hasta el fallecimiento del último asegurado",
+      "evidence": [
+        {
+          "doc_sha256": "7f5aa59a377c7e29889c702c23b9be953ab610ce296461622177d4c2e919a977",
+          "quote": "finaliza  tras  el\nfallecimiento del último asegurado del contrato",
+          "start": 3566,
+          "end": 3632
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.cancellation_notice_days_policyholder": {
+      "value": null,
+      "evidence": [],
+      "notes": "Single premium: 'no se contempla la posibilidad de rescisión'. No notice period exists."
+    },
+    "contract_terms.cancellation_notice_days_insurer": {
+      "value": null,
+      "evidence": [],
+      "notes": "Not stated."
+    },
+    "contract_terms.payment_method": {
+      "value": "Domiciliación bancaria o efectivo",
+      "evidence": [
+        {
+          "doc_sha256": "7f5aa59a377c7e29889c702c23b9be953ab610ce296461622177d4c2e919a977",
+          "quote": "Podrá efectuarse el pago mediante domiciliación bancaria o, en su caso, en efectivo.",
+          "start": 3326,
+          "end": 3410
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.termination_causes": {
+      "value": [
+        "Fallecimiento del último asegurado",
+        "Petición expresa del tomador"
+      ],
+      "evidence": [
+        {
+          "doc_sha256": "7f5aa59a377c7e29889c702c23b9be953ab610ce296461622177d4c2e919a977",
+          "quote": "finaliza  tras  el\nfallecimiento del último asegurado del contrato o bajo petición expresa del tomador del contrato",
+          "start": 3566,
+          "end": 3681
+        },
+        {
+          "doc_sha256": "7f5aa59a377c7e29889c702c23b9be953ab610ce296461622177d4c2e919a977",
+          "quote": "Al tratarse de un seguro a prima única, no se contempla la posibilidad de rescisión con anterioridad al fallecimiento",
+          "start": 3720,
+          "end": 3837
+        }
+      ],
+      "notes": "TRAP: the IPID says cover ends 'bajo petición expresa del tomador' and also that rescission is not possible before death. Both sentences are evidence; flag the contradiction."
+    },
+    "obligations.claim_notification_deadline_days": {
+      "value": 0,
+      "evidence": [
+        {
+          "doc_sha256": "7f5aa59a377c7e29889c702c23b9be953ab610ce296461622177d4c2e919a977",
+          "quote": "En caso de fallecimiento de un asegurado se deberá comunicar inmediatamente al asegurador",
+          "start": 2845,
+          "end": 2934
+        }
+      ],
+      "notes": "'inmediatamente': no number of days. 0 is a convention; a null extraction is also defensible. Open question for the schema."
+    },
+    "geographic_coverage.primary_territory": {
+      "value": "Mundial, con residencia en territorio nacional",
+      "evidence": [
+        {
+          "doc_sha256": "7f5aa59a377c7e29889c702c23b9be953ab610ce296461622177d4c2e919a977",
+          "quote": "la cobertura es a nivel mundial, siempre que la residencia esté ubicada en\n\nterritorio nacional",
+          "start": 2500,
+          "end": 2595
+        }
+      ],
+      "notes": null
+    }
+  },
+  "lists": {
+    "coverages": [
+      {
+        "value": {
+          "name": "Prestación servicio funerario",
+          "category": "basic",
+          "capital_or_limit": "Sin límite dentro del servicio estipulado; capital asegurado si el servicio difiere"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "7f5aa59a377c7e29889c702c23b9be953ab610ce296461622177d4c2e919a977",
+            "quote": "Prestación servicio funerario",
+            "start": 1367,
+            "end": 1396
+          },
+          {
+            "doc_sha256": "7f5aa59a377c7e29889c702c23b9be953ab610ce296461622177d4c2e919a977",
+            "quote": "El capital asegurado será el límite de la\nprestación del servicio funerario",
+            "start": 2123,
+            "end": 2198
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Traslado nacional",
+          "category": "basic"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "7f5aa59a377c7e29889c702c23b9be953ab610ce296461622177d4c2e919a977",
+            "quote": "Traslado nacional: traslado a cualquier",
+            "start": 1463,
+            "end": 1502
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Traslado internacional (repatriación)",
+          "category": "basic"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "7f5aa59a377c7e29889c702c23b9be953ab610ce296461622177d4c2e919a977",
+            "quote": "Traslado internacional: repatriación",
+            "start": 1543,
+            "end": 1579
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Testamento online",
+          "category": "service"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "7f5aa59a377c7e29889c702c23b9be953ab610ce296461622177d4c2e919a977",
+            "quote": "Testamento online",
+            "start": 1821,
+            "end": 1838
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Borrado digital",
+          "category": "service"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "7f5aa59a377c7e29889c702c23b9be953ab610ce296461622177d4c2e919a977",
+            "quote": "Borrado digital",
+            "start": 1841,
+            "end": 1856
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "exclusions": [
+      {
+        "value": {
+          "description": "Cualquier gasto o cobertura no contemplados en las condiciones generales o particulares"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "7f5aa59a377c7e29889c702c23b9be953ab610ce296461622177d4c2e919a977",
+            "quote": "Cualquier gasto o cobertura no contemplados",
+            "start": 1262,
+            "end": 1305
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "limits_and_restrictions": []
+  },
+  "must_not_include": {
+    "exclusions": [
+      "Specific exclusions (suicide, pre-existing illness): none appear in this IPID"
+    ]
+  },
+  "difficulty": "medium",
+  "tags": [
+    "decesos",
+    "single_premium",
+    "null_fields",
+    "internal_contradiction",
+    "worldwide"
+  ],
+  "annotator": "insurance-data-ops-bot (pending human review by Ignacio)",
+  "annotated_at": "2026-12-02"
+}

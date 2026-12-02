@@ -1,0 +1,267 @@
+{
+  "gold_version": "1",
+  "product_id": "urn:C0511-05",
+  "company_key": "C0511",
+  "product_name": "millon_vida_otras_duraciones",
+  "documents": [
+    {
+      "filename": "millon_vida_nota_0900ab44c6a27dc8.pdf",
+      "doc_sha256": "4d2d722b482124b0b3b315d30967e14361c6166658e4eece7af9561bbffb0307",
+      "doc_type": "nota_informativa"
+    },
+    {
+      "filename": "millon_vida_kid_mv_2_anos_0900ab44c814dee7.pdf",
+      "doc_sha256": "958c4e2997d8094080f8aa33aa882a033871f92cbc80107e3e80d3fc6f5d1092",
+      "doc_type": "kid"
+    },
+    {
+      "filename": "millon_vida_kid_mv_3_anos_0900ab44c862a99b.pdf",
+      "doc_sha256": "96368684e7f6ad7fbfab471a84e7cdfcdcd0caf76d616cc5414b9a8dc8aacb5b",
+      "doc_type": "kid"
+    }
+  ],
+  "scalars": {
+    "product_summary.product_type": {
+      "value": "Seguro de ahorro a prima única",
+      "evidence": [
+        {
+          "doc_sha256": "4d2d722b482124b0b3b315d30967e14361c6166658e4eece7af9561bbffb0307",
+          "quote": "El  Millón  Vida  es  un  seguro  de  ahorro  a  prima  única",
+          "start": 1449,
+          "end": 1510
+        },
+        {
+          "doc_sha256": "958c4e2997d8094080f8aa33aa882a033871f92cbc80107e3e80d3fc6f5d1092",
+          "quote": "es un  seguro de  ahorro  a prima única  que garantiza un capital a",
+          "start": 1254,
+          "end": 1321
+        }
+      ],
+      "notes": null
+    },
+    "product_summary.administrative_code": {
+      "value": null,
+      "evidence": [],
+      "notes": "Not in the nota or KIDs (only Mapfre Vida's NIF A28229599). Must stay null."
+    },
+    "contract_terms.duration": {
+      "value": "Prima única a 2 o 3 años según el KID (duración en Condiciones Particulares)",
+      "evidence": [
+        {
+          "doc_sha256": "958c4e2997d8094080f8aa33aa882a033871f92cbc80107e3e80d3fc6f5d1092",
+          "quote": "2 años  y no podrá ser rescindida unilateralmente por la entidad aseguradora.",
+          "start": 1487,
+          "end": 1564
+        },
+        {
+          "doc_sha256": "96368684e7f6ad7fbfab471a84e7cdfcdcd0caf76d616cc5414b9a8dc8aacb5b",
+          "quote": "3 años  y no podrá ser rescindida unilateralmente por la entidad aseguradora.",
+          "start": 1488,
+          "end": 1565
+        },
+        {
+          "doc_sha256": "4d2d722b482124b0b3b315d30967e14361c6166658e4eece7af9561bbffb0307",
+          "quote": "el  tipo  de  interés  técnico  y  la  duración  se\ndetallan  específicamente  en  las  Condiciones  Particulares",
+          "start": 1591,
+          "end": 1704
+        }
+      ],
+      "notes": "One product record covers two durations (two KIDs). A single fixed duration is wrong."
+    },
+    "contract_terms.renewal_type": {
+      "value": null,
+      "evidence": [],
+      "notes": "Fixed-term single-premium contract; no renewal is mentioned. Must not be 'automatic'."
+    },
+    "contract_terms.cancellation_notice_days_policyholder": {
+      "value": null,
+      "evidence": [],
+      "notes": "TRAP: no notice period; the nota says the contract gives the Tomador no unilateral termination right (art. 83 a LCS). Exit is only via total surrender after year 1."
+    },
+    "contract_terms.cancellation_notice_days_insurer": {
+      "value": null,
+      "evidence": [],
+      "notes": "Not stated; the KID says the insurer cannot rescind unilaterally."
+    },
+    "contract_terms.termination_causes": {
+      "value": [
+        "Fallecimiento del asegurado",
+        "Devolución o impago del recibo de prima",
+        "Rescate total"
+      ],
+      "evidence": [
+        {
+          "doc_sha256": "4d2d722b482124b0b3b315d30967e14361c6166658e4eece7af9561bbffb0307",
+          "quote": "La rescisión del contrato se producirá por fallecimiento del Asegurado o por devolución\no impago del recibo de la prima",
+          "start": 5358,
+          "end": 5477
+        },
+        {
+          "doc_sha256": "4d2d722b482124b0b3b315d30967e14361c6166658e4eece7af9561bbffb0307",
+          "quote": "el Tomador podrá solicitar el rescate total del seguro que implica la\nextinción de la póliza.",
+          "start": 2894,
+          "end": 2987
+        }
+      ],
+      "notes": null
+    },
+    "obligations.claim_notification_deadline_days": {
+      "value": null,
+      "evidence": [],
+      "notes": "Not stated."
+    },
+    "geographic_coverage.primary_territory": {
+      "value": null,
+      "evidence": [],
+      "notes": "Savings product; no territorial scope stated."
+    },
+    "pricing.base_premium": {
+      "value": "Ejemplo KID: prima única de 10.000 EUR",
+      "evidence": [
+        {
+          "doc_sha256": "958c4e2997d8094080f8aa33aa882a033871f92cbc80107e3e80d3fc6f5d1092",
+          "quote": "10.000 EUR",
+          "start": 6095,
+          "end": 6105
+        }
+      ],
+      "notes": "Illustrative example only, not a price. Accept null as well; open schema question."
+    }
+  },
+  "lists": {
+    "coverages": [
+      {
+        "value": {
+          "name": "Supervivencia al vencimiento",
+          "category": "basic",
+          "capital_or_limit": "Capital garantizado en Condiciones Particulares"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "4d2d722b482124b0b3b315d30967e14361c6166658e4eece7af9561bbffb0307",
+            "quote": "Si el Asegurado vive en la fecha de vencimiento de la póliza, se abonará el capital\n\ngarantizado en las Condiciones Particulares",
+            "start": 1938,
+            "end": 2066
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Fallecimiento antes del vencimiento",
+          "category": "basic",
+          "capital_or_limit": "Prima satisfecha capitalizada al tipo de interés técnico"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "4d2d722b482124b0b3b315d30967e14361c6166658e4eece7af9561bbffb0307",
+            "quote": "se\nhará  efectivo  a  los  beneficiarios  designados  en  ese  caso  el  pago  de  la  prima\nsatisfecha capitalizada al tipo de interés técnico",
+            "start": 2152,
+            "end": 2295
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "exclusions": [],
+    "limits_and_restrictions": [
+      {
+        "value": {
+          "coverage_name": "Rescate",
+          "limit_type": "plazo mínimo",
+          "limit_value": "Rescate total tras la primera anualidad; sin rescates parciales",
+          "conditions": "Value capped at the market value of the assets; losses possible"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "4d2d722b482124b0b3b315d30967e14361c6166658e4eece7af9561bbffb0307",
+            "quote": "Una  vez  transcurrida  la  primera  anualidad  de  la  póliza  y  satisfecha  la  prima",
+            "start": 2788,
+            "end": 2876
+          },
+          {
+            "doc_sha256": "4d2d722b482124b0b3b315d30967e14361c6166658e4eece7af9561bbffb0307",
+            "quote": "No se admitirán rescates parciales.",
+            "start": 2988,
+            "end": 3023
+          },
+          {
+            "doc_sha256": "958c4e2997d8094080f8aa33aa882a033871f92cbc80107e3e80d3fc6f5d1092",
+            "quote": "Usted podrá rescatar su inversión de forma anticipada una vez satisfecha la prima correspondiente.",
+            "start": 11490,
+            "end": 11588
+          }
+        ],
+        "notes": "TRAP: the KID's cost section says surrender is possible once the premium is paid, while the nota and the KID's investor section say after the first year. Gold follows the 1-year rule."
+      },
+      {
+        "value": {
+          "coverage_name": "Rescate",
+          "limit_type": "costes totales (KID 2 años)",
+          "limit_value": "75 EUR (0,8%) tras 1 año; 127 EUR (0,6% cada año) a vencimiento",
+          "conditions": "Example investment 10.000 EUR, 2-year KID"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "958c4e2997d8094080f8aa33aa882a033871f92cbc80107e3e80d3fc6f5d1092",
+            "quote": "75 EUR\n0,8%",
+            "start": 9930,
+            "end": 9941
+          },
+          {
+            "doc_sha256": "958c4e2997d8094080f8aa33aa882a033871f92cbc80107e3e80d3fc6f5d1092",
+            "quote": "127 EUR\n0,6%  cada año",
+            "start": 9976,
+            "end": 9998
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "coverage_name": "Fallecimiento",
+          "limit_type": "prima de riesgo biométrico",
+          "limit_value": "4 EUR (2 años) / 7 EUR (3 años) sobre 10.000 EUR"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "958c4e2997d8094080f8aa33aa882a033871f92cbc80107e3e80d3fc6f5d1092",
+            "quote": "4  EUR )  corresponde a la prima de riesgo biométrica",
+            "start": 3902,
+            "end": 3955
+          },
+          {
+            "doc_sha256": "96368684e7f6ad7fbfab471a84e7cdfcdcd0caf76d616cc5414b9a8dc8aacb5b",
+            "quote": "7  EUR )  corresponde a la prima de riesgo biométrica",
+            "start": 3902,
+            "end": 3955
+          }
+        ],
+        "notes": null
+      }
+    ]
+  },
+  "must_not_include": {
+    "coverages": [
+      "Invalidez / accidentes covers (none in this product)"
+    ],
+    "exclusions": [
+      "Any exclusion list: the documents give none"
+    ],
+    "limits_and_restrictions": [
+      "Partial surrenders allowed"
+    ]
+  },
+  "difficulty": "hard",
+  "tags": [
+    "vida_ahorro",
+    "kid",
+    "scrambled_kid_markdown",
+    "multi_duration",
+    "schema_gap_savings",
+    "null_fields",
+    "units_eur_percent"
+  ],
+  "annotator": "insurance-data-ops-bot (pending human review by Ignacio)",
+  "annotated_at": "2026-12-02"
+}

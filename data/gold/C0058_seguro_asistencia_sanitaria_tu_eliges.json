@@ -1,0 +1,466 @@
+{
+  "gold_version": "1",
+  "product_id": "urn:C0058-08",
+  "company_key": "C0058",
+  "product_name": "seguro_asistencia_sanitaria_tu_eliges",
+  "documents": [
+    {
+      "filename": "asistencia_sanitaria_tu_eliges_ipid_0900ab44c6322d6a.pdf",
+      "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+      "doc_type": "ipid"
+    },
+    {
+      "filename": "asistencia_sanitaria_tu_eliges_nota_0900ab44c63209e5.pdf",
+      "doc_sha256": "79d07fc337c27e52dba646e0158fb263c9d6a484f7415b4158696aeb24d1239c",
+      "doc_type": "nota_informativa"
+    }
+  ],
+  "scalars": {
+    "product_summary.product_type": {
+      "value": "Seguro de Salud (asistencia sanitaria extrahospitalaria)",
+      "evidence": [
+        {
+          "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+          "quote": "Seguro de SALUD",
+          "start": 0,
+          "end": 15
+        },
+        {
+          "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+          "quote": "Este seguro cubre la asistencia sanitaria extrahospitalaria exclusivamente",
+          "start": 499,
+          "end": 573
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.duration": {
+      "value": "Anual, prorrogable por periodos anuales",
+      "evidence": [
+        {
+          "doc_sha256": "79d07fc337c27e52dba646e0158fb263c9d6a484f7415b4158696aeb24d1239c",
+          "quote": "El contrato tendrá duración anual",
+          "start": 28457,
+          "end": 28490
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.renewal_type": {
+      "value": "automatic",
+      "evidence": [
+        {
+          "doc_sha256": "79d07fc337c27e52dba646e0158fb263c9d6a484f7415b4158696aeb24d1239c",
+          "quote": "se prorrogará automáticamente a su vencimiento por períodos anuales",
+          "start": 28563,
+          "end": 28630
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.cancellation_notice_days_policyholder": {
+      "value": 30,
+      "evidence": [
+        {
+          "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+          "quote": "El contratante podrá oponerse a la prórroga del contrato con, al menos, un mes de antelación",
+          "start": 6213,
+          "end": 6305
+        },
+        {
+          "doc_sha256": "79d07fc337c27e52dba646e0158fb263c9d6a484f7415b4158696aeb24d1239c",
+          "quote": "un mes de antelación a la conclusión del periodo en\ncurso cuando quien se oponga a la prórroga sea el tomador",
+          "start": 28783,
+          "end": 28892
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.cancellation_notice_days_insurer": {
+      "value": 60,
+      "evidence": [
+        {
+          "doc_sha256": "79d07fc337c27e52dba646e0158fb263c9d6a484f7415b4158696aeb24d1239c",
+          "quote": "y de dos meses cuando sea el\nasegurador",
+          "start": 28894,
+          "end": 28933
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.payment_method": {
+      "value": "Domiciliación bancaria",
+      "evidence": [
+        {
+          "doc_sha256": "79d07fc337c27e52dba646e0158fb263c9d6a484f7415b4158696aeb24d1239c",
+          "quote": "El  pago  de  la  prima  se  realizará  mediante  domiciliación  bancaria",
+          "start": 25000,
+          "end": 25073
+        },
+        {
+          "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+          "quote": "ya sea domiciliación bancaria, tarjeta de crédito o débito u otros medios aceptados por la aseguradora.",
+          "start": 5913,
+          "end": 6016
+        }
+      ],
+      "notes": "TRAP / contradiction: the nota says payment is by bank direct debit; the IPID also allows cards and other means. Either answer with the conflict noted is acceptable; a model that drops the nota's restriction silently is partially right."
+    },
+    "pricing.copay_info": {
+      "value": "Copago por acto médico según Condiciones Particulares",
+      "evidence": [
+        {
+          "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+          "quote": "(copago)",
+          "start": 878,
+          "end": 886
+        },
+        {
+          "doc_sha256": "79d07fc337c27e52dba646e0158fb263c9d6a484f7415b4158696aeb24d1239c",
+          "quote": "en concepto de “copago”.",
+          "start": 2200,
+          "end": 2224
+        }
+      ],
+      "notes": "Copay amounts are not in the documents (condiciones particulares)."
+    },
+    "pricing.pricing_factors": {
+      "value": [
+        "edad",
+        "zona de residencia"
+      ],
+      "evidence": [
+        {
+          "doc_sha256": "79d07fc337c27e52dba646e0158fb263c9d6a484f7415b4158696aeb24d1239c",
+          "quote": "factores\nde riesgo edad y zona de residencia.",
+          "start": 27481,
+          "end": 27526
+        }
+      ],
+      "notes": null
+    },
+    "obligations.claim_notification_deadline_days": {
+      "value": 7,
+      "evidence": [
+        {
+          "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+          "quote": "en el plazo de siete\ndías desde que se conozcan",
+          "start": 5389,
+          "end": 5436
+        }
+      ],
+      "notes": "Boilerplate in Mapfre IPIDs; odd for a health-care service product but it is what the IPID says."
+    },
+    "geographic_coverage.primary_territory": {
+      "value": "España",
+      "evidence": [
+        {
+          "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+          "quote": "En España, excepto la garantía de Asistencia en Viaje.",
+          "start": 4908,
+          "end": 4962
+        }
+      ],
+      "notes": null
+    }
+  },
+  "lists": {
+    "coverages": [
+      {
+        "value": {
+          "name": "Asistencia primaria",
+          "category": "basic"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+            "quote": "Asistencia  primaria:  medicina  general,  pediatría,",
+            "start": 1317,
+            "end": 1370
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Segundo diagnóstico internacional",
+          "category": "basic"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+            "quote": "Segundo  diagnóstico",
+            "start": 1874,
+            "end": 1894
+          }
+        ],
+        "notes": "'GARANTIAS COMPLEMENTARIAS, incluidas siempre'."
+      },
+      {
+        "value": {
+          "name": "Asistencia en viaje",
+          "category": "basic",
+          "capital_or_limit": "Asistencia médica máximo 15.000 €"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+            "quote": "Asistencia  en  viaje:  gastos  médicos  y",
+            "start": 1976,
+            "end": 2018
+          },
+          {
+            "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+            "quote": "Asistencia en viaje: asistencia médica máximo 15.000 €.",
+            "start": 4825,
+            "end": 4880
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Fallecimiento del asegurado por accidente",
+          "category": "basic"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+            "quote": "Fallecimiento del asegurado por accidente.",
+            "start": 2053,
+            "end": 2095
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Psicoterapia breve o terapia focal",
+          "category": "basic",
+          "capital_or_limit": "20 sesiones por asegurado y año (40 para trastornos de la alimentación); franquicia 12 euros/sesión",
+          "waiting_period_days": 180
+        },
+        "evidence": [
+          {
+            "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+            "quote": "Tratamientos de psicoterapia breve o terapia focal, máximo 20 sesiones",
+            "start": 4496,
+            "end": 4566
+          },
+          {
+            "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+            "quote": "(40 sesiones para trastornos de la alimentación)",
+            "start": 4568,
+            "end": 4616
+          },
+          {
+            "doc_sha256": "79d07fc337c27e52dba646e0158fb263c9d6a484f7415b4158696aeb24d1239c",
+            "quote": "Tratamientos de psicoterapia breve o terapia focal: consulta/sesión",
+            "start": 23298,
+            "end": 23365
+          },
+          {
+            "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+            "quote": "6 meses: TAC coronario, resonancia magnética",
+            "start": 3569,
+            "end": 3613
+          }
+        ],
+        "notes": "Carencia 6 meses (~180 days)."
+      },
+      {
+        "value": {
+          "name": "Garantía bucodental",
+          "category": "optional"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+            "quote": "Garantía  bucodental,  con  determinados  actos  a  cargo  del",
+            "start": 2167,
+            "end": 2229
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "exclusions": [
+      {
+        "value": {
+          "description": "Enfermedades y accidentes previos a la contratación"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+            "quote": "Los  derivados  de  enfermedades  y  accidentes  previos  a  la",
+            "start": 1249,
+            "end": 1312
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Partos y técnicas de recuperación postparto"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+            "quote": "Partos y técnicas de recuperación postparto.",
+            "start": 2716,
+            "end": 2760
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Cirugía refractiva, presbicia, gafas, lentillas y aparatos auditivos"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+            "quote": "Cirugía refractiva, de la presbicia, gafas, lentillas y aparatos",
+            "start": 2549,
+            "end": 2613
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Asistencia por médicos o centros no concertados (sin reembolso)"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "79d07fc337c27e52dba646e0158fb263c9d6a484f7415b4158696aeb24d1239c",
+            "quote": "En ningún caso la Aseguradora hará reembolsos de cantidades al Asegurado",
+            "start": 2229,
+            "end": 2301
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Interrupción voluntaria del embarazo"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+            "quote": "La interrupción voluntaria del embarazo.",
+            "start": 3136,
+            "end": 3176
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "value": {
+          "coverage_name": "Preparación al parto e intervenciones quirúrgicas ambulantes",
+          "limit_type": "carencia",
+          "limit_value": "8 meses"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+            "quote": "8 meses: preparación al parto e intervenciones quirúrgicas en régimen ambulante.",
+            "start": 3827,
+            "end": 3907
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "coverage_name": "Esterilidad y reproducción asistida",
+          "limit_type": "carencia",
+          "limit_value": "48 meses"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+            "quote": "48 meses: estudio de esterilidad y los tratamientos mediante técnicas de reproducción asistida.",
+            "start": 3911,
+            "end": 4006
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "coverage_name": "Rehabilitación del suelo pélvico",
+          "limit_type": "sesiones",
+          "limit_value": "8 sesiones por asegurado y año"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+            "quote": "Tratamientos para rehabilitación del suelo\npélvico, máximo 8 sesiones por asegurado y año",
+            "start": 4268,
+            "end": 4357
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "coverage_name": "Daño Cerebral Adquirido (neurorrehabilitación)",
+          "limit_type": "duración",
+          "limit_value": "Una sola vez por asegurado y máximo 90 días"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "4cb7a0c4551dd3c6f768e62924024355746d81be33fd05b30f73ed7cc077b066",
+            "quote": "una sola vez por asegurado durante la vigencia de la póliza y un máximo de 90 días",
+            "start": 4184,
+            "end": 4266
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "coverage_name": "Reproducción asistida - técnica ICSI",
+          "limit_type": "franquicia",
+          "limit_value": "360 euros"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "79d07fc337c27e52dba646e0158fb263c9d6a484f7415b4158696aeb24d1239c",
+            "quote": "Aplicación de técnicas ICSY o micro inyección espermática.",
+            "start": 23590,
+            "end": 23648
+          },
+          {
+            "doc_sha256": "79d07fc337c27e52dba646e0158fb263c9d6a484f7415b4158696aeb24d1239c",
+            "quote": "360 euros.",
+            "start": 23692,
+            "end": 23702
+          }
+        ],
+        "notes": "Source spells 'ICSY'."
+      }
+    ]
+  },
+  "must_not_include": {
+    "coverages": [
+      "Hospitalización / hospitalización quirúrgica: product is extrahospitalaria only (the nota refers to the shared CG's hospital chapter)",
+      "Reembolso de gastos (no reimbursement in any case)",
+      "Partos (excluded; only 'preparación al parto' is covered)"
+    ]
+  },
+  "difficulty": "medium",
+  "tags": [
+    "salud",
+    "extrahospitalaria_only",
+    "ipid_vs_nota_contradiction",
+    "waiting_periods_months",
+    "copago",
+    "franquicia_eur"
+  ],
+  "annotator": "insurance-data-ops-bot (pending human review by Ignacio)",
+  "annotated_at": "2026-12-02"
+}

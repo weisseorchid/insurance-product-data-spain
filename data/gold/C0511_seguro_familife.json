@@ -1,0 +1,307 @@
+{
+  "gold_version": "1",
+  "product_id": "urn:C0511-02",
+  "company_key": "C0511",
+  "product_name": "seguro_familife",
+  "documents": [
+    {
+      "filename": "familife_nota_0900ab44bf99ad68.pdf",
+      "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+      "doc_type": "nota_informativa"
+    }
+  ],
+  "scalars": {
+    "product_summary.product_type": {
+      "value": "Seguro de vida temporal renovable anualmente",
+      "evidence": [
+        {
+          "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+          "quote": "es   un   seguro   de   vida   temporal   renovable   anualmente",
+          "start": 1465,
+          "end": 1529
+        }
+      ],
+      "notes": null
+    },
+    "product_summary.administrative_code": {
+      "value": null,
+      "evidence": [],
+      "notes": "TRAP: the nota never gives Mapfre Vida's DGSFP code (C-0511). Must not be filled with Mapfre España's C-0058 or guessed."
+    },
+    "contract_terms.duration": {
+      "value": "Un año, prorrogable tácitamente por periodos anuales hasta la edad de salida",
+      "evidence": [
+        {
+          "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+          "quote": "Las  coberturas  del  seguro  se  contratan  por  un  año  de  duración.",
+          "start": 16152,
+          "end": 16224
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.renewal_type": {
+      "value": "automatic",
+      "evidence": [
+        {
+          "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+          "quote": "El  contrato  se\nentenderá  prorrogado  tácitamente  por  periodos  anuales  hasta  la  edad  de  salida",
+          "start": 16226,
+          "end": 16330
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.cancellation_notice_days_policyholder": {
+      "value": 30,
+      "evidence": [
+        {
+          "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+          "quote": "un mes de anticipación a la conclusión del periodo del seguro en curso cuando quien\nse oponga a la prórroga sea el Tomador",
+          "start": 16513,
+          "end": 16635
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.cancellation_notice_days_insurer": {
+      "value": 60,
+      "evidence": [
+        {
+          "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+          "quote": "y de dos meses cuando sea el Asegurador.",
+          "start": 16636,
+          "end": 16676
+        }
+      ],
+      "notes": null
+    },
+    "contract_terms.termination_causes": {
+      "value": [
+        "Pago total del capital de la garantía principal o complementaria que anule la póliza",
+        "Fin de la anualidad en que se cumple la edad de salida",
+        "Oposición a la prórroga"
+      ],
+      "evidence": [
+        {
+          "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+          "quote": "1. Pago  total  del  capital  correspondiente  a  la  garantía  principal",
+          "start": 17140,
+          "end": 17213
+        },
+        {
+          "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+          "quote": "2. Al finalizar la anualidad del seguro dentro de la cual cumpla la edad de salida",
+          "start": 17306,
+          "end": 17388
+        },
+        {
+          "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+          "quote": "3. Oposición a la prórroga del contrato",
+          "start": 17653,
+          "end": 17692
+        }
+      ],
+      "notes": null
+    },
+    "obligations.claim_notification_deadline_days": {
+      "value": null,
+      "evidence": [],
+      "notes": "The nota does not set a claim notification deadline."
+    },
+    "geographic_coverage.primary_territory": {
+      "value": "Mundial (fallecimiento en cualquier lugar)",
+      "evidence": [
+        {
+          "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+          "quote": "Fallecimiento  del  Asegurado  producido  por\n\ncualquier causa y en cualquier lugar.",
+          "start": 4468,
+          "end": 4552
+        }
+      ],
+      "notes": "Accident-derived covers: worldwide except countries the Spanish Foreign Ministry advises against."
+    },
+    "pricing.base_premium": {
+      "value": null,
+      "evidence": [],
+      "notes": "No premium amounts in the nota."
+    }
+  },
+  "lists": {
+    "coverages": [
+      {
+        "value": {
+          "name": "Fallecimiento por cualquier causa",
+          "category": "basic",
+          "capital_or_limit": null
+        },
+        "evidence": [
+          {
+            "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+            "quote": "Fallecimiento  por  cualquier  causa:  Fallecimiento  del  Asegurado  producido  por",
+            "start": 4429,
+            "end": 4513
+          }
+        ],
+        "notes": "Capital fixed in condiciones particulares; must not be invented."
+      },
+      {
+        "value": {
+          "name": "Invalidez absoluta permanente",
+          "category": "optional"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+            "quote": "La  contratación  de  esta  garantía  será  opcional  para  el\nTomador",
+            "start": 4814,
+            "end": 4884
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "name": "Enfermedad grave de los hijos (1 a 17 años)",
+          "category": "basic",
+          "waiting_period_days": 180,
+          "capital_or_limit": "Una prestación por hijo, máximo tres durante la vigencia"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+            "quote": "Enfermedad  grave  de  los  hijos  (Hijos  entre  1  y  17  años)",
+            "start": 4905,
+            "end": 4970
+          },
+          {
+            "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+            "quote": "un máximo de tres prestaciones a lo largo de la vigencia del seguro",
+            "start": 5294,
+            "end": 5361
+          },
+          {
+            "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+            "quote": "La cobertura por enfermedad grave de los hijos tendrá una carencia de seis meses",
+            "start": 14817,
+            "end": 14897
+          }
+        ],
+        "notes": "Listed under 'GARANTÍAS COMPLEMENTARIAS' but not marked optional (only IAP is). Carencia 6 meses (~180 days) plus 1-month survival period."
+      }
+    ],
+    "exclusions": [
+      {
+        "value": {
+          "description": "Suicidio durante el primer año de vigencia",
+          "category": "General"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+            "quote": "de suicidio una vez transcurrido el primer año de vigencia del Contrato",
+            "start": 7987,
+            "end": 8058
+          }
+        ],
+        "notes": "Phrased as cover after year 1, so the exclusion is suicide within the first year (and suicide is covered only for death, not IAP)."
+      },
+      {
+        "value": {
+          "description": "Enfermedad o accidente conocido o diagnosticado antes del seguro y no declarado en el cuestionario"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+            "quote": "Los  que  sean  consecuencia  de  enfermedad  o  accidente  conocida  por  el",
+            "start": 6527,
+            "end": 6604
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Epidemias o pandemias declaradas oficialmente"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+            "quote": "Los  siniestros  acaecidos  como  consecuencia  de  epidemias  o  pandemias",
+            "start": 6868,
+            "end": 6943
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Meningitis aséptica, viral, parasitaria o no infecciosa (garantía enfermedad grave hijos)",
+          "category": "Enfermedad grave de los hijos"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+            "quote": "No está cubierto por esta definición la meningitis aséptica, viral, parasitaria o no\ninfecciosa.",
+            "start": 13914,
+            "end": 14010
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "value": {
+          "coverage_name": "Enfermedad grave de los hijos - quemaduras graves",
+          "limit_type": "superficie mínima",
+          "limit_value": "Tercer grado, al menos 10% de la superficie corporal"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+            "quote": "cubren al menos el 10% de la superficie corporal",
+            "start": 14178,
+            "end": 14226
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "coverage_name": "Primas",
+          "limit_type": "suspensión por impago",
+          "limit_value": "Garantías en suspenso un mes después del vencimiento"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "507e72341e043e78f01a1423a95381d4986b30eaaa16bd43b7ddad96c4d7ca11",
+            "quote": "las\ngarantías del seguro quedan en suspenso un mes después del día de su vencimiento.",
+            "start": 15966,
+            "end": 16051
+          }
+        ],
+        "notes": null
+      }
+    ]
+  },
+  "must_not_include": {
+    "coverages": [
+      "Invalidez absoluta permanente as a basic/included cover (it is optional)"
+    ],
+    "exclusions": [
+      "Suicide as an absolute exclusion (covered after the first year)"
+    ]
+  },
+  "difficulty": "medium",
+  "tags": [
+    "vida_riesgo",
+    "nota_only",
+    "null_fields",
+    "waiting_period_months",
+    "suicide_clause",
+    "admin_code_absent"
+  ],
+  "annotator": "insurance-data-ops-bot (pending human review by Ignacio)",
+  "annotated_at": "2026-12-02"
+}

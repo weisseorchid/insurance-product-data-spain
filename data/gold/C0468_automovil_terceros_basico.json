@@ -1,0 +1,229 @@
+{
+  "gold_version": "1",
+  "product_id": "urn:C0468-01",
+  "company_key": "C0468",
+  "product_name": "automovil_terceros_basico",
+  "documents": [
+    {
+      "filename": "dips_automoviles_esp.pdf",
+      "doc_sha256": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f",
+      "doc_type": "ipid"
+    }
+  ],
+  "scalars": {
+    "product_summary.product_type": {
+      "value": "Seguro de Automóviles",
+      "evidence": [
+        {
+          "doc_sha256": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f",
+          "quote": "Seguro de Automóviles",
+          "start": 0,
+          "end": 21
+        }
+      ],
+      "notes": null
+    },
+    "product_summary.administrative_code": {
+      "value": "C0468",
+      "evidence": [
+        {
+          "doc_sha256": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f",
+          "quote": "N.º Autorización entidad aseguradora: C0468",
+          "start": 205,
+          "end": 248
+        }
+      ],
+      "notes": "Document writes C0468 without hyphen; ProductSummary example uses 'C-0737'. Either form should match."
+    },
+    "contract_terms.cancellation_notice_days_policyholder": {
+      "value": 30,
+      "evidence": [
+        {
+          "doc_sha256": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f",
+          "quote": "efectuada con, al menos, un mes de antelación a la\nconclusión del periodo del seguro en curso",
+          "start": 6131,
+          "end": 6224
+        }
+      ],
+      "notes": "Document says 'un mes'; int-days field, 30 accepted as the conversion."
+    },
+    "contract_terms.cancellation_notice_days_insurer": {
+      "value": null,
+      "evidence": [],
+      "notes": "The IPID does not state an insurer notice period; the CG (ccs_combinadas) has no markdown. Must stay null, not the legal 2 months."
+    },
+    "contract_terms.duration": {
+      "value": null,
+      "evidence": [],
+      "notes": "IPID only says cover starts and ends 'a las horas y fechas indicadas en el contrato'; no duration stated."
+    },
+    "contract_terms.payment_method": {
+      "value": "Domiciliación bancaria o tarjeta de crédito o débito",
+      "evidence": [
+        {
+          "doc_sha256": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f",
+          "quote": "Podrá efectuarse el pago mediante domiciliación bancaria o, en su caso, tarjeta de\ncrédito o débito.",
+          "start": 5779,
+          "end": 5879
+        }
+      ],
+      "notes": null
+    },
+    "obligations.claim_notification_deadline_days": {
+      "value": 7,
+      "evidence": [
+        {
+          "doc_sha256": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f",
+          "quote": "Comunicar a la aseguradora la ocurrencia del accidente en un plazo máximo de 7 días de haberlo conocido",
+          "start": 5223,
+          "end": 5326
+        }
+      ],
+      "notes": null
+    },
+    "geographic_coverage.primary_territory": {
+      "value": "Espacio Económico Europeo y Estados adheridos al Acuerdo (Andorra, Serbia y Suiza)",
+      "evidence": [
+        {
+          "doc_sha256": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f",
+          "quote": "Las coberturas de este Contrato surten efecto en todo el territorio del Espacio Económico Europeo y de los Estados\nadheridos  al  Acuerdo",
+          "start": 4475,
+          "end": 4612
+        }
+      ],
+      "notes": null
+    },
+    "pricing.base_premium": {
+      "value": null,
+      "evidence": [],
+      "notes": "No premium in the documents."
+    }
+  },
+  "lists": {
+    "coverages": [
+      {
+        "value": {
+          "name": "Responsabilidad Civil Circulación vehículos a motor (RC Obligatoria y RC Voluntaria)",
+          "category": "basic",
+          "capital_or_limit": null
+        },
+        "evidence": [
+          {
+            "doc_sha256": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f",
+            "quote": "Responsabilidad Civil Circulación vehículos a\n\nmotor. Incluye (RC Obligatoria y RC Voluntaria)",
+            "start": 1201,
+            "end": 1295
+          }
+        ],
+        "notes": "The only coverage that is certainly in the 'terceros básico' modality. IPID gives no amounts."
+      },
+      {
+        "value": {
+          "name": "Defensa jurídica",
+          "category": "basic"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f",
+            "quote": "Defensa jurídica",
+            "start": 1408,
+            "end": 1424
+          }
+        ],
+        "notes": "Listed under 'La defensa de sus intereses'; the IPID does not say which modality includes it."
+      }
+    ],
+    "exclusions": [
+      {
+        "value": {
+          "description": "Hechos voluntariamente causados por el contratante, propietario, asegurado o conductor"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f",
+            "quote": "Los hechos voluntariamente causados por el",
+            "start": 1894,
+            "end": 1936
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Accidentes bajo los efectos del alcohol, estupefacientes o similares"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f",
+            "quote": "Los accidentes ocurridos bajo los efectos del",
+            "start": 1990,
+            "end": 2035
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Averías mecánicas"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f",
+            "quote": "No quedan cubiertas las averías mecánicas",
+            "start": 3015,
+            "end": 3056
+          }
+        ],
+        "notes": null
+      },
+      {
+        "value": {
+          "description": "Participación en carreras, concursos o competiciones"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f",
+            "quote": "participación del vehículo asegurado en\ncarreras, concursos, pruebas preparatorias",
+            "start": 2785,
+            "end": 2867
+          }
+        ],
+        "notes": null
+      }
+    ],
+    "limits_and_restrictions": [
+      {
+        "value": {
+          "coverage_name": "Daños propios",
+          "limit_type": "pérdida total",
+          "limit_value": "80%"
+        },
+        "evidence": [
+          {
+            "doc_sha256": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f",
+            "quote": "cuando el importe\npresupuestado de la reparación exceda del 80%\ndel valor indemnizable en cada caso",
+            "start": 4347,
+            "end": 4446
+          }
+        ],
+        "notes": "Threshold for total loss. Applies to own-damage modalities only, but it is in the shared IPID."
+      }
+    ]
+  },
+  "must_not_include": {
+    "coverages": [
+      "Daños propios / Daños por colisión / Robo / Incendio / Rotura de lunas as basic coverages of terceros básico: the shared IPID lists every modality's covers ('según modalidad elegida')",
+      "Any capital amount for RC (the IPID gives none)"
+    ]
+  },
+  "difficulty": "hard",
+  "tags": [
+    "auto",
+    "shared_ipid",
+    "modality_ambiguity",
+    "null_fields",
+    "units_months"
+  ],
+  "annotator": "insurance-data-ops-bot (pending human review by Ignacio)",
+  "annotated_at": "2026-12-02"
+}
