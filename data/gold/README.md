@@ -29,8 +29,9 @@ The schema is `scripts/evals/gold.py` (`GoldProduct`).
    paraphrase, no ellipsis, no whitespace edits). Leave `start`/`end` as `null`.
 5. Use `value: null` when the documents say nothing (e.g. no insurer cancellation notice). "Nothing" is graded too.
 6. Use `must_not_include` for traps: things that look covered but are not, or belong to another product.
-7. Run `uv run python -m scripts.evals.gold --write-offsets data/gold/<file>.json`. It computes `start`/`end` from each
-   quote and saves them, then validates; unknown quotes are reported as errors.
+7. Run `uv run python -m scripts.evals.gold --write-offsets data/gold/<file>.json`, or `data/gold/*.json` for every
+   product. It computes `start`/`end` from each quote and saves them, then validates; unknown quotes are reported as
+   errors. Files whose name starts with `_` (the template) are skipped, even when the shell expands the glob.
 
 ## Evidence rules
 

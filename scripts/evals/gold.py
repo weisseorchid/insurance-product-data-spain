@@ -12,8 +12,9 @@ Evidence rules (the annotator or the LLM only copies the quote; code computes th
 * If the markdown was regenerated (different hash), the quote is searched in the new text and the offsets are
   recomputed ("re-anchored"). A quote that cannot be found is a validation error.
 
-Run ``uv run python -m scripts.evals.gold [--write-offsets] data/gold/*.json`` to validate files (and fill in offsets). This is a first stub: it checks the
-schema and the evidence, not yet comparison against extractions.
+Run ``uv run python -m scripts.evals.gold [--write-offsets] data/gold/*.json`` to validate files (and fill in offsets).
+Files whose name starts with ``_`` (the template) are skipped, even when the shell expands the glob. This is a first
+stub: it checks the schema and the evidence, not yet comparison against extractions.
 """
 
 from __future__ import annotations
@@ -209,13 +210,26 @@ def validate_gold_file(path: Path, markdown_dir: Path = MARKDOWN_DIR) -> list[st
     return problems
 
 
+def collect_gold_files(paths: list[Path] | None = None, *, gold_dir: Path = GOLD_DIR) -> tuple[list[Path], list[Path]]:
+    """Resolve gold JSON paths, skipping underscore-prefixed templates.
+
+    When ``paths`` is empty, use ``gold_dir/*.json``. Returns ``(to_check, skipped)``.
+    """
+    selected = list(paths) if paths else sorted(gold_dir.glob("*.json"))
+    files = [path for path in selected if not path.name.startswith("_")]
+    skipped = [path for path in selected if path.name.startswith("_")]
+    return files, skipped
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Validate golden dataset files (schema and evidence anchors).")
     parser.add_argument("files", nargs="*", type=Path, help="Gold JSON files (default: data/gold/*.json)")
     parser.add_argument("--write-offsets", action="store_true", help="Compute start/end from each quote and save")
     args = parser.parse_args(argv)
 
-    files = args.files or sorted(p for p in GOLD_DIR.glob("*.json") if not p.name.startswith("_"))
+    files, skipped = collect_gold_files(args.files)
+    for path in skipped:
+        print(f"skipping {path.name} (underscore-prefixed files are templates)")
     if args.write_offsets:
         for path in files:
             print(f"{path.name}: {write_offsets(path)} offset(s) written")

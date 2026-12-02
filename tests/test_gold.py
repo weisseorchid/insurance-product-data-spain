@@ -11,6 +11,8 @@ from scripts.evals.gold import (
     GoldProduct,
     GoldValue,
     anchor_quote,
+    collect_gold_files,
+    main,
     markdown_sha256,
     validate_gold_file,
     write_offsets,
@@ -146,3 +148,41 @@ def test_validator_reports_problems(gold_dir):
     assert any(
         "does not hash" in p for p in validate_gold_file(write(gold_dir, gold_dict(), "t.json"), gold_dir / "markdown")
     )
+
+
+REPO_GOLD_DIR = Path(__file__).parent.parent / "data" / "gold"
+TEMPLATE = REPO_GOLD_DIR / "_template.json"
+
+
+def test_collect_gold_files_skips_underscore_prefixed_names(tmp_path):
+    (tmp_path / "C0001_hogar.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "_template.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "_notes.json").write_text("{}", encoding="utf-8")
+
+    files, skipped = collect_gold_files([], gold_dir=tmp_path)
+    assert [path.name for path in files] == ["C0001_hogar.json"]
+    assert {path.name for path in skipped} == {"_template.json", "_notes.json"}
+
+    only_template = tmp_path / "_template.json"
+    files, skipped = collect_gold_files([only_template])
+    assert files == []
+    assert skipped == [only_template]
+
+
+def test_main_skips_template_when_glob_includes_it(capsys):
+    paths = sorted(str(path) for path in REPO_GOLD_DIR.glob("*.json"))
+    assert str(TEMPLATE) in paths
+    assert main(paths) == 0
+    captured = capsys.readouterr()
+    assert "skipping _template.json" in captured.out
+    assert "ERROR" not in captured.err
+
+
+def test_main_skips_when_only_the_template_is_passed(capsys):
+    before = TEMPLATE.read_text(encoding="utf-8")
+    assert main(["--write-offsets", str(TEMPLATE)]) == 0
+    assert TEMPLATE.read_text(encoding="utf-8") == before
+    captured = capsys.readouterr()
+    assert "skipping _template.json" in captured.out
+    assert "0 gold file(s) checked, 0 problem(s)" in captured.out
+    assert "offset(s) written" not in captured.out
