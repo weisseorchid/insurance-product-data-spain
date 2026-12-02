@@ -1,0 +1,34 @@
+# release-please reads Conventional Commit messages to pick the next version
+# and write the changelog. Squash merges use the PR title as the commit message,
+# so the title has to follow the format.
+name: pr-title
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  semantic-title:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: amannn/action-semantic-pull-request@v6.1.4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            perf
+            revert
+            data
+            deps
+            docs
+            build
+            ci
+            chore
+            refactor
+            style
+            test

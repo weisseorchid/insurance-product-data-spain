@@ -1,3 +1,5 @@
 """Version information for the insurance-data-spain package."""
 
+# x-release-please-start-version
 __version__ = "0.1.0"
+# x-release-please-end

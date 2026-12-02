@@ -321,52 +321,76 @@ A spelling missing from that table lands in the `null` bucket and fails
 add the alias there. A test also checks every province in `data/*.jsonl`.
 
 The `package.yml` workflow generates and checks the npm package but does not
-publish it. Publishing happens only from `.github/workflows/release.yml` when
-a `v*` tag is pushed and the GitHub environment reviewers approve.
+publish it. Publishing happens only from `.github/workflows/release.yml`, when
+a release-please release is created (or a `v*` tag is pushed) and the GitHub
+environment reviewers approve.
 
 ## Release Process
 
-The SemVer policy and the steps for bumping the version are in
-[CONTRIBUTING.md](../CONTRIBUTING.md#versioning).
+The SemVer policy, the commit conventions and the day-to-day flow are in
+[CONTRIBUTING.md](../CONTRIBUTING.md#versioning). This section covers how the
+workflow is built and the one-time setup.
 
 The single version source is `insurance_product_data_sp/__version__.py`. Hatch
 and the npm generator both read it. `npm/package.json` must be in lockstep in
-the same commit (the generator can rewrite it, but a release should not rely
-on that). The git tag must be exactly `v` plus that version, for example
-`v0.1.0`.
+the same commit. [release-please](https://github.com/googleapis/release-please)
+(`release-please-config.json`, `.release-please-manifest.json`) bumps both
+files and `CHANGELOG.md` in a release PR. The git tag is exactly `v` plus that
+version, for example `v0.2.0`.
 
-`.github/workflows/release.yml` runs on a push of a `v*` tag, and also as a
-dry run via `workflow_dispatch` (default; dry-run builds and verifies but
-never publishes). On a tag it:
+`.github/workflows/release.yml` runs on every push to `main`, on a push of a
+`v*` tag, and as a dry run via `workflow_dispatch` (builds and verifies, never
+publishes). Its jobs:
 
-1. Checks that the tag is `v` plus the version in `__version__.py`, and that
-   `npm/package.json` has the same version (`scripts/ci/check_release_version.py`).
-2. Builds the database (`scripts.build_db`), runs `pytest -m 'not live'`,
-   builds the sdist and wheel, and runs `scripts/ci/check_package.py`.
-3. Builds the npm package (`scripts.build_db` then `scripts.build_npm`), runs
-   `scripts/ci/check_npm_package.py`, typechecks the TypeScript consumer, and
-   runs `npm pack --dry-run`.
-4. Publishes the wheel and sdist to PyPI from the `pypi` environment, using
-   OIDC (`pypa/gh-action-pypi-publish`, no stored token). A version that
-   already exists on PyPI is skipped.
-5. Publishes `@winzu/insurance-product-data-spain` from `npm/` in the `npm`
-   environment, using OIDC (`npm publish --access public --provenance`, Node
-   >= 22.14 and npm >= 11.5.1, no stored token). A version that already
-   exists on the npm registry is skipped, so `0.1.0` (already published by
-   hand) will not be uploaded again.
+1. `release-please` (push to `main` only) opens or updates the release PR. When
+   a release PR has just been merged, it creates the tag and the GitHub release.
+2. `plan` decides whether this run builds and publishes: only when a release was
+   just created, or a `v*` tag was pushed. A normal push to `main` stops here.
+3. `verify-version` checks that the tag is `v` plus the version in
+   `__version__.py`, and that `npm/package.json` has the same version
+   (`scripts/ci/check_release_version.py`).
+4. `build-python` builds the database (`scripts.build_db`), runs
+   `pytest -m 'not live'`, builds the sdist and wheel, and runs
+   `scripts/ci/check_package.py`.
+5. `build-npm` builds the npm package (`scripts.build_db` then
+   `scripts.build_npm`), runs `scripts/ci/check_npm_package.py`, typechecks the
+   TypeScript consumer, and runs `npm pack --dry-run`.
+6. `publish-pypi` publishes the wheel and sdist to PyPI from the `pypi`
+   environment, using OIDC (`pypa/gh-action-pypi-publish`, no stored token). A
+   version that already exists on PyPI is skipped.
+7. `publish-npm` publishes `@winzu/insurance-product-data-spain` from `npm/` in
+   the `npm` environment, using OIDC (`npm publish --access public
+   --provenance`, Node >= 22.14 and npm >= 11.5.1, no stored token). A version
+   that already exists on the npm registry is skipped, so `0.1.0` (already
+   published by hand) will not be uploaded again.
+
+Why the publish jobs live in `release.yml` and not in a separate reusable
+workflow: a tag created by release-please with the default `GITHUB_TOKEN` does
+not trigger a `push: tags` run (GitHub does not start workflows for events
+caused by `GITHUB_TOKEN`), so the publish has to be chained from the same run.
+Calling a separate reusable workflow for the publish step would change the
+workflow identity that PyPI and npm see in the OIDC token, and
+[PyPI does not support reusable workflows as trusted publishers](https://docs.pypi.org/trusted-publishers/troubleshooting/#reusable-workflows-on-github).
+With everything in `release.yml`, both registries keep matching on the filename
+`release.yml`.
 
 Do not run `uv publish` or `npm publish` with a long-lived token, and do not
-commit registry secrets. Creating the tag is what triggers a real publish;
-this repository does not create tags from CI.
+commit registry secrets.
 
 ### One-time setup
 
 These steps are manual and only need doing once, before the first workflow
 publish to each registry.
 
+**Repository settings.** In *Settings* → *Actions* → *General* → *Workflow
+permissions*, tick *Allow GitHub Actions to create and approve pull requests*.
+Without it the `release-please` job fails when it tries to open the release PR.
+If the `pypi` or `npm` environment limits deployment branches or tags, allow
+`main` as well as `v*` tags, because releases publish from the run on `main`.
+
 **GitHub environments.** In the repository settings, create two environments
 named `pypi` and `npm`. Giving each a required reviewer is recommended, so a
-tag push still waits for approval before the publish jobs run. Optional
+release still waits for approval before the publish jobs run. Optional
 environment URLs:
 
 - `pypi`: `https://pypi.org/project/insurance-product-data-sp/`
@@ -390,8 +414,8 @@ staged publish.
 so this is a *pending* publisher (it does not reserve the project name until
 the first successful upload). The current distribution name is
 `insurance-product-data-sp`; that name is still undecided, so do not
-register a different name, and do not push a `v*` tag that would publish to
-PyPI, until the name is settled. When you are ready, on
+register a different name, and do not merge the first release PR (or push a
+`v*` tag), which would publish to PyPI, until the name is settled. When you are ready, on
 [your PyPI publishing page](https://pypi.org/manage/account/publishing/)
 add a pending GitHub publisher with:
 
@@ -408,18 +432,15 @@ name you then use.
 
 ### Cutting a release
 
-1. Land the version bump in `insurance_product_data_sp/__version__.py` and
-   the matching `npm/package.json` on `main`.
-2. Confirm CI on that commit is green.
-3. Once the one-time setup above is in place, push a tag: `git tag v0.2.0`
-   then `git push origin v0.2.0` (use the real version). Do this only with
-   an explicit OK to publish.
-4. Approve the `pypi` and `npm` environment deployments if required
-   reviewers are configured.
+See [CONTRIBUTING.md](../CONTRIBUTING.md#how-a-release-happens): merge the
+release PR that release-please keeps open, and approve the `pypi` and `npm`
+environment deployments if required reviewers are configured. Do this only with
+an explicit OK to publish, and only after the PyPI name is settled, because the
+first release will upload to PyPI.
 
 `workflow_dispatch` on `release.yml` is a dry run: it verifies and builds,
-but it does not publish even if *dry-run* is turned off. Only a `v*` tag
-push publishes.
+but it does not publish even if *dry-run* is turned off. Only a created release
+or a `v*` tag push publishes.
 
 ### Local npm publish (emergency only)
 

@@ -1,54 +1,140 @@
-# Publish the Python package to PyPI and the data package to npm.
-# Only a push of a v* tag publishes. workflow_dispatch is a dry run.
+# Release automation for PyPI and npm.
+#
+# release-please keeps a release PR open on main. Merging that PR creates the
+# vX.Y.Z tag and GitHub release, and the publish jobs below then run in this
+# same workflow run. A manually pushed v* tag still publishes the same way.
+# workflow_dispatch is a dry run that never publishes.
+#
+# Everything lives in this one file on purpose: npm and PyPI trusted publishers
+# are registered against the workflow filename `release.yml`, and PyPI does not
+# support reusable workflows as the trusted publisher. A tag created by
+# GITHUB_TOKEN does not trigger a tag-push run, so publishing is chained from
+# the release-please job instead of waiting for one.
+#
 # Do not store registry tokens; both publishes use OIDC trusted publishing.
 name: release
 
 on:
   push:
+    branches:
+      - main
     tags:
       - "v*"
   workflow_dispatch:
     inputs:
       dry-run:
-        description: "Build and verify, but do not publish (publishing only happens on a v* tag push)"
+        description: "Build and verify, but do not publish (publishing only happens for a release or a v* tag push)"
         type: boolean
         default: true
 
 permissions:
   contents: read
 
-# Never cancel a tag publish that is already in flight.
+# Never cancel a publish that is already in flight.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  # Opens or updates the release PR. When a release PR has just been merged it
+  # creates the tag and the GitHub release (this is the only job that writes).
+  release-please:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - id: release
+        uses: googleapis/release-please-action@v5.0.0
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  # Decides what this run does: nothing (a normal push to main), a dry run
+  # (workflow_dispatch), or a real publish (a release was just created, or a
+  # v* tag was pushed).
+  plan:
+    needs: release-please
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.plan.outputs.run }}
+      publish: ${{ steps.plan.outputs.publish }}
+      tag: ${{ steps.plan.outputs.tag }}
+    steps:
+      - id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          RELEASE_PLEASE_RESULT: ${{ needs.release-please.result }}
+          RELEASE_CREATED: ${{ needs.release-please.outputs.release_created }}
+          RELEASE_TAG: ${{ needs.release-please.outputs.tag_name }}
+        run: |
+          set -euo pipefail
+          run=false
+          publish=false
+          tag=""
+          if [[ "${RELEASE_PLEASE_RESULT}" == "failure" ]]; then
+            echo "release-please failed" >&2
+            exit 1
+          fi
+          if [[ "${EVENT_NAME}" == "push" && "${REF_TYPE}" == "tag" ]]; then
+            run=true
+            publish=true
+            tag="${REF_NAME}"
+            echo "Tag push ${tag}: will publish if the build jobs succeed and the environment reviewers approve."
+          elif [[ "${EVENT_NAME}" == "push" && "${RELEASE_CREATED}" == "true" ]]; then
+            run=true
+            publish=true
+            tag="${RELEASE_TAG}"
+            echo "release-please created ${tag}: will publish if the build jobs succeed and the environment reviewers approve."
+          elif [[ "${EVENT_NAME}" == "workflow_dispatch" ]]; then
+            run=true
+            echo "Dry run: builds will run, but nothing will be published."
+          else
+            echo "No release was created by this push; nothing to build or publish."
+          fi
+          {
+            echo "run=${run}"
+            echo "publish=${publish}"
+            echo "tag=${tag}"
+          } >> "$GITHUB_OUTPUT"
+
   verify-version:
+    needs: plan
+    if: needs.plan.outputs.run == 'true'
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.verify.outputs.version }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.plan.outputs.tag && format('refs/tags/{0}', needs.plan.outputs.tag) || '' }}
 
       - name: Verify tag and package versions
         id: verify
+        env:
+          RELEASE_TAG: ${{ needs.plan.outputs.tag }}
         run: |
           args=()
-          if [[ "${{ github.ref_type }}" == "tag" ]]; then
-            args+=(--tag "${{ github.ref_name }}")
+          if [[ -n "${RELEASE_TAG}" ]]; then
+            args+=(--tag "${RELEASE_TAG}")
           fi
           python3 scripts/ci/check_release_version.py "${args[@]}" >> "$GITHUB_OUTPUT"
-          if [[ "${{ github.event_name }}" == "push" && "${{ github.ref_type }}" == "tag" ]]; then
-            echo "This tag push will publish if the build jobs succeed and the environment reviewers approve."
-          else
-            echo "Dry run: builds will run, but nothing will be published. Publishing only happens on a v* tag push."
-          fi
 
   build-python:
-    needs: verify-version
+    needs: [plan, verify-version]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.plan.outputs.tag && format('refs/tags/{0}', needs.plan.outputs.tag) || '' }}
 
       - name: Install uv and set the python version
         uses: ./.github/actions/setup-python-uv
@@ -75,10 +161,12 @@ jobs:
           path: dist/
 
   build-npm:
-    needs: verify-version
+    needs: [plan, verify-version]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.plan.outputs.tag && format('refs/tags/{0}', needs.plan.outputs.tag) || '' }}
 
       - name: Install uv and set the python version
         uses: ./.github/actions/setup-python-uv
@@ -120,9 +208,10 @@ jobs:
 
   publish-pypi:
     needs:
+      - plan
       - verify-version
       - build-python
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: needs.plan.outputs.publish == 'true'
     runs-on: ubuntu-latest
     environment:
       name: pypi
@@ -144,9 +233,10 @@ jobs:
 
   publish-npm:
     needs:
+      - plan
       - verify-version
       - build-npm
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: needs.plan.outputs.publish == 'true'
     runs-on: ubuntu-latest
     environment:
       name: npm
