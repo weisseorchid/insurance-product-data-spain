@@ -107,8 +107,8 @@ from the same Pydantic models so a frontend can render companies, branches and
 product analyses without a backend. Versions stay in lockstep with this Python
 package. It is published on npm; new versions are released by merging the
 release PR that release-please keeps open. See
-[CONTRIBUTING.md](CONTRIBUTING.md#versioning) for the versioning policy and [docs/BUILDING.md](docs/BUILDING.md#release-process) for the
-release workflow.
+[CONTRIBUTING.md](CONTRIBUTING.md#versioning) for the versioning policy and
+[docs/BUILDING.md](docs/BUILDING.md#release-process) for the release workflow.
 
 ```ts
 import companies from "@winzu/insurance-product-data-spain/companies.slim.json";

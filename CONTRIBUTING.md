@@ -206,5 +206,6 @@ documented in [docs/BUILDING.md](docs/BUILDING.md#release-process).
   `https://cdn.jsdelivr.net/npm/@winzu/insurance-product-data-spain@0.2.0/dist/products/by-company/C0058.json`
 
 If a version already exists on a registry, the publish job for that registry
-skips the upload. A published version cannot be overwritten; if you unpublish,
-that number stays reserved. Ship a fix as a new version.
+skips the upload. Never move or reuse a tag for a version that has already
+been published. A published version cannot be overwritten; if you unpublish,
+that number stays reserved. Ship a fix as a new version, with a new tag.
