@@ -106,7 +106,9 @@ A separate data package, `@winzu/insurance-product-data-spain`, is generated
 from the same Pydantic models so a frontend can render companies, branches and
 product analyses without a backend. Versions stay in lockstep with this Python
 package. It is published on npm; new versions are cut from a matching `v*` git
-tag. See [docs/BUILDING.md](docs/BUILDING.md#release-process).
+tag. See [CONTRIBUTING.md](CONTRIBUTING.md#versioning) for the versioning
+policy and [docs/BUILDING.md](docs/BUILDING.md#release-process) for the
+release workflow.
 
 ```ts
 import companies from "@winzu/insurance-product-data-spain/companies.slim.json";
@@ -161,6 +163,17 @@ uv run pytest
 uv run ruff check .
 uv run ruff format .
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full setup, tests and
+pre-commit hooks.
+
+### Versioning
+
+The Python and npm packages share one version, declared in
+`insurance_product_data_sp/__version__.py`. See
+[CONTRIBUTING.md](CONTRIBUTING.md#versioning) for the SemVer policy and
+release steps, and [docs/BUILDING.md](docs/BUILDING.md#release-process) for
+the workflow and trusted-publisher setup.
 
 ## Data sources and attribution
 
