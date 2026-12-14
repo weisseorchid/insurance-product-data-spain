@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "analyzed_at": "2026-12-01T13:27:40.088912+00:00",
+  "analyzed_at": "2026-12-02T12:20:18.547547+00:00",
   "analyzer": {
     "name": "analyze_products",
     "version": "1.0.0",
-    "model": "mistral-small-latest",
+    "model": "gemini-3.8-flash",
     "schema_version": "1.0"
   },
   "company_key": "C0468",
@@ -16,7 +16,7 @@
     "quality_issues": 0,
     "total_markdown_files": 16,
     "by_provider_mistral": 12,
-    "fallbacks": 0
+    "fallbacks": 12
   },
   "products": [
     {
@@ -29,7 +29,8 @@
       "markdown_files_processed": 1,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "automovil_terceros_completo",
@@ -41,7 +42,8 @@
       "markdown_files_processed": 1,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "automovil_todo_riesgo_franquicia",
@@ -53,7 +55,8 @@
       "markdown_files_processed": 1,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "automovil_todo_riesgo_sin_franquicia",
@@ -65,7 +68,8 @@
       "markdown_files_processed": 1,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "motocicletas",
@@ -77,7 +81,8 @@
       "markdown_files_processed": 1,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "hogar_multirriesgo",
@@ -101,7 +106,8 @@
       "markdown_files_processed": 2,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "salud_reembolso",
@@ -113,7 +119,8 @@
       "markdown_files_processed": 2,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "salud_bienestar",
@@ -125,7 +132,8 @@
       "markdown_files_processed": 1,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "salud_subsidio_hospitalizacion",
@@ -137,7 +145,8 @@
       "markdown_files_processed": 1,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "decesos_familiar",
@@ -149,7 +158,8 @@
       "markdown_files_processed": 2,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "decesos_senior",
@@ -161,7 +171,8 @@
       "markdown_files_processed": 1,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "decesos_repatriacion",
@@ -173,7 +184,8 @@
       "markdown_files_processed": 2,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "accidentes",

@@ -10,7 +10,7 @@
   "analysis_path": null,
   "fetched_at": null,
   "metadata": {
-    "analyzed_at": "2026-11-30T09:22:54.776358+00:00",
+    "analyzed_at": "2026-12-02T11:34:55.981117+00:00",
     "analyzer_version": "1.0.0",
     "quality_flags": {
       "has_known_quality_issues": false,
@@ -19,9 +19,10 @@
     },
     "analysis_provenance": {
       "provider": "mistral",
-      "model": "mistral-small-latest",
+      "model": "mistral-large-latest",
       "schema_version": "1.0",
-      "input_hash": "2a335dbb06fa303e62c329fe4f804c84070d01de87315265746d798ef2ae51cc",
+      "prompt_hash": "101687f9bf23a517d087d63785a0641177d5d15e5adc5d52209cedccd8df78a5",
+      "input_hash": "4c8cefa7fab8f0500958534ec53b1480b6e232a9b923ccb07182b239c587033c",
       "markdown_hashes": {
         "FICHA_TAV0000000000000000199011_ES_001_M.md": "c939c3d017f24fca96dfcb6d17a91638fa6572a5e7f4ffeab0291c2bb3bdfa2d",
         "FICHA_TAV0000000000000000199012_ES_001_M.md": "8d62e117a3e2c12b47cae6156f08639721d4b991ca71a99972b03f99afd88087",
@@ -31,202 +32,154 @@
         "FICHA_TAV0000000000000000199011_ES_001_M.md",
         "FICHA_TAV0000000000000000199012_ES_001_M.md",
         "FICHA_TAV0000000000000000199013_ES_001_M.md"
-      ]
+      ],
+      "fallback_reason": "retryable: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Q"
     }
   },
   "analysis": {
     "product_summary": {
-      "product_type": "Seguro de vida ahorro modalidad renta vitalicia",
-      "target_audience": "Clientes entre 60 y 79 años que desean complementar sus ingresos con una renta mensual asegurada de por vida, asumiendo riesgos de inversión a cambio de una rentabilidad potencialmente superior",
-      "description_es": "Seguro por el que a cambio de una prima única, VidaCaixa se compromete a pagarle una renta mensual asegurada durante toda la vida y un capital de fallecimiento no asegurado. La prima única se distribuye en dos carteras de referencia: Cartera Renta Fija (90% de la prima, orientada a determinar la renta mensual asegurada) y Cartera Gestionada (10% de la prima, orientada a la revalorización del patrimonio con mayor riesgo). La rentabilidad en caso de rescate o fallecimiento depende del valor de la inversión asignada sin garantía de interés o rentabilidad mínima. El producto está diseñado para clientes que no requieren un capital fijo en caso de fallecimiento y están dispuestos a asumir riesgos de mercado.",
-      "description_en": "Life savings insurance in the form of a flexible lifetime annuity. In exchange for a single premium, VidaCaixa commits to paying a guaranteed monthly income for life and an unsecured death benefit. The single premium is allocated to two reference portfolios: Fixed Income Portfolio (90% of the premium, aimed at determining the guaranteed monthly income) and Managed Portfolio (10% of the premium, aimed at asset appreciation with higher risk). The return in case of surrender or death depends on the value of the assigned investment without a guaranteed interest or minimum return. The product is designed for clients who do not require a fixed capital in case of death and are willing to assume market risks.",
+      "product_type": "Seguro de vida ahorro - Renta Vitalicia",
+      "target_audience": "Clientes entre 60 y 79 años que históricamente hayan destinado parte de sus ahorros a activos de renta variable y que desean complementar sus ingresos con una renta mensual asegurada de por vida, dispuestos a asumir el riesgo de fluctuación del valor de mercado de las inversiones respecto al capital de fallecimiento y al rescate",
+      "description_es": "Seguro de vida ahorro en modalidad de renta vitalicia por el que, a cambio de una prima única, VidaCaixa se compromete a pagar una renta mensual asegurada durante toda la vida del asegurado y un capital de fallecimiento no asegurado. La prima se distribuye en dos carteras de referencia: 90% en Cartera Renta Fija (activos de renta fija) y 10% en Cartera Gestionada (hasta 100% en renta variable, activos alternativos y estructurados). No existe garantía de rentabilidad mínima en caso de rescate o fallecimiento. Producto de carácter vitalicio sin fecha de vencimiento prevista, dirigido a clientes de 60 a 79 años.",
+      "description_en": "Life savings insurance in annuity modality whereby, in exchange for a single premium, VidaCaixa undertakes to pay a guaranteed monthly annuity for the insured's lifetime and a non-guaranteed death benefit. The premium is distributed between two reference portfolios: 90% in Fixed Income Portfolio and 10% in Managed Portfolio (up to 100% in equities, alternative and structured assets). No minimum return guarantee in case of surrender or death. Lifetime product with no scheduled maturity date, aimed at clients aged 60 to 79.",
       "key_benefits": [
-        "Renta mensual asegurada de por vida",
-        "Capital de fallecimiento no garantizado (puede ser inferior a la prima pagada o incluso cero)",
-        "Flexibilidad para rescate total o parcial tras seis meses de contratación",
-        "Distribución de la prima en dos carteras con diferentes perfiles de riesgo y rentabilidad",
-        "Sin comisión de entrada ni salida",
-        "Sin comisión de rendimiento"
+        "Renta mensual asegurada durante toda la vida",
+        "Sin comisiones de entrada ni de salida",
+        "Posibilidad de rescate total desde la contratación y rescate parcial a partir de los 6 meses",
+        "Distribución de la prima en dos carteras (90% renta fija / 10% gestionada)",
+        "Capital de fallecimiento adicional no garantizado",
+        "Indicador de riesgo bajo (clase 2 de 7)"
       ],
-      "insurance_company": "VIDA-CAIXA, SOCIEDAD ANÓNIMA DE SEGUROS Y REASEGUROS",
-      "administrative_code": "00"
+      "insurance_company": "VidaCaixa, S.A.U. de Seguros y Reaseguros",
+      "administrative_code": null
     },
     "coverages": [
       {
-        "name": "Renta mensual vitalicia asegurada",
+        "name": "Renta Vitalicia Mensual Asegurada",
         "category": "basic",
-        "description": "Pago de una renta mensual asegurada durante toda la vida del asegurado, calculada en función del valor de las carteras de referencia asignadas al contrato. La renta se garantiza independientemente de la evolución del mercado.",
+        "description": "Renta mensual garantizada que VidaCaixa se compromete a pagar al asegurado durante toda su vida a cambio de la prima única. El importe está determinado principalmente por la Cartera Renta Fija (90% de la prima).",
         "covered_events": [
           "Supervivencia del asegurado"
         ],
         "benefits": [
-          "Renta mensual garantizada de por vida",
-          "Cálculo basado en el valor de las carteras de referencia (90% en Cartera Renta Fija y 10% en Cartera Gestionada)"
+          "Pago de renta mensual garantizada de por vida"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
         "conditions": [
-          "La prima única se distribuye entre las dos carteras de referencia (90% en Cartera Renta Fija y 10% en Cartera Gestionada)",
-          "El importe de la renta depende del valor de las participaciones asignadas al contrato",
-          "No hay garantía de rentabilidad mínima en caso de rescate anticipado"
+          "Pago de la prima única",
+          "Edad entre 60 y 79 años en la contratación"
         ]
       },
       {
-        "name": "Capital de fallecimiento no garantizado",
+        "name": "Capital de Fallecimiento",
         "category": "basic",
-        "description": "Pago de un capital a los beneficiarios en caso de fallecimiento del asegurado, cuyo importe se determina a partir del valor de las participaciones asignadas al contrato en la fecha de notificación del fallecimiento, valoradas al día siguiente hábil. El capital no está garantizado y puede ser inferior a la prima pagada o incluso cero.",
+        "description": "Capital no asegurado que se paga a los beneficiarios en caso de fallecimiento del asegurado. Su importe depende del valor de las participaciones asignadas a las carteras en la fecha de notificación del fallecimiento, valoradas al día siguiente hábil, incrementado en un importe adicional fijado en el contrato. Puede ser inferior a la prima pagada o incluso cero.",
         "covered_events": [
           "Fallecimiento del asegurado"
         ],
         "benefits": [
-          "Capital no garantizado a los beneficiarios",
-          "Importe basado en el valor de las carteras de referencia en la fecha de notificación del fallecimiento"
+          "Pago de capital a los beneficiarios determinado por el valor de la inversión asignada más importe adicional"
         ],
-        "capital_or_limit": null,
+        "capital_or_limit": "Variable, sin garantía mínima (puede llegar a ser cero)",
         "waiting_period_days": null,
         "conditions": [
-          "El capital se incrementa en un importe adicional fijado en el contrato",
-          "El valor se determina a partir de las participaciones asignadas al contrato en la fecha de notificación del fallecimiento",
-          "No hay garantía de que el capital sea igual o superior a la prima pagada"
+          "Notificación del fallecimiento",
+          "Valoración de participaciones al día siguiente hábil"
         ]
       },
       {
-        "name": "Rescate total",
+        "name": "Valor de Rescate",
         "category": "basic",
-        "description": "Posibilidad de cancelar anticipadamente el seguro mediante el rescate total, cuyo importe estará en función del valor de las carteras de referencia asignadas al contrato. El rescate total produce la cancelación del contrato a todos los efectos.",
+        "description": "Derecho del titular a solicitar el rescate total (disponible desde la contratación) o parcial (disponible a partir de 6 meses) del contrato. El importe se determina a partir del valor de las participaciones asignadas a las carteras. El rescate total produce la cancelación del contrato a todos los efectos.",
         "covered_events": [
-          "Solicitud de rescate total por parte del titular"
+          "Solicitud de liquidez anticipada por parte del titular"
         ],
         "benefits": [
-          "Obtención de un capital que puede ser mayor, igual o inferior a la prima pagada",
-          "Posibilidad de rescate total desde la contratación del seguro"
+          "Pago del valor de las participaciones de las carteras asignadas al contrato"
         ],
-        "capital_or_limit": null,
-        "waiting_period_days": 180,
+        "capital_or_limit": "Variable según valor de mercado (puede ser mayor, inferior o cero respecto a la prima)",
+        "waiting_period_days": 0,
         "conditions": [
-          "El importe del rescate se determina a partir del valor de las participaciones asignadas en las carteras al contrato",
-          "El rescate total produce la cancelación del contrato",
-          "No se aplican comisiones de salida"
-        ]
-      },
-      {
-        "name": "Rescate parcial",
-        "category": "basic",
-        "description": "Posibilidad de solicitar el rescate parcial transcurridos seis meses desde la contratación. El importe del rescate parcial se determina a partir del valor de las participaciones asignadas en las carteras al contrato. El contrato no queda extinguido, pero se produce una reducción en las coberturas y el valor del mismo.",
-        "covered_events": [
-          "Solicitud de rescate parcial por parte del titular"
-        ],
-        "benefits": [
-          "Obtención de un capital parcial sin cancelar el contrato",
-          "Reducción proporcional de las coberturas y el valor del seguro"
-        ],
-        "capital_or_limit": null,
-        "waiting_period_days": 180,
-        "conditions": [
-          "El importe del rescate parcial se determina a partir del valor de las participaciones asignadas en las carteras al contrato",
-          "El contrato no queda extinguido, pero se reduce su valor y coberturas",
-          "No se aplican comisiones de salida"
+          "Rescate total: disponible desde la contratación",
+          "Rescate parcial: disponible transcurridos 6 meses desde la contratación",
+          "El rescate parcial no extingue el contrato pero reduce las coberturas y el valor del mismo"
         ]
       }
     ],
     "exclusions": [
       {
-        "description": "No existe garantía de rentabilidad mínima ni de capital en caso de rescate anticipado o fallecimiento. El valor de rescate o capital de fallecimiento puede ser inferior a la prima pagada o incluso cero.",
-        "category": "General",
+        "description": "No existe rendimiento mínimo garantizado en la inversión asignada al contrato. En caso de rescate o fallecimiento, el titular asume íntegramente el riesgo de mercado (tipo de interés, crédito, país, liquidez y derivados) pudiendo perder parte o la totalidad de la inversión.",
+        "category": "Riesgo de inversión",
         "legal_reference": null
       },
       {
-        "description": "No existen programas de compensación o garantía para seguros más allá del proceso de liquidación realizado por el Consorcio de Compensación de Seguros. VidaCaixa no garantiza el pago en caso de insolvencia, aunque está sujeta a normativa de solvencia nacional y europea.",
-        "category": "General",
+        "description": "No existen programas de compensación o garantía para seguros más allá del proceso de liquidación realizado por el Consorcio de Compensación de Seguros en caso de impago de VidaCaixa.",
+        "category": "Protección del consumidor",
         "legal_reference": null
       },
       {
-        "description": "El producto no garantiza un rendimiento mínimo en ningún escenario. Los cálculos e importes previstos son orientativos y se basan en hipótesis de mercado que pueden no cumplirse.",
-        "category": "General",
-        "legal_reference": null
-      },
-      {
-        "description": "El capital de fallecimiento no está garantizado y puede ser inferior a la prima pagada o incluso cero, dependiendo de la evolución del mercado.",
-        "category": "Específico a cobertura Capital de fallecimiento",
-        "legal_reference": null
-      },
-      {
-        "description": "En caso de salida anticipada (rescate total o parcial antes del periodo de mantenimiento recomendado), el titular puede perder parte o la totalidad de su inversión debido a fluctuaciones del mercado.",
-        "category": "General",
+        "description": "El capital de fallecimiento no está garantizado y puede ser inferior a la prima pagada, pudiendo llegar a ser cero.",
+        "category": "Cobertura de fallecimiento",
         "legal_reference": null
       }
     ],
     "limits_and_restrictions": [
       {
-        "coverage_name": "Renta mensual vitalicia asegurada",
-        "limit_type": "maximum_amount",
-        "limit_value": "Depende del valor de las carteras de referencia asignadas al contrato (no hay límite fijo, pero depende de la prima pagada y la evolución del mercado)",
-        "conditions": "El importe de la renta se calcula en función del valor de las participaciones asignadas al contrato y puede variar según la evolución del mercado"
-      },
-      {
-        "coverage_name": "Capital de fallecimiento no garantizado",
-        "limit_type": "maximum_amount",
-        "limit_value": "Depende del valor de las carteras de referencia asignadas al contrato en la fecha de notificación del fallecimiento (puede ser inferior a la prima pagada o incluso cero)",
-        "conditions": "El capital se determina a partir del valor de las participaciones asignadas al contrato en la fecha de notificación del fallecimiento, valoradas al día siguiente hábil"
-      },
-      {
-        "coverage_name": "Rescate total",
+        "coverage_name": "Valor de Rescate",
         "limit_type": "waiting_period",
-        "limit_value": "180 días (6 meses)",
-        "conditions": "El rescate total puede solicitarse desde la contratación del seguro, pero se recomienda mantener el producto durante el periodo de mantenimiento recomendado (17, 22 o 32 años según la edad del asegurado)"
+        "limit_value": "6 meses (180 días) para rescate parcial",
+        "conditions": "El rescate total está disponible desde la contratación sin periodo de carencia; el rescate parcial requiere haber transcurrido 6 meses desde la contratación"
       },
       {
-        "coverage_name": "Rescate parcial",
-        "limit_type": "waiting_period",
-        "limit_value": "180 días (6 meses)",
-        "conditions": "El rescate parcial puede solicitarse transcurridos seis meses desde la contratación"
+        "coverage_name": "Capital de Fallecimiento",
+        "limit_type": "minimum_amount",
+        "limit_value": "0€ (sin mínimo garantizado)",
+        "conditions": "El capital depende íntegramente del valor de la inversión asignada sin garantía de interés o rentabilidad mínima"
+      },
+      {
+        "coverage_name": "Renta Vitalicia Mensual Asegurada",
+        "limit_type": "age_range",
+        "limit_value": "60-79 años",
+        "conditions": "Edad del asegurado en el momento de la contratación"
       }
     ],
     "obligations": {
       "general_obligations": [
-        "Comprender la naturaleza, riesgos, costes y beneficios potenciales del producto antes de contratarlo",
-        "Realizar una declaración veraz y completa de su situación financiera y objetivos de inversión",
-        "Asumir los riesgos de inversión vinculados al contrato, incluyendo riesgos de mercado, crédito, país, liquidez y derivados",
-        "Notificar cualquier cambio relevante en su situación personal o financiera que pueda afectar al contrato",
-        "Cumplir con los plazos y condiciones establecidos para la contratación y gestión del seguro"
+        "Pagar la prima única en el momento de la contratación",
+        "Realizar declaración veraz de los datos necesarios para determinar la conveniencia e idoneidad del seguro",
+        "Mantener el producto durante toda la vida (periodo de tenencia recomendado basado en la esperanza de vida)"
       ],
       "claim_notification_deadline_days": null,
       "claim_obligations": [
-        "Presentar reclamaciones ante el Servicio de Atención al Cliente de CaixaBank o el Servicio de Reclamaciones de la DGSFP, siguiendo el procedimiento establecido",
-        "Acreditar la formulación de reclamación previa ante el Servicio de Atención al Cliente y que la misma ha sido desestimada, no admitida o que ha transcurrido el plazo de dos meses sin resolución para presentar reclamación ante la DGSFP"
+        "Notificar el fallecimiento del asegurado para el pago del capital de fallecimiento",
+        "Presentar reclamaciones previas ante el Servicio de Atención al Cliente de CaixaBank antes de acudir al Servicio de Reclamaciones de la DGSFP"
       ]
     },
     "contract_terms": {
-      "duration": "Vitalicia (sin fecha de vencimiento)",
-      "renewal_type": "No aplicable (producto vitalicio)",
+      "duration": "Vitalicio (sin fecha de vencimiento prevista)",
+      "renewal_type": "No renovable (prima única)",
       "cancellation_notice_days_policyholder": null,
       "cancellation_notice_days_insurer": null,
       "termination_causes": [
-        "Fallecimiento del asegurado",
-        "Rescate total del seguro por parte del titular",
-        "Incumplimiento de obligaciones por parte del tomador o asegurado",
-        "Insolvencia o liquidación de VidaCaixa (sin garantía de compensación adicional más allá del Consorcio de Compensación de Seguros)"
+        "Rescate total solicitado por el titular",
+        "Fallecimiento del asegurado"
       ],
       "payment_method": "Prima única",
       "payment_frequency": [
-        "única"
+        "Único"
       ]
     },
     "pricing": {
       "base_premium": null,
       "copay_info": null,
       "pricing_factors": [
-        "Edad del asegurado (60-79 años)",
-        "Importe de la prima única",
-        "Distribución de la prima entre las dos carteras de referencia (90% en Cartera Renta Fija y 10% en Cartera Gestionada)",
-        "Periodo de mantenimiento recomendado (17, 22 o 32 años según la edad del asegurado)",
-        "Escenario de mercado (mínimo, tensión, desfavorable, moderado, favorable)",
-        "Costes totales y corrientes asociados al producto"
+        "Edad del asegurado en la contratación (60-79 años)",
+        "Importe de la prima única aportada",
+        "Esperanza de vida (determina el periodo de mantenimiento recomendado: 32 años para 60 años, 22 años para 70 años, 17 años para 75 años)",
+        "Prima de riesgo necesaria para cubrir el capital en riesgo en caso de fallecimiento"
       ],
-      "discounts": [
-        "No se aplican comisiones de entrada ni salida",
-        "No se aplican comisiones de rendimiento"
-      ]
+      "discounts": null
     },
     "geographic_coverage": {
       "primary_territory": "España",

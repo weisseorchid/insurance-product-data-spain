@@ -10,7 +10,7 @@
   "analysis_path": null,
   "fetched_at": null,
   "metadata": {
-    "analyzed_at": "2026-11-30T09:23:59.662129+00:00",
+    "analyzed_at": "2026-12-02T11:45:38.152067+00:00",
     "analyzer_version": "1.0.0",
     "quality_flags": {
       "has_known_quality_issues": false,
@@ -18,16 +18,17 @@
       "incomplete_inputs": false
     },
     "analysis_provenance": {
-      "provider": "mistral",
-      "model": "mistral-small-latest",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
       "schema_version": "1.0",
-      "input_hash": "7446bb46358f78174691312fa55645c3d88b546d387004780a7e9ac9bb50c575",
+      "prompt_hash": "101687f9bf23a517d087d63785a0641177d5d15e5adc5d52209cedccd8df78a5",
+      "input_hash": "0196e1fba04f561b9d0a5bfdff922119c457c6ce37d424737b9ec25e70f237a3",
       "markdown_hashes": {
         "FICHA_TAV0000000000000000324003_ES_001_M.md": "ab9c2cb19443025ac7bd8fd4e45fc09255d338ebaa71711067d8dc5d35abbbc9",
         "FICHA_TAV0000000000000000324008_ES_001_M.md": "983ffdeb3763deb8c725dd6dbd25b2db6e1120cdd71474ed23cb14e414efa7fc",
         "FICHA_TAV0000000000000000324009_ES_001_M.md": "585b133713f746ac53f18818b4021e823a45a57221bd291ab08446b41c2b1cf7",
-        "FICHA_TAV0000000000000000324103_ES_001_M.md": "94996b3485d3c195984fdfd4571eed970e6542cb6e311f526d2153a43b4b6a6c",
-        "FICHA_TAV0000000000000000324108_ES_001_M.md": "8ec92ce71bac9f10e516ce5af58984388669771db51b104272c92ffe16ccec3e",
+        "FICHA_TAV0000000000000000324103_ES_001_M.md": "b9b0dd4ad19872f99d594d84d1f033106416700a0cfe6f81b33be2281e9ed89e",
+        "FICHA_TAV0000000000000000324108_ES_001_M.md": "1af268fdf4279d4113d19b5927f21d4397d4da7cde64d6c636666e0ce9a1c026",
         "FICHA_TAV0000000000000000324109_ES_001_M.md": "efdf222c95dfd58adfa3020080614abc190a1f54f34fda1860a146120bf22f45"
       },
       "markdown_files": [
@@ -42,216 +43,156 @@
   },
   "analysis": {
     "product_summary": {
-      "product_type": "Seguro de Vida - Prestación en Renta Vitalicia (PIAS Inversión Flexible Plus)",
-      "target_audience": "Clientes entre 57 y 79 años que desean transformar los derechos económicos de un seguro PIAS en una renta vitalicia para complementar ingresos, dispuestos a asumir riesgos de inversión a cambio de una renta superior a la de un producto con capital de fallecimiento fijo",
-      "description_es": "Producto de inversión que permite constituir una renta vitalicia asegurada de por vida a partir de los derechos económicos de un seguro PIAS (Plan Individual de Ahorro Sistemático). El producto distribuye los derechos económicos en dos carteras: Cartera Renta Fija (70% de la prima, con activos de renta fija y derivados para cobertura) y Cartera Gestionada (30% de la prima, con exposición a renta variable, activos alternativos y estructurados, con posibilidad de invertir hasta el 100% en renta variable). La renta mensual vitalicia puede incluir un crecimiento anual no asegurado vinculado al IPC (renunciable en cualquier momento). El capital de fallecimiento es no asegurado y depende del valor de las participaciones en las carteras. El producto es de carácter vitalicio, con rescate total posible en cualquier momento, aunque con impacto en el valor recibido. El riesgo de la inversión lo asume el tomador.",
-      "description_en": "Investment product that allows the constitution of a lifelong guaranteed annuity based on the economic rights of a PIAS (Individual Systematic Savings Plan). The product distributes the economic rights into two portfolios: Fixed Income Portfolio (70% of the premium, with fixed income assets and derivatives for coverage) and Managed Portfolio (30% of the premium, with exposure to variable income, alternative assets, and structured assets, with the possibility of investing up to 100% in variable income). The monthly lifelong annuity may include an unsecured annual growth linked to the CPI (waivable at any time). The death capital is unsecured and depends on the value of the shares in the portfolios. The product is lifelong, with total redemption possible at any time, although with an impact on the amount received. The investment risk is borne by the policyholder.",
+      "product_type": "Seguro de vida vitalicio unit linked / Prestación en Renta Vitalicia de PIAS",
+      "target_audience": "Tomadores de un seguro PIAS que en el momento de constitución de la renta tengan entre 57 y 79 años y deseen transformar sus derechos económicos en una renta vitalicia complementaria asumiendo el riesgo de inversión.",
+      "description_es": "Prestación en forma de Renta Vitalicia del Plan Individual de Ahorro Sistemático (PIAS), configurada como un seguro de vida vitalicio unit linked en el que el tomador asume el riesgo de inversión. Permite transformar los derechos económicos del seguro PIAS en una renta vitalicia asegurada de por vida con modalidad Inversión Flexible Plus, previéndose temporalmente un crecimiento anual no asegurado vinculado al IPC (o renuncia al mismo) y un capital de fallecimiento no asegurado.",
+      "description_en": "Life annuity benefit payment under an Individual Systematic Savings Plan (PIAS), structured as a unit-linked whole life insurance policy where the policyholder assumes the investment risk. It converts accumulated PIAS economic rights into a guaranteed lifelong monthly annuity with non-guaranteed annual growth linked to CPI (or without increase) and a non-guaranteed death benefit.",
       "key_benefits": [
-        "Renta vitalicia asegurada de por vida",
-        "Posibilidad de crecimiento anual no asegurado vinculado al IPC (renunciable)",
-        "Diversificación en dos carteras con perfiles de riesgo distintos",
-        "Rescate total posible en cualquier momento (valor depende de las participaciones)",
-        "Capital de fallecimiento no asegurado vinculado al valor de las inversiones",
-        "Flexibilidad en la asignación de activos según perfil de riesgo",
-        "Producto supervisado por la DGSFP y sujeto a normativa de Solvencia II"
+        "Percepción de una renta mensual asegurada de por vida para complementar ingresos",
+        "Opción de crecimiento anual no asegurado vinculado al Índice de Precios al Consumo (IPC), con posibilidad de renuncia o rehabilitación",
+        "Distribución de la inversión en dos carteras: Cartera Renta Fija (aprox. 70%) y Cartera Gestionada (aprox. 30%)",
+        "Posibilidad de rescate total anticipado según valor de mercado de las carteras",
+        "Capital de fallecimiento no asegurado para beneficiarios basado en el valor liquidativo más un importe adicional"
       ],
-      "insurance_company": "VIDA-CAIXA, SOCIEDAD ANÓNIMA DE SEGUROS Y REASEGUROS",
-      "administrative_code": "00"
+      "insurance_company": "VidaCaixa, S.A.U. de Seguros y Reaseguros",
+      "administrative_code": null
     },
     "coverages": [
       {
-        "name": "Renta vitalicia asegurada de por vida",
+        "name": "Renta Vitalicia Mensual",
         "category": "basic",
-        "description": "Constitución de una renta mensual vitalicia asegurada a partir de los derechos económicos del seguro PIAS, con distribución en dos carteras (Renta Fija y Gestionada). La renta se paga de por vida al titular, garantizada por el asegurador.",
+        "description": "Abono de una renta mensual vitalicia asegurada de por vida a partir de los derechos económicos constituidos en el PIAS.",
         "covered_events": [
-          "Supervivencia del asegurado durante el periodo de percepción de la renta"
+          "Supervivencia del titular asegurado"
         ],
         "benefits": [
-          "Pago de una renta mensual vitalicia al titular",
-          "Distribución de los derechos económicos en dos carteras con políticas de inversión diferenciadas"
+          "Cobro mensual de la renta vitalicia asegurada",
+          "Opción de revalorización anual no asegurada vinculada al IPC según disponibilidad en la Cartera Gestionada"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
         "conditions": [
-          "La renta vitalicia se constituye a partir de los derechos económicos del seguro PIAS en la fecha de constitución",
-          "El importe de la renta depende del valor de las participaciones en las carteras",
-          "El titular puede renunciar al crecimiento anual no asegurado vinculado al IPC en cualquier momento"
+          "Inversión de los derechos económicos distribuida en 70% Cartera Renta Fija (+/- 5%) y 30% Cartera Gestionada (+/- 5%)",
+          "El cliente puede renunciar al incremento anual vinculado al IPC desde la constitución o rehabilitarlo posteriormente según suplemento"
         ]
       },
       {
-        "name": "Crecimiento anual no asegurado vinculado al IPC",
-        "category": "optional",
-        "description": "Previsión temporal de crecimiento anual no asegurado de la renta mensual vinculado al Índice de Precios al Consumo (IPC), asignado a la Cartera Gestionada. El cliente puede renunciar a este crecimiento en cualquier momento y rehabilitarlo según términos del suplemento de prestación en renta vitalicia.",
-        "covered_events": [
-          "Supervivencia del asegurado durante el periodo de aplicación del crecimiento"
-        ],
-        "benefits": [
-          "Incremento anual no garantizado de la renta mensual vinculado al IPC",
-          "Asignación del crecimiento a la Cartera Gestionada para maximizar rentabilidad"
-        ],
-        "capital_or_limit": null,
-        "waiting_period_days": null,
-        "conditions": [
-          "El crecimiento es temporal y puede ser renunciado en cualquier momento",
-          "La rehabilitación del crecimiento está sujeta a términos del suplemento de prestación en renta vitalicia"
-        ]
-      },
-      {
-        "name": "Capital de fallecimiento no asegurado",
+        "name": "Capital por Fallecimiento",
         "category": "basic",
-        "description": "Capital no asegurado que se determina a partir del valor de las participaciones en las carteras asignadas al contrato en la fecha de notificación del fallecimiento del asegurado, valoradas al día siguiente hábil e incrementado en el importe adicional fijado en el suplemento de prestación en renta vitalicia.",
+        "description": "Abono a los beneficiarios de un capital no asegurado calculado a partir del valor liquidativo de las participaciones de las dos carteras vinculadas más un importe adicional fijado en póliza.",
         "covered_events": [
           "Fallecimiento del asegurado"
         ],
         "benefits": [
-          "Pago a los beneficiarios del valor de las participaciones en las carteras en el momento del fallecimiento",
-          "Capital variable según evolución de las inversiones"
+          "Pago a los beneficiarios del valor liquidativo de las participaciones en la fecha de notificación del fallecimiento valoradas al día hábil siguiente, incrementado en el capital adicional estipulado en el suplemento"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
         "conditions": [
-          "El capital se calcula en la fecha de notificación del fallecimiento",
-          "El importe incluye un incremento adicional según suplemento de prestación en renta vitalicia"
+          "El capital no está garantizado y depende del valor de mercado de los activos de las carteras asignadas",
+          "Se detrae periódicamente una prima de riesgo para cubrir el capital asegurado adicional en caso de fallecimiento"
         ]
       },
       {
-        "name": "Rescate total",
-        "category": "included_service",
-        "description": "Posibilidad de cancelar anticipadamente el cobro de la prestación en forma de renta vitalicia mediante el rescate total, obteniendo un capital que puede ser mayor, menor o igual a los derechos económicos invertidos en la constitución de la renta vitalicia, e incluso pudiendo llegar a ser cero.",
+        "name": "Rescate Total",
+        "category": "basic",
+        "description": "Facultad del titular de disponer anticipadamente de los fondos mediante la cancelación total del contrato de renta vitalicia.",
         "covered_events": [
-          "Solicitud expresa del titular para rescate total"
+          "Solicitud de rescate total por parte del tomador/titular"
         ],
         "benefits": [
-          "Liquidez anticipada del valor de la inversión",
-          "Cancelación del contrato a todos los efectos"
+          "Pago del importe derivado del valor de liquidación de las participaciones asignadas en las carteras en la fecha correspondiente"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
         "conditions": [
-          "El importe del rescate depende del valor de las participaciones asignadas en las carteras al contrato",
-          "El rescate total produce la cancelación del contrato"
+          "El valor de rescate depende del valor de mercado de los activos y puede ser superior, inferior a la prima invertida o incluso cero",
+          "El rescate total produce la extinción y cancelación definitiva del contrato a todos los efectos"
         ]
       }
     ],
     "exclusions": [
       {
-        "description": "No existen programas de compensación o garantía para seguros más allá del proceso de liquidación del Consorcio de Compensación de Seguros",
-        "category": "General",
-        "legal_reference": null
-      },
-      {
-        "description": "Riesgo de que VidaCaixa no pueda realizar un pago o se encuentre en situación de impago, lo que podría implicar la pérdida total o parcial de la inversión",
-        "category": "General",
-        "legal_reference": null
-      },
-      {
-        "description": "Riesgo de mercado: posibilidad de sufrir pérdidas en rentabilidades futuras debido a fluctuaciones en los mercados financieros",
+        "description": "No existe rendimiento mínimo garantizado para el capital de fallecimiento ni para el valor de rescate total.",
         "category": "Riesgo de Inversión",
         "legal_reference": null
       },
       {
-        "description": "Riesgo de crédito: relativo a que el emisor de un activo no pueda hacer frente al pago",
-        "category": "Riesgo de Inversión",
+        "description": "Pérdidas derivadas de fluctuaciones de los mercados financieros: riesgo de mercado (especialmente tipos de interés), riesgo de crédito de los emisores, riesgo país y riesgo de liquidez de los activos de las carteras.",
+        "category": "Riesgos Financieros",
         "legal_reference": null
       },
       {
-        "description": "Riesgo país: vinculado a la solvencia del país emisor de los activos",
-        "category": "Riesgo de Inversión",
+        "description": "Pérdidas o descorrelación imperfecta derivadas de la inversión en instrumentos financieros derivados utilizados para cobertura en la cartera.",
+        "category": "Riesgos de Derivados",
         "legal_reference": null
       },
       {
-        "description": "Riesgo de liquidez: posibilidad de que las inversiones no puedan ser vendidas o convertidas en efectivo rápidamente sin afectar su valor",
-        "category": "Riesgo de Inversión",
-        "legal_reference": null
-      },
-      {
-        "description": "Riesgo por inversión en instrumentos financieros derivados: posibilidad de correlación imperfecta entre el movimiento del valor de los contratos de derivados y los elementos objeto de cobertura",
-        "category": "Riesgo de Inversión",
-        "legal_reference": null
-      },
-      {
-        "description": "Riesgo de tipo de interés: impacto en el valor de los activos de renta fija por cambios en los tipos de interés",
-        "category": "Riesgo de Inversión",
-        "legal_reference": null
-      },
-      {
-        "description": "No hay rendimiento mínimo garantizado: el cliente podría perder parte o la totalidad de su inversión",
-        "category": "General",
+        "description": "Insolvencia o impago de la aseguradora no cubierto por fondos de garantía públicos (salvo el proceso de liquidación por el Consorcio de Compensación de Seguros).",
+        "category": "Riesgo de Entidad",
         "legal_reference": null
       }
     ],
     "limits_and_restrictions": [
       {
-        "coverage_name": "Renta vitalicia asegurada de por vida",
-        "limit_type": "periodo_tenencia_recomendado",
-        "limit_value": "Vitalicio (basado en esperanza de vida)",
-        "conditions": "El producto está diseñado para ser mantenido de por vida, aunque el rescate total es posible en cualquier momento"
+        "coverage_name": "Constitución de Renta Vitalicia",
+        "limit_type": "edad_contratacion",
+        "limit_value": "Entre 57 y 79 años",
+        "conditions": "Edad requerida del tomador en el momento de constituir la renta vitalicia a partir del PIAS"
       },
       {
-        "coverage_name": "Rescate total",
-        "limit_type": "valor_rescate_variable",
-        "limit_value": "Puede ser mayor, menor o igual a los derechos económicos invertidos, e incluso cero",
-        "conditions": "El importe depende del valor de las participaciones en las carteras en el momento del rescate"
-      },
-      {
-        "coverage_name": "Capital de fallecimiento no asegurado",
-        "limit_type": "capital_variable",
-        "limit_value": "Depende del valor de las participaciones en las carteras en la fecha de notificación del fallecimiento",
-        "conditions": "El capital incluye un incremento adicional según suplemento de prestación en renta vitalicia"
-      },
-      {
-        "coverage_name": "Cartera Renta Fija",
-        "limit_type": "distribucion_activos",
-        "limit_value": "70% de la prima pagada (puede variar en +/- 5%)",
-        "conditions": "Inversión principalmente en activos de renta fija (obligaciones, bonos, pagarés) y derivados para cobertura de riesgos"
+        "coverage_name": "Distribución de Activos",
+        "limit_type": "asignacion_carteras",
+        "limit_value": "70% Cartera Renta Fija (+/- 5%) y 30% Cartera Gestionada (+/- 5%)",
+        "conditions": "Los derechos económicos del PIAS se asignan a estas dos carteras tras deducir gastos de comercialización"
       },
       {
         "coverage_name": "Cartera Gestionada",
-        "limit_type": "distribucion_activos",
-        "limit_value": "30% de la prima pagada (puede variar en +/- 5%), con posibilidad de invertir hasta el 100% en renta variable",
-        "conditions": "Inversión en activos de renta variable, renta fija, alternativos (inmobiliario, commodities) y estructurados, directa o indirectamente a través de fondos de inversión o ETFs"
+        "limit_type": "limite_renta_variable",
+        "limit_value": "Hasta el 100% en renta variable",
+        "conditions": "Posibilidad de invertir directa o indirectamente en renta fija, alternativos (inmobiliario, commodities) y estructurados mediante fondos o ETFs"
+      },
+      {
+        "coverage_name": "Crecimiento anual de la renta",
+        "limit_type": "disponibilidad_saldo",
+        "limit_value": "Sujeto a saldo suficiente en la Cartera Gestionada",
+        "conditions": "Los incrementos ligados al IPC no están garantizados y dependen de que el saldo de la Cartera Gestionada sea suficiente"
       }
     ],
     "obligations": {
       "general_obligations": [
-        "Comprender la naturaleza, riesgos, costes y beneficios del producto antes de contratar",
-        "Asumir el riesgo de la fluctuación en el valor de mercado de las inversiones vinculadas al seguro",
-        "Realizar una inversión adecuada a sus necesidades, objetivos y situación financiera",
-        "Notificar cualquier cambio relevante en su situación personal o financiera que pueda afectar al contrato"
+        "Aportar los derechos económicos del Seguro PIAS en la fecha de constitución",
+        "Realizar el cuestionario o test de conveniencia/idoneidad conforme a la normativa vigente antes de la contratación",
+        "Asumir íntegramente las fluctuaciones y el riesgo de mercado de las inversiones asignadas al seguro"
       ],
       "claim_notification_deadline_days": null,
       "claim_obligations": [
-        "Presentar reclamaciones ante el Servicio de Atención al Cliente de CaixaBank antes de acudir a la vía judicial",
-        "Acreditar la formulación de reclamación previa ante el Servicio de Atención al Cliente para tramitar reclamaciones ante el Servicio de Reclamaciones de la DGSFP",
-        "Consultar el proceso de reclamaciones en el enlace proporcionado por VidaCaixa"
+        "Notificar el fallecimiento del asegurado a la entidad aseguradora para determinar el valor de las participaciones al día siguiente hábil",
+        "Presentar reclamaciones ante el Servicio de Atención al Cliente de CaixaBank como paso previo obligatorio antes de recurrir a la DGSFP (con un plazo de resolución de 2 meses)"
       ]
     },
     "contract_terms": {
-      "duration": "Vitalicio (sin fecha de vencimiento)",
-      "renewal_type": "No aplica (producto vitalicio)",
+      "duration": "Vitalicia (sin fecha fija de vencimiento; vinculada a la vida del asegurado)",
+      "renewal_type": "no aplicable (contrato vitalicio)",
       "cancellation_notice_days_policyholder": null,
       "cancellation_notice_days_insurer": null,
       "termination_causes": [
-        "Fallecimiento del asegurado",
-        "Rescate total por parte del titular",
-        "Incumplimiento de obligaciones por parte del tomador",
-        "Disolución o liquidación de VidaCaixa",
-        "Fuerza mayor o circunstancias excepcionales que impidan el cumplimiento del contrato"
+        "Fallecimiento del titular/asegurado",
+        "Rescate total de la póliza solicitado por el tomador"
       ],
-      "payment_method": "Prima única (derechos económicos del seguro PIAS)",
+      "payment_method": "Inversión de los derechos económicos acumulados en la póliza del seguro PIAS",
       "payment_frequency": [
-        "única"
+        "Cobro mensual de la renta"
       ]
     },
     "pricing": {
-      "base_premium": null,
+      "base_premium": "Constitución a partir de derechos económicos traspasados del PIAS (ejemplificado con 10.000 €)",
       "copay_info": null,
       "pricing_factors": [
-        "Edad del asegurado en el momento de constitución de la renta",
-        "Distribución de los derechos económicos en las dos carteras (Renta Fija y Gestionada)",
-        "Evolución de los mercados financieros",
-        "Costes de gestión y comercialización",
-        "Prima de riesgo para cubrir el capital en riesgo por fallecimiento"
+        "Edad del titular al momento de constitución (de 57 a 79 años)",
+        "Esperanza de vida actuarial",
+        "Prima de riesgo para el capital de fallecimiento (ej. 16,15 € a los 70 años, 16,81 € a los 57 años, 13,74 € a los 75 años para una inversión de 10.000 €)",
+        "Modalidad elegida (con o sin previsión de incremento ligado al IPC)"
       ],
       "discounts": null
     },

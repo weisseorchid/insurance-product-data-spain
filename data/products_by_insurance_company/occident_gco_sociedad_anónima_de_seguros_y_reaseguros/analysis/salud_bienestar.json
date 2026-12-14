@@ -10,7 +10,7 @@
   "analysis_path": null,
   "fetched_at": null,
   "metadata": {
-    "analyzed_at": "2026-12-01T13:26:53.672802+00:00",
+    "analyzed_at": "2026-12-02T12:14:30.257698+00:00",
     "analyzer_version": "1.0.0",
     "quality_flags": {
       "has_known_quality_issues": false,
@@ -19,495 +19,481 @@
     },
     "analysis_provenance": {
       "provider": "mistral",
-      "model": "mistral-small-latest",
+      "model": "mistral-large-latest",
       "schema_version": "1.0",
-      "input_hash": "a0658f72eb86d34934d90d393a332404f9846b0d6ef149c91ac4b215895044c3",
+      "prompt_hash": "101687f9bf23a517d087d63785a0641177d5d15e5adc5d52209cedccd8df78a5",
+      "input_hash": "44e959505ae631f399916564c384efdca5c334d3d43e3d00fe20442da9168bd5",
       "markdown_hashes": {
         "dips_salud_bienestar_esp.md": "a0658f72eb86d34934d90d393a332404f9846b0d6ef149c91ac4b215895044c3"
       },
       "markdown_files": [
         "dips_salud_bienestar_esp.md"
-      ]
+      ],
+      "fallback_reason": "retryable: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Q"
     }
   },
   "analysis": {
     "product_summary": {
-      "product_type": "Seguro de Salud",
-      "target_audience": "Particulares (modalidades Bienestar y Bienestar Senior)",
-      "description_es": "Seguro de salud que ofrece asistencia sanitaria a precios reducidos mediante acceso a un cuadro médico franquiciado, así como servicios de bienestar y cuidado personal, salud dental, orientación médica telefónica y revisiones optométricas y auditivas. Incluye dos modalidades de contratación: Bienestar (para público general) y Bienestar Senior (para mayores de 65 años).",
-      "description_en": "Health insurance that provides reduced-price healthcare through access to a franchised medical network, as well as wellness and personal care services, dental health, telephone medical guidance, and optometric and auditory reviews. Includes two contracting modalities: Bienestar (for general public) and Bienestar Senior (for people over 65).",
+      "product_type": "Seguro de Salud (Asistencia Sanitaria)",
+      "target_audience": "Particulares (modalidad Bienestar) y personas mayores (modalidad Bienestar Senior)",
+      "description_es": "Seguro de asistencia sanitaria que ofrece acceso a un cuadro médico franquiciado con precios reducidos, junto con servicios de bienestar, cuidado personal, salud dental, orientación médica telefónica y revisiones optométricas y auditivas. Disponible en dos modalidades de contratación: Bienestar y Bienestar Senior.",
+      "description_en": null,
       "key_benefits": [
-        "Acceso a cuadro médico franquiciado con precios reducidos",
-        "Servicios de bienestar y cuidado personal",
-        "Salud dental incluida",
-        "Orientación médica telefónica 24/7",
-        "Revisión optométrica y auditiva anual",
-        "Segunda opinión médica",
-        "Cobertura en modalidad Bienestar Senior: rehabilitación cardíaca, atención domiciliaria y convalecencia posthospitalaria",
-        "Dos visitas anuales gratuitas en especialidades clave (dietista, psicología, pediatría en Bienestar; dietista, psicología, geriatría, fisioterapia y podología en Bienestar Senior)"
+        "Acceso a cuadro médico franquiciado con tarifas reducidas",
+        "Amplia red de servicios médicos, asistenciales y de bienestar",
+        "Salud dental y orientación médica telefónica incluidas",
+        "Dos visitas anuales gratuitas en determinadas especialidades según modalidad",
+        "Coberturas específicas para seniors como rehabilitación cardíaca y atención domiciliaria"
       ],
-      "insurance_company": "Occident GCO, Sociedad Anónima de Seguros y Reaseguros",
+      "insurance_company": "Occident GCO, S.A. de Seguros y Reaseguros, Sociedad Unipersonal",
       "administrative_code": "C0468"
     },
     "coverages": [
       {
         "name": "Medicina general y atención primaria",
         "category": "basic",
-        "description": "Cobertura de consultas y atención médica primaria en el cuadro médico franquiciado.",
+        "description": "Consultas de medicina general y atención primaria en el cuadro médico concertado",
         "covered_events": [
-          "Consultas médicas de atención primaria",
-          "Tratamientos médicos básicos"
+          "Necesidad de consulta médica general",
+          "Atención primaria de salud"
         ],
         "benefits": [
-          "Acceso a consultas con médicos de atención primaria"
+          "Acceso a consulta médica con precio franquiciado"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": [
+          "Franquiciado (con cargo al asegurado)",
+          "Solo en cuadro médico concertado"
+        ]
       },
       {
         "name": "Especialidades médico-quirúrgicas",
         "category": "basic",
-        "description": "Cobertura de consultas y tratamientos en especialidades médico-quirúrgicas incluidas en el cuadro médico.",
+        "description": "Consultas con especialistas médico-quirúrgicos del cuadro médico",
         "covered_events": [
-          "Consultas con especialistas médico-quirúrgicos",
-          "Tratamientos especializados"
+          "Necesidad de atención especializada médico-quirúrgica"
         ],
         "benefits": [
-          "Acceso a especialistas médico-quirúrgicos"
+          "Acceso a especialistas con precio franquiciado"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": [
+          "Franquiciado (con cargo al asegurado)"
+        ]
       },
       {
         "name": "Hospitalización e intervenciones quirúrgicas",
         "category": "basic",
-        "description": "Cobertura de hospitalización y cirugías en centros concertados del cuadro médico.",
+        "description": "Servicios de hospitalización e intervenciones quirúrgicas en centros concertados",
         "covered_events": [
-          "Hospitalización por enfermedad o accidente",
+          "Hospitalización",
           "Intervenciones quirúrgicas"
         ],
         "benefits": [
-          "Gastos de hospitalización y cirugía en centros concertados"
+          "Acceso a hospitalización y cirugía con precio franquiciado"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": [
+          "Franquiciado (con cargo al asegurado)",
+          "Solo en hospitales del cuadro médico"
+        ]
       },
       {
         "name": "Medios de diagnóstico y terapéuticos",
         "category": "basic",
-        "description": "Cobertura de pruebas diagnósticas y tratamientos terapéuticos en el cuadro médico.",
+        "description": "Pruebas diagnósticas y tratamientos terapéuticos prescritos",
         "covered_events": [
-          "Pruebas diagnósticas (analíticas, radiografías, resonancias, etc.)",
+          "Necesidad de pruebas diagnósticas",
           "Tratamientos terapéuticos"
         ],
         "benefits": [
-          "Acceso a pruebas diagnósticas y tratamientos terapéuticos"
+          "Acceso a medios diagnósticos y terapéuticos con precio franquiciado"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": [
+          "Franquiciado (con cargo al asegurado)"
+        ]
       },
       {
         "name": "Cirugía ambulatoria",
         "category": "basic",
-        "description": "Cobertura de intervenciones quirúrgicas que no requieren hospitalización.",
+        "description": "Intervenciones quirúrgicas de carácter ambulatorio",
         "covered_events": [
-          "Intervenciones quirúrgicas ambulatorias"
+          "Cirugía ambulatoria"
         ],
         "benefits": [
-          "Gastos de cirugía ambulatoria en centros concertados"
+          "Acceso a cirugía ambulatoria con precio franquiciado"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": [
+          "Franquiciado (con cargo al asegurado)"
+        ]
       },
       {
         "name": "Medicina alternativa",
         "category": "basic",
-        "description": "Cobertura de tratamientos de medicina alternativa en el cuadro médico.",
+        "description": "Tratamientos de medicina alternativa",
         "covered_events": [
-          "Tratamientos de acupuntura, homeopatía, osteopatía, etc."
+          "Tratamientos de medicina alternativa"
         ],
         "benefits": [
-          "Acceso a tratamientos de medicina alternativa"
+          "Acceso a medicina alternativa con precio franquiciado"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": [
+          "Franquiciado (con cargo al asegurado)"
+        ]
       },
       {
         "name": "Psicología, pedagogía, logopedia y foniatría",
         "category": "basic",
-        "description": "Cobertura de servicios de psicología, pedagogía, logopedia y foniatría en el cuadro médico.",
+        "description": "Servicios de psicología clínica, pedagogía, logopedia y foniatría",
         "covered_events": [
-          "Consultas con psicólogos, pedagogos, logopedas y foniatras"
+          "Necesidad de atención psicológica",
+          "Tratamientos de logopedia",
+          "Atención pedagógica",
+          "Foniatría"
         ],
         "benefits": [
-          "Acceso a servicios de psicología, pedagogía, logopedia y foniatría"
+          "Acceso a estos servicios con precio franquiciado",
+          "Dos visitas anuales gratuitas en psicología (ambas modalidades)"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": [
+          "Franquiciado (con cargo al asegurado), excepto 2 visitas anuales gratuitas en psicología"
+        ]
       },
       {
         "name": "Podología",
         "category": "basic",
-        "description": "Cobertura de servicios de podología en el cuadro médico.",
+        "description": "Servicios de podología y cuidado de los pies",
         "covered_events": [
-          "Consultas y tratamientos podológicos"
+          "Tratamientos podológicos"
         ],
         "benefits": [
-          "Acceso a servicios de podología"
+          "Acceso a podología con precio franquiciado",
+          "Dos visitas anuales gratuitas en podología (solo modalidad Senior)"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": [
+          "Franquiciado (con cargo al asegurado), excepto 2 visitas anuales gratuitas en podología (modalidad Senior)"
+        ]
       },
       {
         "name": "Ortopedia",
         "category": "basic",
-        "description": "Cobertura de servicios de ortopedia en el cuadro médico.",
+        "description": "Servicios y productos de ortopedia",
         "covered_events": [
-          "Suministro de ortesis y prótesis"
+          "Necesidad de productos o servicios ortopédicos"
         ],
         "benefits": [
-          "Acceso a servicios de ortopedia"
+          "Acceso a ortopedia con precio franquiciado"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": [
+          "Franquiciado (con cargo al asegurado)"
+        ]
       },
       {
         "name": "Óptica",
         "category": "basic",
-        "description": "Cobertura de servicios ópticos en el cuadro médico.",
+        "description": "Servicios de óptica y cuidado de la vista",
         "covered_events": [
-          "Revisión optométrica",
-          "Suministro de gafas o lentes de contacto"
+          "Necesidad de servicios ópticos"
         ],
         "benefits": [
-          "Acceso a servicios ópticos"
+          "Acceso a óptica con precio franquiciado"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": [
+          "Franquiciado (con cargo al asegurado)"
+        ]
       },
       {
         "name": "Audífonos",
         "category": "basic",
-        "description": "Cobertura de servicios de audiología en el cuadro médico.",
+        "description": "Servicios relacionados con audífonos y prótesis auditivas",
         "covered_events": [
-          "Revisión auditiva",
-          "Suministro de audífonos"
+          "Necesidad de audífonos o servicios auditivos"
         ],
         "benefits": [
-          "Acceso a servicios de audiología"
+          "Acceso a audífonos con precio franquiciado"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": [
+          "Franquiciado (con cargo al asegurado)"
+        ]
       },
       {
-        "name": "Veterinarios",
+        "name": "Servicios veterinarios",
         "category": "basic",
-        "description": "Cobertura de servicios veterinarios en el cuadro médico.",
+        "description": "Servicios veterinarios para mascotas",
         "covered_events": [
-          "Consultas y tratamientos veterinarios"
+          "Atención veterinaria de mascotas"
         ],
         "benefits": [
-          "Acceso a servicios veterinarios"
+          "Acceso a servicios veterinarios con precio franquiciado"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": [
+          "Franquiciado (con cargo al asegurado)"
+        ]
       },
       {
         "name": "Centros deportivos y medicina del deporte",
         "category": "basic",
-        "description": "Cobertura de servicios en centros deportivos y medicina del deporte en el cuadro médico.",
+        "description": "Acceso a centros deportivos y servicios de medicina deportiva",
         "covered_events": [
-          "Consultas y tratamientos en centros deportivos",
-          "Rehabilitación deportiva"
+          "Uso de instalaciones deportivas",
+          "Atención en medicina del deporte"
         ],
         "benefits": [
-          "Acceso a servicios de medicina del deporte"
+          "Acceso con precio franquiciado"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": [
+          "Franquiciado (con cargo al asegurado)"
+        ]
       },
       {
-        "name": "Centros de reconocimiento para el permiso de conducir",
+        "name": "Centros de reconocimiento para permiso de conducir",
         "category": "basic",
-        "description": "Cobertura de servicios de reconocimiento médico para la obtención o renovación del permiso de conducir en el cuadro médico.",
+        "description": "Reconocimientos médicos para la obtención o renovación del permiso de conducir",
         "covered_events": [
-          "Reconocimientos médicos para permiso de conducir"
+          "Reconocimiento médico para permiso de conducir"
         ],
         "benefits": [
-          "Acceso a servicios de reconocimiento médico para permiso de conducir"
+          "Acceso con precio franquiciado"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": [
+          "Franquiciado (con cargo al asegurado)"
+        ]
       },
       {
         "name": "Tratamientos de cuidado personal",
         "category": "basic",
-        "description": "Cobertura de tratamientos de cuidado personal en el cuadro médico.",
+        "description": "Tratamientos estéticos y de cuidado personal",
         "covered_events": [
-          "Tratamientos de estética, masajes, etc."
+          "Tratamientos de cuidado personal"
         ],
         "benefits": [
-          "Acceso a tratamientos de cuidado personal"
+          "Acceso con precio franquiciado"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": [
+          "Franquiciado (con cargo al asegurado)"
+        ]
       },
       {
         "name": "Salud dental",
         "category": "basic",
-        "description": "Cobertura de servicios odontológicos en el cuadro médico.",
+        "description": "Servicios de salud y tratamientos dentales",
         "covered_events": [
-          "Consultas odontológicas",
-          "Tratamientos dentales básicos y especializados"
+          "Necesidad de atención dental"
         ],
         "benefits": [
-          "Acceso a servicios de salud dental"
+          "Acceso a salud dental con precio franquiciado"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": [
+          "Franquiciado (con cargo al asegurado)"
+        ]
       },
       {
         "name": "Orientación médica telefónica",
         "category": "basic",
-        "description": "Servicio de orientación médica telefónica 24/7 para consultas no urgentes.",
+        "description": "Servicio de orientación y consulta médica por vía telefónica",
         "covered_events": [
-          "Consultas médicas no urgentes por teléfono"
+          "Consulta telefónica con facultativo"
         ],
         "benefits": [
-          "Asesoramiento médico telefónico"
+          "Orientación médica telefónica con precio franquiciado"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": [
+          "Franquiciado (con cargo al asegurado)"
+        ]
       },
       {
         "name": "Segunda opinión médica",
         "category": "basic",
-        "description": "Servicio de segunda opinión médica para diagnósticos complejos.",
+        "description": "Servicio de segunda opinión médica sobre diagnósticos o tratamientos",
         "covered_events": [
           "Solicitud de segunda opinión médica"
         ],
         "benefits": [
-          "Acceso a segunda opinión médica"
+          "Acceso a segunda opinión con precio franquiciado"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": [
+          "Franquiciado (con cargo al asegurado)"
+        ]
       },
       {
         "name": "Servicio optométrico y auditivo",
         "category": "basic",
-        "description": "Cobertura de revisiones optométricas y auditivas anuales.",
+        "description": "Revisiones optométricas y auditivas periódicas",
         "covered_events": [
-          "Revisión optométrica anual",
-          "Revisión auditiva anual"
+          "Revisión optométrica",
+          "Revisión auditiva"
         ],
         "benefits": [
-          "Acceso a revisiones optométricas y auditivas"
-        ],
-        "capital_or_limit": null,
-        "waiting_period_days": null,
-        "conditions": []
-      },
-      {
-        "name": "Rehabilitación cardíaca (modalidad Senior)",
-        "category": "basic",
-        "description": "Cobertura de rehabilitación cardíaca exclusiva para la modalidad Bienestar Senior.",
-        "covered_events": [
-          "Programas de rehabilitación cardíaca"
-        ],
-        "benefits": [
-          "Acceso a programas de rehabilitación cardíaca"
+          "Acceso a revisiones con precio franquiciado"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
         "conditions": [
-          "Exclusivo para modalidad Bienestar Senior"
+          "Franquiciado (con cargo al asegurado)"
         ]
       },
       {
-        "name": "Servicios de atención domiciliaria (modalidad Senior)",
+        "name": "Rehabilitación cardíaca",
         "category": "basic",
-        "description": "Cobertura de servicios de atención domiciliaria exclusiva para la modalidad Bienestar Senior.",
+        "description": "Servicios de rehabilitación cardíaca post-infarto o cirugía cardíaca (solo modalidad Senior)",
         "covered_events": [
-          "Atención médica y cuidados en domicilio"
+          "Necesidad de rehabilitación cardíaca"
         ],
         "benefits": [
-          "Acceso a servicios de atención domiciliaria"
+          "Acceso a rehabilitación cardíaca con precio franquiciado"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
         "conditions": [
-          "Exclusivo para modalidad Bienestar Senior"
+          "Franquiciado (con cargo al asegurado)",
+          "Exclusivamente en modalidad Bienestar Senior"
+        ]
+      },
+      {
+        "name": "Servicios de atención domiciliaria",
+        "category": "basic",
+        "description": "Atención sanitaria y cuidados en el domicilio del asegurado (solo modalidad Senior)",
+        "covered_events": [
+          "Necesidad de atención domiciliaria"
+        ],
+        "benefits": [
+          "Acceso a atención domiciliaria con precio franquiciado"
+        ],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": [
+          "Franquiciado (con cargo al asegurado)",
+          "Exclusivamente en modalidad Bienestar Senior"
         ]
       },
       {
         "name": "Servicio de convalecencia posthospitalaria",
         "category": "basic",
-        "description": "Cobertura de servicios de convalecencia posthospitalaria.",
+        "description": "Servicios de convalecencia y recuperación después de una hospitalización",
         "covered_events": [
-          "Recuperación posthospitalaria"
+          "Periodo de convalecencia posthospitalaria"
         ],
         "benefits": [
-          "Acceso a servicios de convalecencia posthospitalaria"
-        ],
-        "capital_or_limit": null,
-        "waiting_period_days": null,
-        "conditions": []
-      },
-      {
-        "name": "Dos visitas anuales gratuitas (modalidad Bienestar)",
-        "category": "basic",
-        "description": "Dos visitas anuales gratuitas en especialidades clave para la modalidad Bienestar.",
-        "covered_events": [
-          "Consultas con dietista, psicólogo o pediatra"
-        ],
-        "benefits": [
-          "Dos visitas anuales gratuitas en dietista, psicología o pediatría"
+          "Acceso a servicios de convalecencia con precio franquiciado"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
         "conditions": [
-          "Exclusivo para modalidad Bienestar",
-          "Aplicable a dietista, psicología y pediatría"
+          "Franquiciado (con cargo al asegurado)"
         ]
       },
       {
-        "name": "Dos visitas anuales gratuitas (modalidad Bienestar Senior)",
+        "name": "Visitas anuales gratuitas en especialidades",
         "category": "basic",
-        "description": "Dos visitas anuales gratuitas en especialidades clave para la modalidad Bienestar Senior.",
+        "description": "Dos visitas anuales sin coste: en modalidad Bienestar para dietista, psicología y pediatría; en modalidad Senior para dietista, psicología, geriatría, fisioterapia y podología",
         "covered_events": [
-          "Consultas con dietista, psicólogo, geriatra, fisioterapeuta o podólogo"
+          "Consulta en las especialidades gratuitas indicadas según modalidad"
         ],
         "benefits": [
-          "Dos visitas anuales gratuitas en dietista, psicología, geriatría, fisioterapia o podología"
+          "Dos visitas anuales gratuitas (sin franquicia)"
         ],
-        "capital_or_limit": null,
+        "capital_or_limit": "2 visitas/año",
         "waiting_period_days": null,
         "conditions": [
-          "Exclusivo para modalidad Bienestar Senior",
-          "Aplicable a dietista, psicología, geriatría, fisioterapia y podología"
+          "Modalidad Bienestar: dietista, psicología, pediatría",
+          "Modalidad Senior: dietista, psicología, geriatría, fisioterapia, podología"
         ]
       }
     ],
     "exclusions": [
       {
-        "description": "Asistencia derivada de enfermedades o lesiones ocasionadas por negligencia o imprudencia del asegurado.",
+        "description": "Asistencia derivada de enfermedades o lesiones ocasionadas por negligencia o imprudencia del asegurado, intento de suicidio o causadas intencionadamente por el asegurado a sí mismo",
         "category": "General",
         "legal_reference": null
       },
       {
-        "description": "Asistencia derivada de enfermedades o lesiones ocasionadas por intento de suicidio.",
+        "description": "Enfermedades y accidentes consecuencia de agresiones, alborotos, riñas, delitos, guerras civiles, internaciones o coloniales, rebeliones, revoluciones, motines, alzamientos, represiones y maniobras militares (incluso en tiempo de paz), radiación nuclear o contaminación radiactiva, cataclismos naturales (terremotos, inundaciones, erupciones volcánicas, fenómenos sísmicos o meteorológicos) y epidemias declaradas oficialmente",
         "category": "General",
         "legal_reference": null
       },
       {
-        "description": "Asistencia derivada de enfermedades o lesiones causadas intencionadamente por el asegurado a sí mismo.",
+        "description": "Enfermedades y accidentes derivados de la participación en carreras o competiciones realizadas a nivel profesional, de federación o que comporten la posibilidad de premios",
+        "category": "Deportes de competición",
+        "legal_reference": null
+      },
+      {
+        "description": "Honorarios de personas no autorizadas para ejercer la profesión médica o sanitaria requerida en cada caso",
+        "category": "Profesionales no autorizados",
+        "legal_reference": null
+      },
+      {
+        "description": "Cualquier otro gasto o cobertura no contemplados expresamente en las condiciones generales o particulares de la póliza",
         "category": "General",
         "legal_reference": null
       },
       {
-        "description": "Enfermedades y accidentes a consecuencia de agresiones, alborotos, riñas, delitos, guerras civiles, internaciones o coloniales, rebeliones, revoluciones, motines, alzamientos, represiones y maniobras militares, aún en tiempo de paz.",
-        "category": "General",
-        "legal_reference": null
-      },
-      {
-        "description": "Enfermedades y accidentes relacionados directa o indirectamente con radiación nuclear o contaminación radiactiva.",
-        "category": "General",
-        "legal_reference": null
-      },
-      {
-        "description": "Enfermedades y accidentes causadas por cataclismos como terremotos, inundaciones, erupciones volcánicas y otros fenómenos sísmicos o meteorológicos.",
-        "category": "General",
-        "legal_reference": null
-      },
-      {
-        "description": "Enfermedades causadas por epidemias declaradas oficialmente.",
-        "category": "General",
-        "legal_reference": null
-      },
-      {
-        "description": "Enfermedades y accidentes derivados de la participación en carreras o competiciones realizadas a nivel profesional, de federación o que comporten la posibilidad de premios.",
-        "category": "General",
-        "legal_reference": null
-      },
-      {
-        "description": "Honorarios de personas no autorizadas para ejercer la profesión médica o sanitaria requerida en cada caso.",
-        "category": "General",
-        "legal_reference": null
-      },
-      {
-        "description": "Gastos no contemplados en las condiciones generales o particulares de la póliza.",
-        "category": "General",
-        "legal_reference": null
-      },
-      {
-        "description": "Asistencia sanitaria prestada en hospitales o por facultativos distintos a los que se relacionan en el cuadro médico ofrecido al asegurado.",
-        "category": "General",
+        "description": "Asistencia sanitaria prestada en hospitales o por facultativos distintos a los relacionados en el cuadro médico ofrecido al asegurado",
+        "category": "Cuadro médico",
         "legal_reference": null
       }
     ],
     "limits_and_restrictions": [
       {
-        "coverage_name": "Todas las coberturas",
-        "limit_type": "franquicia_con_cargo_asegurado",
-        "limit_value": "Todas las actuaciones médicas y asistenciales son franquiciadas con cargo al asegurado, excepto las dos visitas anuales gratuitas en especialidades clave.",
-        "conditions": "El asegurado debe abonar un copago por cada acto médico o asistencial, salvo en las dos visitas anuales gratuitas mencionadas."
+        "coverage_name": "Todos los actos médicos y asistenciales",
+        "limit_type": "franquicia",
+        "limit_value": "Con cargo al asegurado (precio franquiciado)",
+        "conditions": "Excepto dos visitas anuales gratuitas en especialidades específicas según modalidad (Bienestar o Senior)"
       },
       {
-        "coverage_name": "Visitas gratuitas (modalidad Bienestar)",
-        "limit_type": "número_de_visitas_por_año",
-        "limit_value": "2 visitas anuales",
-        "conditions": "Exclusivo para modalidad Bienestar. Aplicable a dietista, psicología y pediatría."
-      },
-      {
-        "coverage_name": "Visitas gratuitas (modalidad Bienestar Senior)",
-        "limit_type": "número_de_visitas_por_año",
-        "limit_value": "2 visitas anuales",
-        "conditions": "Exclusivo para modalidad Bienestar Senior. Aplicable a dietista, psicología, geriatría, fisioterapia y podología."
+        "coverage_name": "Cobertura geográfica",
+        "limit_type": "territorial",
+        "limit_value": "Solo España y localidades con servicios concertados",
+        "conditions": "Exclusivamente a través del cuadro médico puesto a disposición por el asegurador"
       }
     ],
     "obligations": {
       "general_obligations": [
-        "Pagar los recibos estipulados en el contrato en los plazos pactados.",
-        "Comunicar al asegurador cualquier cambio de domicilio de los asegurados en póliza.",
-        "Facilitar información veraz y completa en el momento de la contratación y durante la vigencia del contrato.",
-        "Respetar las condiciones y limitaciones establecidas en la póliza y en el cuadro médico."
+        "Pagar los recibos establecidos en el contrato",
+        "Comunicar al asegurador cualquier cambio de domicilio de los asegurados en póliza"
       ],
       "claim_notification_deadline_days": null,
-      "claim_obligations": [
-        "Presentar la documentación requerida por el asegurador para gestionar la asistencia médica.",
-        "Utilizar los servicios del cuadro médico concertado para recibir cobertura, salvo en situaciones de urgencia vital."
-      ]
+      "claim_obligations": []
     },
     "contract_terms": {
-      "duration": "Anual con renovación automática",
-      "renewal_type": "automatic",
+      "duration": "Anual",
+      "renewal_type": "automática",
       "cancellation_notice_days_policyholder": 30,
       "cancellation_notice_days_insurer": null,
-      "termination_causes": [
-        "Falta de pago de la prima",
-        "Incumplimiento grave de las obligaciones del asegurado",
-        "Falsedad en la declaración del riesgo",
-        "Decisión unilateral del asegurado con 1 mes de preaviso"
-      ],
-      "payment_method": "Transferencia, domiciliación bancaria o pago fraccionado (semestral, trimestral, bimestral o mensual con recargo)",
+      "termination_causes": [],
+      "payment_method": null,
       "payment_frequency": [
         "anual",
         "semestral",
@@ -516,26 +502,11 @@
         "mensual"
       ]
     },
-    "pricing": {
-      "base_premium": null,
-      "copay_info": "Todas las actuaciones médicas y asistenciales son franquiciadas con cargo al asegurado, salvo las dos visitas anuales gratuitas en especialidades clave.",
-      "pricing_factors": [
-        "Edad del asegurado",
-        "Modalidad contratada (Bienestar o Bienestar Senior)",
-        "Número de asegurados en la póliza",
-        "Zona geográfica de residencia",
-        "Nivel de cobertura adicional (si aplica)"
-      ],
-      "discounts": [
-        "Descuentos por pago anual anticipado",
-        "Descuentos por familia numerosa",
-        "Descuentos por contratación de múltiples asegurados"
-      ]
-    },
+    "pricing": null,
     "geographic_coverage": {
       "primary_territory": "España",
       "worldwide_coverage": null,
-      "special_conditions_abroad": "La asistencia se presta exclusivamente en España y en las localidades donde existan servicios concertados en el cuadro médico."
+      "special_conditions_abroad": "No hay cobertura en el extranjero. La asistencia se presta exclusivamente en España y en las localidades donde existan servicios concertados, por parte del cuadro médico puesto a disposición del asegurado"
     },
     "source_documents": [
       {

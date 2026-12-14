@@ -11,7 +11,7 @@
   "analysis_path": null,
   "fetched_at": null,
   "metadata": {
-    "analyzed_at": "2026-12-01T13:24:27.572016+00:00",
+    "analyzed_at": "2026-12-02T12:04:27.909818+00:00",
     "analyzer_version": "1.0.0",
     "quality_flags": {
       "has_known_quality_issues": false,
@@ -20,492 +20,486 @@
     },
     "analysis_provenance": {
       "provider": "mistral",
-      "model": "mistral-small-latest",
+      "model": "mistral-large-latest",
       "schema_version": "1.0",
-      "input_hash": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f",
+      "prompt_hash": "101687f9bf23a517d087d63785a0641177d5d15e5adc5d52209cedccd8df78a5",
+      "input_hash": "ece9cef1d4ffaeeac8df6a773899b726369961df4d64a8e61e266cd805d06600",
       "markdown_hashes": {
         "dips_automoviles_esp.md": "e2bcfe9063c200cf1725098d23d0d04058a7548039cffc567ed1ccb8c4471e4f"
       },
       "markdown_files": [
         "dips_automoviles_esp.md"
-      ]
+      ],
+      "fallback_reason": "retryable: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Q"
     }
   },
   "analysis": {
     "product_summary": {
-      "product_type": "Seguro de Automóvil a Todo Riesgo sin Franquicia",
-      "target_audience": "Particulares y empresas (DGSFP códigos 03 y 10)",
-      "description_es": "Seguro de automóvil que cubre daños propios y a terceros sin franquicia, ofreciendo protección integral para el vehículo, conductor, ocupantes y terceros afectados. Incluye coberturas básicas obligatorias (Responsabilidad Civil Circulación) y opcionales (Daños Propios, Robo, Incendio, etc.), así como servicios adicionales como defensa jurídica, asistencia en viaje y gestión de multas. El producto permite personalizar la póliza según las necesidades del asegurado, desde coberturas mínimas hasta paquetes completos.",
-      "description_en": "Comprehensive car insurance covering own damage and third-party liability without franchise, offering full protection for the vehicle, driver, passengers, and affected third parties. Includes mandatory basic coverages (Civil Liability) and optional coverages (Own Damage, Theft, Fire, etc.), as well as additional services such as legal defense, travel assistance, and fine management. The product allows customization of the policy according to the insured's needs, from minimal coverages to complete packages.",
+      "product_type": "Seguro de Automóviles",
+      "target_audience": "Propietarios de vehículos a motor (particulares)",
+      "description_es": "Seguro que da respuesta a la necesidad de aseguramiento obligatorio de vehículos a motor. Permite al cliente elegir desde un seguro básico hasta uno de lo más completo (todo riesgo), añadiendo coberturas y servicios según su necesidad, tanto para el propio vehículo, el conductor y los ocupantes.",
+      "description_en": "Motor vehicle insurance product that meets mandatory insurance requirements, allowing customers to choose from basic to comprehensive coverage (all-risk), adding coverages and services as needed for the vehicle, driver and occupants.",
       "key_benefits": [
-        "Cobertura integral sin franquicia para daños propios y a terceros",
-        "Protección para el vehículo, conductor, ocupantes y terceros",
-        "Servicios adicionales como defensa jurídica, asistencia en viaje y gestión de multas",
-        "Personalización de coberturas según necesidades del asegurado",
-        "Cobertura en el Espacio Económico Europeo y países asociados (Andorra, Serbia, Suiza)",
-        "Asistencia sanitaria y psicológica para ocupantes",
-        "Indemnización por pérdida o suspensión del carné de conducir",
-        "Vehículo de sustitución y duplicado de llaves"
+        "Cobertura obligatoria de responsabilidad civil en circulación",
+        "Flexibilidad para elegir desde seguro básico hasta todo riesgo completo",
+        "Cobertura integral para vehículo, conductor y ocupantes",
+        "Amplia gama de servicios de asistencia y defensa jurídica",
+        "Cobertura en todo el Espacio Económico Europeo"
       ],
-      "insurance_company": "OCCIDENT GCO, SOCIEDAD ANÓNIMA DE SEGUROS Y REASEGUROS",
+      "insurance_company": "OCCIDENT GCO, S.A. DE SEGUROS Y REASEGUROS, SOCIEDAD UNIPERSONAL",
       "administrative_code": "C0468"
     },
     "coverages": [
       {
-        "name": "Responsabilidad Civil Circulación (Obligatoria y Voluntaria)",
+        "name": "Responsabilidad Civil Circulación de Vehículos a Motor (Obligatoria y Voluntaria)",
         "category": "basic",
-        "description": "Cobertura que incluye la Responsabilidad Civil Obligatoria (RCO) y Responsabilidad Civil Voluntaria (RCV) por daños causados a terceros en accidentes de circulación. También cubre la responsabilidad civil como peatón o ciclista.",
+        "description": "Cobertura de responsabilidad civil por daños causados a terceros en la circulación del vehículo asegurado, incluyendo la RC obligatoria y la voluntaria.",
         "covered_events": [
-          "Accidentes de circulación con daños a terceros",
-          "Daños causados como peatón o ciclista"
+          "Daños materiales y personales causados a terceros en accidentes de circulación"
         ],
         "benefits": [
-          "Indemnización por daños materiales y personales a terceros",
-          "Defensa jurídica en reclamaciones de terceros"
+          "Indemnización por daños a terceros",
+          "Defensa jurídica básica"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": [
-          "Incluye la cobertura obligatoria por ley (RCO)",
-          "La RCV amplía la protección más allá de lo legalmente exigido"
-        ]
+        "conditions": null
       },
       {
-        "name": "Responsabilidad Civil Incendio",
+        "name": "Responsabilidad Civil como Peatón y Ciclista",
         "category": "basic",
-        "description": "Cobertura que garantiza la indemnización por daños causados a terceros como consecuencia de un incendio provocado por el vehículo asegurado.",
+        "description": "Cobertura de responsabilidad civil del asegurado cuando actúa como peatón o ciclista causando daños a terceros.",
         "covered_events": [
-          "Incendios del vehículo que causen daños a terceros"
+          "Daños causados a terceros como peatón",
+          "Daños causados a terceros como ciclista"
         ],
-        "benefits": [
-          "Indemnización por daños materiales y personales a terceros"
-        ],
+        "benefits": [],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       },
       {
-        "name": "Defensa Jurídica",
+        "name": "Responsabilidad Civil por Incendio",
         "category": "basic",
-        "description": "Cobertura que incluye la defensa de los intereses del asegurado en reclamaciones relacionadas con el vehículo, así como la reclamación de daños sufridos por el asegurado.",
+        "description": "Cobertura de responsabilidad civil por daños causados a terceros por incendio del vehículo asegurado.",
         "covered_events": [
-          "Reclamaciones por daños sufridos por el asegurado",
-          "Defensa en procedimientos judiciales o administrativos derivados de accidentes de circulación"
+          "Daños a terceros causados por incendio del vehículo"
         ],
-        "benefits": [
-          "Asesoría jurídica telefónica",
-          "Localización, defensa y tramitación en infracciones administrativas de tráfico",
-          "Servicio de alerta de multas de tráfico",
-          "Recuperación de puntos del carné de conducir",
-          "Indemnización mensual por pérdida o suspensión temporal del carné de conducir"
-        ],
+        "benefits": [],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       },
       {
-        "name": "Rotura de lunas",
+        "name": "Defensa Jurídica y Reclamación de Daños",
         "category": "optional",
-        "description": "Cobertura que garantiza la reparación o sustitución de los cristales del vehículo en caso de rotura, incluyendo lunas delanteras, traseras y laterales.",
+        "description": "Servicios de defensa jurídica, reclamación de daños, localización y tramitación en infracciones administrativas de tráfico.",
         "covered_events": [
-          "Rotura accidental de lunas del vehículo"
+          "Procesos judiciales derivados de accidentes",
+          "Reclamaciones por daños sufridos",
+          "Infracciones administrativas de tráfico"
         ],
-        "benefits": [
-          "Reparación o sustitución de lunas sin coste adicional para el asegurado"
-        ],
+        "benefits": [],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       },
       {
-        "name": "Incendio",
+        "name": "Rotura de Lunas",
         "category": "optional",
-        "description": "Cobertura que indemniza los daños sufridos por el vehículo como consecuencia de un incendio, ya sea de origen interno o externo.",
+        "description": "Cobertura por daños en lunas, cristales y lunas de techo del vehículo asegurado.",
         "covered_events": [
-          "Incendios del vehículo"
+          "Rotura de parabrisas",
+          "Rotura de lunas laterales",
+          "Rotura de luneta trasera"
         ],
-        "benefits": [
-          "Indemnización por daños materiales al vehículo",
-          "Reparación o sustitución del vehículo en caso de pérdida total"
-        ],
+        "benefits": [],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       },
       {
-        "name": "Robo",
+        "name": "Incendio del Vehículo",
         "category": "optional",
-        "description": "Cobertura que garantiza la indemnización en caso de robo total o parcial del vehículo, incluyendo el robo de accesorios y elementos fijos.",
+        "description": "Cobertura por daños causados al vehículo asegurado por incendio.",
         "covered_events": [
-          "Robo total o parcial del vehículo",
-          "Robo de accesorios y elementos fijos"
+          "Incendio total o parcial del vehículo"
         ],
-        "benefits": [
-          "Indemnización por el valor del vehículo o reparación en caso de robo parcial",
-          "Indemnización por accesorios robados"
-        ],
+        "benefits": [],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       },
       {
-        "name": "Daños propios",
+        "name": "Robo del Vehículo",
         "category": "optional",
-        "description": "Cobertura que indemniza los daños sufridos por el vehículo asegurado como consecuencia de accidentes, colisiones, vuelcos u otros siniestros no cubiertos por la Responsabilidad Civil.",
+        "description": "Cobertura por robo total o parcial del vehículo asegurado y sus accesorios fijos.",
         "covered_events": [
-          "Accidentes de circulación",
-          "Colisiones con otros vehículos u objetos",
-          "Vuelcos",
-          "Daños por fenómenos atmosféricos"
+          "Robo total del vehículo",
+          "Robo parcial de accesorios",
+          "Actos vandálicos"
         ],
-        "benefits": [
-          "Indemnización por reparación o sustitución del vehículo",
-          "Cobertura sin franquicia"
-        ],
+        "benefits": [],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       },
       {
-        "name": "Daños por colisión con animales cinegéticos",
+        "name": "Daños Propios",
         "category": "optional",
-        "description": "Cobertura que indemniza los daños sufridos por el vehículo como consecuencia de colisiones con animales cinegéticos (ej. jabalíes, ciervos).",
+        "description": "Cobertura por daños sufridos por el vehículo asegurado como consecuencia de accidentes de circulación (colisión, vuelco, etc.).",
         "covered_events": [
-          "Colisión con animales cinegéticos"
+          "Colisión con otro vehículo u objeto",
+          "Vuelco del vehículo",
+          "Salida de la vía"
         ],
-        "benefits": [
-          "Indemnización por reparación del vehículo"
-        ],
+        "benefits": [],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       },
       {
-        "name": "Daños por fenómenos atmosféricos",
+        "name": "Daños por Colisión con Animales Cinegéticos",
         "category": "optional",
-        "description": "Cobertura que indemniza los daños sufridos por el vehículo como consecuencia de fenómenos atmosféricos (ej. granizo, inundaciones, tormentas).",
+        "description": "Cobertura específica por daños al vehículo causados por colisión con animales de caza.",
         "covered_events": [
-          "Daños por granizo",
-          "Inundaciones",
-          "Tormentas"
+          "Colisión con ciervos, jabalíes u otros animales cinegéticos"
         ],
-        "benefits": [
-          "Indemnización por reparación del vehículo"
-        ],
+        "benefits": [],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
+      },
+      {
+        "name": "Daños por Fenómenos Atmosféricos",
+        "category": "optional",
+        "description": "Cobertura por daños causados por fenómenos atmosféricos como granizo, inundación, caída de árboles o rayos.",
+        "covered_events": [
+          "Granizo",
+          "Inundación",
+          "Caída de árboles por viento",
+          "Impacto de rayo"
+        ],
+        "benefits": [],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": null
+      },
+      {
+        "name": "Vehículo de Sustitución",
+        "category": "optional",
+        "description": "Provisión de un vehículo de sustitución durante el tiempo de reparación del vehículo asegurado tras un siniestro cubierto.",
+        "covered_events": [
+          "Reparación del vehículo asegurado tras accidente cubierto"
+        ],
+        "benefits": [],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": null
+      },
+      {
+        "name": "Duplicado de Llaves",
+        "category": "optional",
+        "description": "Servicio de elaboración de duplicado de llaves del vehículo en caso de pérdida, robo o deterioro.",
+        "covered_events": [
+          "Pérdida de llaves",
+          "Robo de llaves",
+          "Deterioro de llaves"
+        ],
+        "benefits": [],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": null
       },
       {
         "name": "Accidentes del Conductor",
         "category": "optional",
-        "description": "Cobertura que garantiza indemnizaciones en caso de accidentes sufridos por el conductor del vehículo asegurado, incluyendo invalidez o fallecimiento.",
+        "description": "Cobertura por lesiones, invalidez o muerte del conductor autorizado del vehículo asegurado en accidente de circulación.",
         "covered_events": [
-          "Accidentes de circulación sufridos por el conductor"
+          "Lesiones graves del conductor",
+          "Invalidez permanente",
+          "Muerte del conductor"
         ],
-        "benefits": [
-          "Indemnización por invalidez o fallecimiento del conductor",
-          "Asistencia sanitaria y psicológica"
-        ],
+        "benefits": [],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       },
       {
         "name": "Accidentes de los Ocupantes",
         "category": "optional",
-        "description": "Cobertura que garantiza indemnizaciones en caso de accidentes sufridos por los ocupantes del vehículo asegurado, incluyendo invalidez o fallecimiento.",
+        "description": "Cobertura por lesiones, invalidez o muerte de los ocupantes del vehículo asegurado.",
         "covered_events": [
-          "Accidentes de circulación sufridos por los ocupantes"
+          "Lesiones de ocupantes",
+          "Muerte de ocupantes"
         ],
-        "benefits": [
-          "Indemnización por invalidez o fallecimiento de los ocupantes",
-          "Asistencia sanitaria y psicológica"
-        ],
+        "benefits": [],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       },
       {
         "name": "Gastos de Sepelio",
         "category": "optional",
-        "description": "Cobertura que indemniza los gastos de sepelio en caso de fallecimiento del conductor o ocupantes del vehículo asegurado como consecuencia de un accidente de circulación.",
+        "description": "Cobertura de los gastos derivados del sepelio en caso de fallecimiento del conductor u ocupantes por accidente de tráfico.",
         "covered_events": [
-          "Fallecimiento del conductor o ocupantes por accidente de circulación"
+          "Fallecimiento por accidente de tráfico"
         ],
-        "benefits": [
-          "Indemnización por gastos de sepelio"
-        ],
+        "benefits": [],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       },
       {
         "name": "Asistencia Sanitaria",
-        "category": "included_service",
-        "description": "Servicio de asistencia sanitaria para el conductor y ocupantes del vehículo asegurado en caso de accidente de circulación, incluyendo atención médica y hospitalaria.",
+        "category": "optional",
+        "description": "Cobertura de gastos médicos, hospitalarios y de rehabilitación derivados de lesiones sufridas en accidente de tráfico.",
         "covered_events": [
-          "Accidentes de circulación"
+          "Atención médica urgente",
+          "Hospitalización",
+          "Rehabilitación",
+          "Traslado sanitario"
         ],
-        "benefits": [
-          "Atención médica y hospitalaria",
-          "Transporte sanitario si es necesario"
-        ],
+        "benefits": [],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       },
       {
         "name": "Asistencia Psicológica",
-        "category": "included_service",
-        "description": "Servicio de asistencia psicológica para el conductor y ocupantes del vehículo asegurado en caso de accidente de circulación.",
+        "category": "optional",
+        "description": "Servicio de apoyo psicológico y tratamiento para superar el trauma derivado de accidentes graves.",
         "covered_events": [
-          "Accidentes de circulación"
+          "Estrés post-traumático",
+          "Ansiedad derivada del accidente"
         ],
-        "benefits": [
-          "Sesiones de apoyo psicológico"
-        ],
+        "benefits": [],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       },
       {
-        "name": "Asistencia en viaje al vehículo y a las personas",
+        "name": "Asistencia en Viaje al Vehículo y a las Personas",
         "category": "included_service",
-        "description": "Servicio de asistencia en viaje que incluye ayuda mecánica, remolque, transporte alternativo, alojamiento y otros servicios para el vehículo y las personas en caso de avería o accidente.",
+        "description": "Servicio de asistencia en carretera para el vehículo (grúa, reparación in situ, etc.) y asistencia a las personas durante viajes.",
         "covered_events": [
-          "Averías mecánicas",
-          "Accidentes de circulación",
-          "Pérdida de llaves"
+          "Avería mecánica en viaje",
+          "Accidente en carretera",
+          "Enfermedad repentina en viaje",
+          "Repatriación"
         ],
-        "benefits": [
-          "Remolque del vehículo",
-          "Transporte alternativo",
-          "Alojamiento si es necesario",
-          "Reparación in situ o en taller concertado",
-          "Envío de llaves duplicadas"
-        ],
+        "benefits": [],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       },
       {
-        "name": "Servicio gestoría",
+        "name": "Servicio de Gestoría",
         "category": "included_service",
-        "description": "Servicio de gestión administrativa para trámites relacionados con el vehículo y el seguro, incluyendo reclamaciones a terceros y gestión de multas.",
+        "description": "Gestión administrativa de trámites relacionados con el vehículo (transferencias, matriculaciones, bajas, etc.).",
         "covered_events": [
-          "Reclamaciones a terceros",
-          "Gestión de multas de tráfico"
+          "Trámites administrativos del vehículo"
         ],
-        "benefits": [
-          "Gestión de reclamaciones",
-          "Asesoramiento en trámites administrativos"
-        ],
+        "benefits": [],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       },
       {
-        "name": "Insolvencia de terceros",
+        "name": "Insolvencia de Terceros",
         "category": "included_service",
-        "description": "Servicio que garantiza la indemnización por daños sufridos como consecuencia de la insolvencia de un tercero responsable en un accidente de circulación.",
+        "description": "Servicio de reclamación de daños a terceros responsables que resulten insolventes.",
         "covered_events": [
-          "Insolvencia del tercero responsable"
+          "Daños causados por terceros insolventes"
         ],
-        "benefits": [
-          "Indemnización por daños materiales y personales"
-        ],
+        "benefits": [],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       },
       {
-        "name": "Financiación de la reparación por daños materiales",
+        "name": "Financiación de la Reparación por Daños Materiales",
         "category": "included_service",
-        "description": "Servicio que ofrece financiación para la reparación de daños materiales sufridos por el vehículo asegurado.",
+        "description": "Servicio de financiación o aplazamiento de pago para la reparación del vehículo tras daños materiales cubiertos.",
         "covered_events": [
-          "Daños materiales al vehículo"
+          "Reparación de daños materiales del vehículo"
         ],
-        "benefits": [
-          "Financiación de reparaciones"
-        ],
+        "benefits": [],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       },
       {
-        "name": "Limpieza del vehículo",
+        "name": "Limpieza del Vehículo",
         "category": "included_service",
-        "description": "Servicio de limpieza del vehículo en caso de contaminación por sustancias (ej. pintura, aceite) tras un accidente.",
+        "description": "Servicio de limpieza interior y exterior del vehículo tras un siniestro.",
         "covered_events": [
-          "Contaminación del vehículo por sustancias"
+          "Limpieza post-siniestro del vehículo"
         ],
-        "benefits": [
-          "Limpieza profesional del vehículo"
-        ],
+        "benefits": [],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       },
       {
-        "name": "Vehículo de sustitución",
+        "name": "Asesoría Jurídica Telefónica",
         "category": "included_service",
-        "description": "Servicio que proporciona un vehículo de sustitución durante la reparación del vehículo asegurado tras un siniestro cubierto.",
+        "description": "Servicio de consulta y orientación jurídica telefónica sobre temas relacionados con el vehículo y la conducción.",
         "covered_events": [
-          "Reparación del vehículo tras siniestro"
+          "Consultas legales telefónicas"
         ],
-        "benefits": [
-          "Vehículo de sustitución temporal"
-        ],
+        "benefits": [],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": [
-          "Sujeto a disponibilidad y condiciones del servicio"
-        ]
+        "conditions": null
       },
       {
-        "name": "Duplicado de llaves",
+        "name": "Servicio de Alerta de Multas de Tráfico",
         "category": "included_service",
-        "description": "Servicio que cubre el coste de la fabricación de un duplicado de llaves en caso de pérdida o robo.",
+        "description": "Servicio de notificación y alerta sobre multas de tráfico impuestas al vehículo asegurado.",
         "covered_events": [
-          "Pérdida o robo de llaves"
+          "Notificación de multas de tráfico"
         ],
-        "benefits": [
-          "Fabricación y envío de llaves duplicadas"
-        ],
+        "benefits": [],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
+      },
+      {
+        "name": "Recuperación de Puntos del Carné",
+        "category": "included_service",
+        "description": "Servicio de cursos y gestión para la recuperación de puntos del permiso de conducir.",
+        "covered_events": [
+          "Pérdida de puntos del permiso de conducir"
+        ],
+        "benefits": [],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": null
+      },
+      {
+        "name": "Indemnización Mensual por Pérdida o Suspensión Temporal del Carné",
+        "category": "included_service",
+        "description": "Compensación económica mensual durante el periodo de suspensión o retirada temporal del permiso de conducir.",
+        "covered_events": [
+          "Suspensión temporal del carné",
+          "Retirada cautelar del carné"
+        ],
+        "benefits": [],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": null
+      },
+      {
+        "name": "Orientación Médico Telefónica",
+        "category": "included_service",
+        "description": "Servicio de consulta médica telefónica 24 horas para orientación sanitaria.",
+        "covered_events": [
+          "Consultas médicas telefónicas"
+        ],
+        "benefits": [],
+        "capital_or_limit": null,
+        "waiting_period_days": null,
+        "conditions": null
       }
     ],
     "exclusions": [
       {
-        "description": "Los daños causados a terceros no están cubiertos por esta póliza (deben estar cubiertos por la Responsabilidad Civil Circulación).",
+        "description": "Hechos voluntariamente causados por el contratante, propietario, asegurado o conductor del vehículo.",
         "category": "General",
         "legal_reference": null
       },
       {
-        "description": "Los hechos voluntariamente causados por el contratante, propietario, asegurado o conductor.",
+        "description": "Accidentes ocurridos bajo los efectos del alcohol, estupefacientes o sustancias similares.",
         "category": "General",
         "legal_reference": null
       },
       {
-        "description": "Los accidentes ocurridos bajo los efectos del alcohol, estupefacientes o similares.",
+        "description": "Utilización del vehículo asegurado sin permiso de conducción válido, quebrantando la condena de anulación o retirada del mismo, o cuando el conductor causante de los daños sea condenado por delito de omisión del deber de socorro.",
         "category": "General",
         "legal_reference": null
       },
       {
-        "description": "Utilización del vehículo asegurado sin permiso de conducción o quebrantando la condena de anulación o retirada del mismo, o cuando el conductor causante de los daños sea condenado por un delito de 'omisión del deber de socorro'.",
+        "description": "Siniestros producidos cuando se hayan infringido las disposiciones reglamentarias sobre requisitos y número de personas transportadas, peso o medida de las cosas o animales transportados, o forma de acondicionarlas, siempre que la infracción haya sido la causa determinante del accidente.",
         "category": "General",
         "legal_reference": null
       },
       {
-        "description": "Los que se produzcan cuando por el contratante, asegurado o conductor se hubiesen infringido las disposiciones reglamentarias en cuanto a requisitos y número de personas transportadas, peso o medida de las cosas o animales que pudieran transportarse o forma de acondicionarlas, siempre que la infracción haya sido la causa determinante del accidente.",
+        "description": "Daños materiales sufridos por las cosas transportadas en el vehículo asegurado.",
         "category": "General",
         "legal_reference": null
       },
       {
-        "description": "Los daños materiales sufridos por las cosas transportadas en el mismo.",
-        "category": "General",
-        "legal_reference": null
-      },
-      {
-        "description": "Los hechos que se produzcan con ocasión de la participación del vehículo asegurado en carreras, concursos, pruebas preparatorias o cualquier otro tipo de competición.",
+        "description": "Hechos que se produzcan con ocasión de la participación del vehículo asegurado en carreras, concursos, pruebas preparatorias o cualquier otro tipo de competición.",
         "category": "General",
         "legal_reference": null
       },
       {
         "description": "La defensa del asegurado por delitos contra la seguridad en el tráfico u omisión del deber de socorro.",
-        "category": "General",
+        "category": "Defensa Jurídica",
         "legal_reference": null
       },
       {
-        "description": "No quedan cubiertas las averías mecánicas.",
-        "category": "General",
+        "description": "Averías mecánicas del vehículo.",
+        "category": "Daños Propios",
         "legal_reference": null
       },
       {
-        "description": "Los cubiertos por el Consorcio de Compensación de Seguros.",
+        "description": "Daños cubiertos por el Consorcio de Compensación de Seguros.",
         "category": "General",
         "legal_reference": null
       }
     ],
     "limits_and_restrictions": [
       {
-        "coverage_name": "Responsabilidad Civil Circulación",
-        "limit_type": "recovery_rights",
-        "limit_value": "El asegurador podrá reclamar al conductor, propietario, asegurado o tercero responsable en casos de conducta dolosa, conducción bajo efectos de alcohol/drogas, o conducción sin permiso.",
-        "conditions": "Aplicable tras el pago de la indemnización por Responsabilidad Civil Obligatoria."
+        "coverage_name": "Daños Propios / Valoración del Vehículo",
+        "limit_type": "percentage_total_loss",
+        "limit_value": "80% del valor indemnizable",
+        "conditions": "Se considera pérdida total del vehículo cuando el importe presupuestado de la reparación exceda del 80% del valor indemnizable en cada caso."
       },
       {
-        "coverage_name": "Daños propios",
-        "limit_type": "total_loss_threshold",
-        "limit_value": "80% del valor indemnizable del vehículo",
-        "conditions": "Se considera pérdida total cuando el coste de reparación supere el 80% del valor indemnizable."
+        "coverage_name": "Responsabilidad Civil Obligatoria",
+        "limit_type": "right_of_recourse",
+        "limit_value": "Reclamación al responsable",
+        "conditions": "El Asegurador, una vez efectuado el pago de la indemnización por RC obligatoria, podrá reclamar la misma al conductor, propietario y asegurado si el daño fuera debido a conducta dolosa o conducción bajo influencia de alcohol/drogas, al tercero responsable, o al contratante por conducción sin permiso."
       }
     ],
     "obligations": {
       "general_obligations": [
-        "Facilitar información veraz y precisa al contratar el seguro y comunicar, a lo largo del contrato, las variaciones que ocurran sobre el riesgo, tan pronto como sea posible.",
-        "Atender el pago del recibo del seguro en el momento en que le sea presentado al cobro.",
-        "Comunicar a la aseguradora la ocurrencia del accidente en un plazo máximo de 7 días de haberlo conocido, y facilitar toda la información sobre sus circunstancias y consecuencias, así como la información adicional y/o documentación que le sea solicitada.",
-        "Emplear los medios a su alcance para aminorar, en lo posible, las consecuencias del accidente."
+        "Facilitar información veraz y precisa al contratar el seguro",
+        "Comunicar a lo largo del contrato las variaciones que ocurran sobre el riesgo, tan pronto como sea posible",
+        "Atender el pago del recibo del seguro en el momento en que le sea presentado al cobro"
       ],
       "claim_notification_deadline_days": 7,
       "claim_obligations": [
-        "Facilitar toda la información y documentación solicitada por la aseguradora tras un siniestro.",
-        "Emplear los medios a su alcance para aminorar las consecuencias del accidente."
+        "Comunicar a la aseguradora la ocurrencia del accidente en un plazo máximo de 7 días de haberlo conocido",
+        "Facilitar toda la información sobre las circunstancias y consecuencias del accidente",
+        "Proporcionar la información adicional y/o documentación que le sea solicitada",
+        "Emplear los medios a su alcance para aminorar, en lo posible, las consecuencias del accidente"
       ]
     },
     "contract_terms": {
-      "duration": "Anual con prórroga automática",
+      "duration": "Anual",
       "renewal_type": "automatic",
       "cancellation_notice_days_policyholder": 30,
       "cancellation_notice_days_insurer": null,
       "termination_causes": [
-        "Incumplimiento de obligaciones por parte del asegurado",
-        "Conducta dolosa del asegurado o conductor",
-        "Conducción bajo efectos de alcohol o drogas",
-        "Uso del vehículo sin permiso de conducción",
-        "Participación en competiciones no autorizadas",
-        "Infracción grave de las disposiciones reglamentarias en cuanto a transporte"
+        "Notificación escrita del tomador dirigida a la entidad aseguradora efectuada con al menos un mes de antelación a la conclusión del periodo del seguro en curso"
       ],
-      "payment_method": "Domiciliación bancaria, tarjeta de crédito o débito",
-      "payment_frequency": [
-        "mensual",
-        "trimestral",
-        "semestral",
-        "anual"
-      ]
+      "payment_method": "Domiciliación bancaria o tarjeta de crédito/débito",
+      "payment_frequency": null
     },
-    "pricing": {
-      "base_premium": null,
-      "copay_info": null,
-      "pricing_factors": [
-        "Valor del vehículo",
-        "Edad del conductor",
-        "Historial de siniestros",
-        "Coberturas contratadas",
-        "Uso del vehículo (particular/comercial)",
-        "Zona de residencia",
-        "Tipo de vehículo"
-      ],
-      "discounts": [
-        "Descuentos por no siniestralidad",
-        "Descuentos por pago anual",
-        "Descuentos por contratación de múltiples coberturas"
-      ]
-    },
+    "pricing": null,
     "geographic_coverage": {
-      "primary_territory": "Espacio Económico Europeo y Estados adheridos al Acuerdo entre oficinas nacionales de seguros (Andorra, Serbia, Suiza)",
+      "primary_territory": "Espacio Económico Europeo y Estados adheridos al Acuerdo entre las oficinas nacionales de seguros de los Estados miembros del EEE y otros Estados asociados (Andorra, Serbia y Suiza)",
       "worldwide_coverage": null,
-      "special_conditions_abroad": "No aplican coberturas específicas fuera del territorio principal, salvo que se indique lo contrario en cada garantía."
+      "special_conditions_abroad": "Existen garantías que tienen ámbito territorial distinto al general, y en esos casos se estará a lo que en cada una se especifique."
     },
     "source_documents": [
       {
         "filename": "dips_automoviles_esp.md",
         "document_type": "pid",
-        "extraction_confidence": 1.0
+        "extraction_confidence": 0.95
       }
     ]
   }

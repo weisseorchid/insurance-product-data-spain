@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "analyzed_at": "2026-11-30T09:29:05.197118+00:00",
+  "analyzed_at": "2026-12-02T11:50:07.984829+00:00",
   "analyzer": {
     "name": "analyze_products",
     "version": "1.0.0",
-    "model": "mistral-small-latest",
+    "model": "gemini-3.8-flash",
     "schema_version": "1.0"
   },
   "company_key": "C0611",
@@ -15,8 +15,9 @@
     "failed": 0,
     "quality_issues": 0,
     "total_markdown_files": 70,
-    "by_provider_mistral": 12,
-    "fallbacks": 0
+    "by_provider_mistral": 11,
+    "by_provider_gemini": 1,
+    "fallbacks": 11
   },
   "products": [
     {
@@ -29,7 +30,8 @@
       "markdown_files_processed": 6,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "cabk_destino_unit_linked",
@@ -41,7 +43,8 @@
       "markdown_files_processed": 5,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "valor_futuro_10_unit_linked",
@@ -53,7 +56,8 @@
       "markdown_files_processed": 7,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "valor_activo_unit_linked",
@@ -65,7 +69,8 @@
       "markdown_files_processed": 8,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "generacion_futuro_unit_linked",
@@ -77,7 +82,8 @@
       "markdown_files_processed": 7,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "renta_vitalicia_tranquilidad",
@@ -89,7 +95,8 @@
       "markdown_files_processed": 3,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "renta_vitalicia_tranquilidad_flexible",
@@ -101,7 +108,8 @@
       "markdown_files_processed": 3,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "renta_vitalicia_inversion_flexible_plus",
@@ -113,7 +121,8 @@
       "markdown_files_processed": 6,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "renta_vitalicia_capital_decreciente_reinversion",
@@ -125,7 +134,8 @@
       "markdown_files_processed": 5,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "renta_vitalicia_capital_reservado_flexible",
@@ -137,7 +147,8 @@
       "markdown_files_processed": 9,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     },
     {
       "product_name": "renta_pias_inversion_flexible_plus",
@@ -148,8 +159,8 @@
       "has_quality_issues": false,
       "markdown_files_processed": 6,
       "error": null,
-      "provider": "mistral",
-      "model": "mistral-small-latest"
+      "provider": "gemini",
+      "model": "gemini-3.8-flash"
     },
     {
       "product_name": "renta_pias_capital_decreciente",
@@ -161,7 +172,8 @@
       "markdown_files_processed": 5,
       "error": null,
       "provider": "mistral",
-      "model": "mistral-small-latest"
+      "model": "mistral-large-latest",
+      "fallback_from": "gemini"
     }
   ]
 }

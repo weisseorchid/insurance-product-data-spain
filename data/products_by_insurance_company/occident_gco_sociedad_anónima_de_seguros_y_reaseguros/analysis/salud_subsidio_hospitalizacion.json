@@ -10,7 +10,7 @@
   "analysis_path": null,
   "fetched_at": null,
   "metadata": {
-    "analyzed_at": "2026-12-01T13:27:05.283063+00:00",
+    "analyzed_at": "2026-12-02T12:15:32.262967+00:00",
     "analyzer_version": "1.0.0",
     "quality_flags": {
       "has_known_quality_issues": false,
@@ -19,214 +19,227 @@
     },
     "analysis_provenance": {
       "provider": "mistral",
-      "model": "mistral-small-latest",
+      "model": "mistral-large-latest",
       "schema_version": "1.0",
-      "input_hash": "5eaabc13d99c1117c3cc8c45b227310937d253d010f1e2f937a013cc81d2c0ab",
+      "prompt_hash": "101687f9bf23a517d087d63785a0641177d5d15e5adc5d52209cedccd8df78a5",
+      "input_hash": "cbf72b04635e0679467ff4eb27ac2410726f1df3f6e216fec52e94f27f7b2082",
       "markdown_hashes": {
         "dips_salud_subsidio_esp.md": "5eaabc13d99c1117c3cc8c45b227310937d253d010f1e2f937a013cc81d2c0ab"
       },
       "markdown_files": [
         "dips_salud_subsidio_esp.md"
-      ]
+      ],
+      "fallback_reason": "retryable: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Q"
     }
   },
   "analysis": {
     "product_summary": {
       "product_type": "Seguro de Salud - Subsidio por Hospitalización",
       "target_audience": "Particulares",
-      "description_es": "Producto de subsidio por hospitalización que garantiza al asegurado el pago de una cantidad pactada por cada noche de ingreso hospitalario (con o sin cirugía) o por intervenciones quirúrgicas ambulatorias. Incluye opciones adicionales como subsidio domiciliario, indemnización por intervención quirúrgica, cobertura odontoestomatológica, orientación médica telefónica, videoconsulta médica, segunda opinión médica para enfermedades graves, y servicios de bienestar y salud.",
-      "description_en": "Hospitalization subsidy insurance product that guarantees the insured a payment for each night of hospital stay (with or without surgery) or for outpatient surgical procedures. Includes optional coverages such as home subsidy, surgical intervention compensation, dental coverage, telephone medical guidance, medical videoconsultation, second medical opinion for serious illnesses, and wellness and health services.",
+      "description_es": "Producto de subsidio por hospitalización mediante el cual el asegurado percibe una cantidad pactada por cada noche que pase ingresado en hospital, clínica o urgencias (con o sin cirugía), o bien sea intervenido quirúrgicamente de forma ambulatoria.",
+      "description_en": "Hospitalization subsidy insurance product through which the insured receives an agreed amount for each night spent hospitalized (with or without surgery) or when undergoing outpatient surgery.",
       "key_benefits": [
-        "Subsidio diario por hospitalización (con o sin cirugía)",
-        "Indemnización por intervención quirúrgica (opcional)",
-        "Subsidio domiciliario (opcional)",
-        "Cobertura odontoestomatológica (actos gratuitos y franquiciados)",
-        "Orientación médica telefónica y videoconsulta médica",
-        "Segunda opinión médica para enfermedades graves e intervenciones quirúrgicas",
-        "Servicios de bienestar y salud"
+        "Subsidio diario por hospitalización hasta 365 días (4 días por maternidad)",
+        "Cobertura válida en todo el mundo",
+        "Opciones de contratación de subsidio domiciliario e indemnización por intervención quirúrgica",
+        "Servicios médicos incluidos: orientación telefónica, videoconsulta, segunda opinión médica y salud dental opcional"
       ],
-      "insurance_company": "OCCIDENT GCO, SOCIEDAD ANÓNIMA DE SEGUROS Y REASEGUROS",
+      "insurance_company": "Occident GCO, S.A. de Seguros y Reaseguros",
       "administrative_code": "C0468"
     },
     "coverages": [
       {
         "name": "Subsidio diario por hospitalización",
         "category": "basic",
-        "description": "Pago de una cantidad pactada por cada noche de ingreso hospitalario (con o sin cirugía) o por intervenciones quirúrgicas ambulatorias. La hospitalización se define como ingreso en hospital, clínica o servicios de urgencias con duración mínima de una noche, salvo en casos de intervención quirúrgica, urgencia vital o cirugía ambulatoria.",
+        "description": "Cantidad pactada por cada noche de ingreso hospitalario, sea o no quirúrgica, incluyendo cirugía ambulatoria, urgencias vitales y accidentes que deriven en intervención quirúrgica.",
         "covered_events": [
-          "Ingreso hospitalario con duración mínima de una noche",
-          "Intervención quirúrgica ambulatoria",
-          "Urgencia vital que requiera ingreso hospitalario"
+          "Ingreso en hospital, clínica o urgencias con duración mínima de una noche",
+          "Intervención quirúrgica por accidente o cualquier otra causa",
+          "Urgencia vital (peligro de fallecimiento sin actuación urgente)",
+          "Cirugía ambulatoria (intervención menor en quirófano con anestesia realizada por cirujanos)"
         ],
         "benefits": [
-          "Pago de subsidio diario por cada noche de hospitalización",
-          "Pago de subsidio por intervenciones quirúrgicas ambulatorias"
+          "Pago de la cantidad diaria pactada por cada noche de hospitalización"
         ],
-        "capital_or_limit": "Hasta 365 días por hospitalización general, hasta 4 días por maternidad, hasta 90 días por hospitalización domiciliaria",
+        "capital_or_limit": "Hasta 365 días por año (general), 4 días por maternidad, 90 días por hospitalización domiciliaria",
         "waiting_period_days": null,
         "conditions": [
-          "La hospitalización debe ser por causa médica o quirúrgica",
-          "No cubre hospitalizaciones previas a la inclusión del asegurado ni derivadas de enfermedades congénitas"
+          "Se requiere ingreso mínimo de una noche salvo en los casos de excepción indicados"
         ]
       },
       {
         "name": "Subsidio domiciliario",
         "category": "optional",
-        "description": "Pago de una cantidad pactada por día de hospitalización domiciliaria, con un máximo de días igual al período de hospitalización.",
+        "description": "Subsidio por hospitalización domiciliaria como alternativa o complemento al ingreso hospitalario.",
         "covered_events": [
-          "Hospitalización domiciliaria tras alta hospitalaria"
+          "Hospitalización domiciliaria"
         ],
         "benefits": [
-          "Pago de subsidio diario por hospitalización domiciliaria"
+          "Pago de cantidad diaria por hospitalización en domicilio"
         ],
-        "capital_or_limit": "Hasta 90 días",
+        "capital_or_limit": "Hasta 90 días, con un máximo de días igual al período de hospitalización",
         "waiting_period_days": null,
-        "conditions": [
-          "El subsidio domiciliario no puede superar en días al período de hospitalización principal"
-        ]
+        "conditions": null
       },
       {
         "name": "Indemnización por intervención quirúrgica",
         "category": "optional",
-        "description": "Pago de una indemnización por intervenciones quirúrgicas, con límites según el grupo de intervención (del I al VIII) indicado en las condiciones particulares.",
+        "description": "Indemnización económica por intervenciones quirúrgicas clasificadas en grupos del I al VIII según las condiciones particulares.",
         "covered_events": [
-          "Intervenciones quirúrgicas realizadas en quirófano de clínica u hospital"
+          "Intervenciones quirúrgicas ambulatorias o con ingreso"
         ],
         "benefits": [
-          "Indemnización por intervención quirúrgica según grupo de intervención"
+          "Pago de indemnización según el grupo de intervención quirúrgica (I-VIII)"
         ],
-        "capital_or_limit": "Hasta los límites indicados en las condiciones particulares (según grupo de intervención I-VIII)",
+        "capital_or_limit": "Hasta los límites indicados en las condiciones particulares según grupo de intervención (I al VIII)",
         "waiting_period_days": null,
         "conditions": [
-          "Las intervenciones quirúrgicas están limitadas por grupos de intervención (I-VIII)",
-          "No cubre intervenciones quirúrgicas previas a la inclusión del asegurado"
+          "Limitado en función del grupo de intervención (del I al VIII)"
         ]
       },
       {
-        "name": "Cobertura odontoestomatológica",
+        "name": "Salud dental",
         "category": "optional",
         "description": "Cobertura odontoestomatológica que comprende actos gratuitos y franquiciados.",
         "covered_events": [
-          "Tratamientos odontológicos y estomatológicos"
+          "Tratamientos dentales y odontoestomatológicos"
         ],
         "benefits": [
-          "Actos odontológicos gratuitos y franquiciados"
+          "Actos gratuitos y actos franquiciados según cuadro médico"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       },
       {
         "name": "Orientación médica telefónica y videoconsulta médica",
-        "category": "optional",
-        "description": "Servicio de orientación médica telefónica y videoconsulta médica para consultas médicas no urgentes.",
+        "category": "included_service",
+        "description": "Servicio de consulta médica a distancia mediante teléfono y videoconsulta.",
         "covered_events": [
-          "Consultas médicas no urgentes"
+          "Consultas médicas telefónicas",
+          "Videoconsultas médicas"
         ],
         "benefits": [
           "Asesoramiento médico telefónico",
-          "Videoconsulta médica"
+          "Consulta médica por video"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       },
       {
-        "name": "Segunda opinión médica para enfermedades graves e intervenciones quirúrgicas",
-        "category": "optional",
-        "description": "Servicio de segunda opinión médica especializada para enfermedades graves e intervenciones quirúrgicas.",
+        "name": "Segunda opinión médica",
+        "category": "included_service",
+        "description": "Servicio de segunda opinión médica para enfermedades graves e intervenciones quirúrgicas.",
         "covered_events": [
           "Enfermedades graves",
           "Intervenciones quirúrgicas"
         ],
         "benefits": [
-          "Segunda opinión médica de especialistas"
+          "Informe de segunda opinión médica especializada"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       },
       {
         "name": "Servicios de bienestar y salud",
-        "category": "optional",
-        "description": "Servicios adicionales de bienestar y salud incluidos en el seguro.",
+        "category": "included_service",
+        "description": "Servicios orientados al bienestar y la salud del asegurado.",
         "covered_events": [
-          "Servicios de bienestar y salud"
+          "Servicios de bienestar"
         ],
         "benefits": [
           "Acceso a servicios de bienestar y salud"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
-        "conditions": []
+        "conditions": null
       }
     ],
     "exclusions": [
       {
-        "description": "Hospitalizaciones como consecuencia de enfermedades o accidentes ocurridos con anterioridad a la fecha de inclusión de cada asegurado",
-        "category": "General",
+        "description": "Hospitalizaciones como consecuencia de enfermedades o accidentes ocurridos con anterioridad a la fecha de inclusión de cada asegurado en la póliza",
+        "category": "Preexistencias",
         "legal_reference": null
       },
       {
         "description": "Hospitalizaciones derivadas de enfermedades congénitas",
+        "category": "Enfermedades congénitas",
+        "legal_reference": null
+      },
+      {
+        "description": "La asistencia sanitaria por cualquier tipo de enfermedad (el producto cubre subsidio económico, no asistencia sanitaria)",
         "category": "General",
         "legal_reference": null
       },
       {
-        "description": "Asistencia sanitaria por cualquier tipo de enfermedad (no cubre hospitalizaciones por enfermedades no relacionadas con el subsidio)",
-        "category": "General",
-        "legal_reference": null
-      },
-      {
-        "description": "Hospitalizaciones durante los periodos de carencia establecidos en las condiciones generales",
-        "category": "General",
+        "description": "Hospitalizaciones durante los períodos de carencia establecidos en las condiciones generales",
+        "category": "Carencias",
         "legal_reference": null
       },
       {
         "description": "Enfermedades y accidentes derivados de la participación en carreras o competiciones realizadas a nivel profesional, de federación o que comporten la posibilidad de premios",
-        "category": "General",
+        "category": "Deportes de competición",
         "legal_reference": null
       },
       {
-        "description": "Abortos voluntarios y tratamientos de fertilidad, fecundación artificial o invitro",
-        "category": "General",
+        "description": "Abortos voluntarios",
+        "category": "Maternidad",
         "legal_reference": null
       },
       {
-        "description": "Estancias en asilos, balnearios o similares",
-        "category": "General",
+        "description": "Tratamientos de fertilidad, fecundación artificial o fecundación in vitro",
+        "category": "Fertilidad",
+        "legal_reference": null
+      },
+      {
+        "description": "Estancias en asilos, balnearios o establecimientos similares",
+        "category": "Estancias no hospitalarias",
         "legal_reference": null
       },
       {
         "description": "Hospitalización relacionada con cuestiones meramente estéticas",
-        "category": "General",
+        "category": "Cirugía estética",
         "legal_reference": null
       }
     ],
     "limits_and_restrictions": [
       {
         "coverage_name": "Subsidio diario por hospitalización",
-        "limit_type": "maximum_days",
-        "limit_value": "365 días (general), 4 días (maternidad), 90 días (hospitalización domiciliaria)",
-        "conditions": "La hospitalización debe cumplir con la definición establecida (ingreso mínimo de una noche, salvo excepciones)"
+        "limit_type": "days_per_year",
+        "limit_value": "365 días (general), 4 días (maternidad)",
+        "conditions": "Aplicable por año de seguro"
       },
       {
         "coverage_name": "Subsidio domiciliario",
-        "limit_type": "maximum_days",
-        "limit_value": "Igual al período de hospitalización principal",
-        "conditions": "No puede superar en días al período de hospitalización principal"
+        "limit_type": "days_per_year",
+        "limit_value": "90 días",
+        "conditions": "Máximo de días igual al período de hospitalización"
       },
       {
         "coverage_name": "Indemnización por intervención quirúrgica",
         "limit_type": "maximum_amount",
-        "limit_value": "Hasta los límites indicados en las condiciones particulares (según grupo de intervención I-VIII)",
-        "conditions": "Las intervenciones quirúrgicas están limitadas por grupos de intervención (I-VIII)"
+        "limit_value": "Según grupo de intervención (I al VIII)",
+        "conditions": "Límites específicos indicados en las condiciones particulares de la póliza"
+      },
+      {
+        "coverage_name": "Cobertura geográfica",
+        "limit_type": "duration_abroad",
+        "limit_value": "3 meses por año",
+        "conditions": "Aplicable para tratamientos fuera de Europa"
+      },
+      {
+        "coverage_name": "Definición de hospitalización",
+        "limit_type": "minimum_stay",
+        "limit_value": "1 noche mínima",
+        "conditions": "Excepciones: accidente con cirugía, urgencia vital, cirugía ambulatoria"
       }
     ],
     "obligations": {
       "general_obligations": [
         "Contestar verazmente al cuestionario de salud de la solicitud del seguro",
-        "Pagar los recibos estipulados en el contrato",
+        "Pagar los recibos stipulated en el contrato en los vencimientos pactados",
         "Comunicar al asegurador cualquier cambio de domicilio de los asegurados en póliza"
       ],
       "claim_notification_deadline_days": null,
@@ -237,12 +250,8 @@
       "renewal_type": "automatic",
       "cancellation_notice_days_policyholder": 30,
       "cancellation_notice_days_insurer": null,
-      "termination_causes": [
-        "Incumplimiento de obligaciones por parte del tomador",
-        "Falta de pago de primas",
-        "Solicitud de rescisión por parte del tomador con 1 mes de antelación"
-      ],
-      "payment_method": "Transferencia bancaria o domiciliación",
+      "termination_causes": [],
+      "payment_method": null,
       "payment_frequency": [
         "anual",
         "semestral",
@@ -255,18 +264,15 @@
       "base_premium": null,
       "copay_info": null,
       "pricing_factors": [
-        "Edad del asegurado",
-        "Coberturas contratadas",
-        "Frecuencia de pago (fraccionamiento con recargo)",
-        "Grupo de intervención quirúrgica (para indemnización por cirugía)"
+        "Edad alcanzada por el asegurado en cada renovación",
+        "Tarifa de prima aplicable según edad"
       ],
-      "discounts": []
+      "discounts": null
     },
     "geographic_coverage": {
-      "primary_territory": "España",
+      "primary_territory": "Mundial",
       "worldwide_coverage": [
-        "Subsidio diario por hospitalización",
-        "Indemnización por intervención quirúrgica"
+        "Todas las coberturas del producto"
       ],
       "special_conditions_abroad": "En caso de tratamiento fuera de Europa, las prestaciones del asegurador se limitarán a tres meses por año"
     },

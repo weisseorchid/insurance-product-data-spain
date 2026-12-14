@@ -10,7 +10,7 @@
   "analysis_path": null,
   "fetched_at": null,
   "metadata": {
-    "analyzed_at": "2026-11-30T09:22:37.342423+00:00",
+    "analyzed_at": "2026-12-02T11:33:57.558353+00:00",
     "analyzer_version": "1.0.0",
     "quality_flags": {
       "has_known_quality_issues": false,
@@ -19,9 +19,10 @@
     },
     "analysis_provenance": {
       "provider": "mistral",
-      "model": "mistral-small-latest",
+      "model": "mistral-large-latest",
       "schema_version": "1.0",
-      "input_hash": "e35b73077a7b17afee25064c14e246946b45d6adeefddd6c55c5b4a6b6e1666b",
+      "prompt_hash": "101687f9bf23a517d087d63785a0641177d5d15e5adc5d52209cedccd8df78a5",
+      "input_hash": "f94e54c8d7490fcc56ca39f3ea969489aae6d24389b2f7828517303ba2b61af0",
       "markdown_hashes": {
         "FICHA_TAV0000000000000000187001_ES_001_M.md": "1e9a00b47dd7a289fa4ff9de8f19ca4306a464ad02450f4628b7b000edf203e6",
         "FICHA_TAV0000000000000000187002_ES_001_M.md": "1e9a00b47dd7a289fa4ff9de8f19ca4306a464ad02450f4628b7b000edf203e6",
@@ -31,145 +32,148 @@
         "FICHA_TAV0000000000000000187001_ES_001_M.md",
         "FICHA_TAV0000000000000000187002_ES_001_M.md",
         "FICHA_TAV0000000000000000187003_ES_001_M.md"
-      ]
+      ],
+      "fallback_reason": "retryable: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
     }
   },
   "analysis": {
     "product_summary": {
-      "product_type": "Seguro de vida ahorro modalidad renta vitalicia",
-      "target_audience": "Clientes entre 60 y 89 años que desean complementar sus ingresos con una renta mensual garantizada de por vida y dejar un capital decreciente a su fallecimiento",
-      "description_es": "Seguro de vida ahorro en modalidad de renta vitalicia que garantiza el pago de una renta mensual vitalicia al titular a cambio del pago de una prima única. Incluye un capital garantizado a fallecimiento que decrece con los años hasta un importe mínimo del 16% de la prima. El producto está diseñado para ser mantenido de por vida, aunque permite rescate total o parcial con penalizaciones. No existe fecha de vencimiento y el contrato no puede ser resuelto unilateralmente por la aseguradora.",
-      "description_en": "Life savings insurance in the form of a lifetime annuity that guarantees the payment of a monthly lifetime annuity to the policyholder in exchange for a single premium payment. Includes a guaranteed death benefit that decreases over the years to a minimum amount of 16% of the premium. The product is designed to be held for life, although it allows for full or partial surrender with penalties. There is no maturity date and the contract cannot be unilaterally terminated by the insurer.",
+      "product_type": "Seguro de vida ahorro - Renta Vitalicia",
+      "target_audience": "Clientes entre 60 y 89 años que desean completar sus ingresos con una renta mensual garantizada de por vida",
+      "description_es": "Seguro de vida ahorro modalidad renta vitalicia. A cambio del pago de una prima única, VidaCaixa se compromete a pagar una renta mensual garantizada mientras viva el asegurado y un capital garantizado a su fallecimiento que decrece con los años hasta un importe mínimo del 16% de la prima. La renta y el capital se determinan en el momento de la contratación según el interés técnico garantizado. Producto de carácter vitalicio sin fecha de vencimiento prevista.",
+      "description_en": "Life savings insurance with lifetime annuity modality. In exchange for a single premium payment, VidaCaixa undertakes to pay a guaranteed monthly annuity for as long as the insured lives and a guaranteed death benefit that decreases over the years to a minimum of 16% of the premium. The annuity and capital are determined at contract inception based on the guaranteed technical interest rate. Lifetime product with no scheduled maturity date.",
       "key_benefits": [
-        "Renta mensual vitalicia garantizada",
-        "Capital garantizado a fallecimiento (mínimo 16% de la prima)",
-        "Posibilidad de rescate total o parcial",
-        "Sin fecha de vencimiento",
-        "Sin riesgo de solvencia de la aseguradora (sujeta a normativa Solvencia II)"
+        "Renta mensual vitalicia garantizada de por vida",
+        "Capital de fallecimiento garantizado decreciente con mínimo del 16% de la prima",
+        "Prima única (pago único)",
+        "Sin comisiones de entrada ni de salida",
+        "Sin comisiones de rendimiento",
+        "Indicador de riesgo 2 sobre 7 (riesgo bajo)",
+        "No puede ser resuelto unilateralmente por la aseguradora una vez contratado"
       ],
-      "insurance_company": "VIDA-CAIXA, SOCIEDAD ANÓNIMA DE SEGUROS Y REASEGUROS",
-      "administrative_code": "00"
+      "insurance_company": "VidaCaixa, S.A.U. de Seguros y Reaseguros",
+      "administrative_code": null
     },
     "coverages": [
       {
-        "name": "Renta vitalicia mensual",
+        "name": "Renta Vitalicia Mensual Garantizada",
         "category": "basic",
-        "description": "Pago de una renta mensual garantizada de por vida al titular del seguro, calculada en el momento de la contratación según el interés técnico garantizado. La renta se determina en función de la prima única pagada y de la esperanza de vida del titular.",
+        "description": "Pago de una renta mensual garantizada al asegurado mientras viva, determinada en el momento de la contratación según el interés técnico garantizado.",
         "covered_events": [
-          "Supervivencia del titular"
+          "Supervivencia del asegurado"
         ],
         "benefits": [
-          "Pago mensual vitalicio de renta"
+          "Renta mensual vitalicia garantizada durante toda la vida del asegurado"
         ],
         "capital_or_limit": null,
         "waiting_period_days": null,
         "conditions": [
-          "La renta se calcula en el momento de la contratación y se garantiza de por vida",
-          "El importe de la renta depende de la prima única pagada y de la esperanza de vida del titular"
+          "Pago de la prima única",
+          "Edad del asegurado entre 60 y 89 años en el momento de la contratación"
         ]
       },
       {
-        "name": "Capital garantizado a fallecimiento",
+        "name": "Capital de Fallecimiento Garantizado Decreciente",
         "category": "basic",
-        "description": "Capital garantizado que se paga a los beneficiarios designados en caso de fallecimiento del titular. Este capital decrece con los años hasta alcanzar un importe mínimo del 16% de la prima única pagada.",
+        "description": "Capital garantizado que se abona a los beneficiarios en caso de fallecimiento del asegurado. El importe decrece progresivamente con los años transcurridos desde la contratación hasta alcanzar un mínimo garantizado del 16% de la prima única aportada.",
         "covered_events": [
-          "Fallecimiento del titular"
+          "Fallecimiento del asegurado"
         ],
         "benefits": [
-          "Pago de un capital decreciente a los beneficiarios"
+          "Pago de capital garantizado a los beneficiarios designados"
         ],
-        "capital_or_limit": "Mínimo 16% de la prima única",
+        "capital_or_limit": "Mínimo 16% de la prima única (decreciente hasta ese límite)",
         "waiting_period_days": null,
         "conditions": [
-          "El capital decrece anualmente hasta alcanzar el mínimo garantizado",
-          "El importe se calcula en el momento de la contratación según el interés técnico garantizado"
+          "Pago de la prima única"
         ]
       }
     ],
     "exclusions": [
       {
-        "description": "No existen exclusiones específicas detalladas en los documentos proporcionados. El producto asume todos los riesgos de mercado, crédito, país y liquidez vinculados a la inversión subyacente.",
-        "category": "General",
+        "description": "No existe rendimiento mínimo garantizado en caso de rescate anticipado (salida antes del periodo de mantenimiento recomendado). El valor de rescate total puede ser inferior a la prima aportada, pudiendo perderse parte o la totalidad de la inversión.",
+        "category": "Rescate anticipado",
         "legal_reference": null
       },
       {
-        "description": "No se garantiza un rendimiento mínimo en caso de rescate anticipado. El valor de rescate puede ser inferior a la prima pagada.",
-        "category": "General",
+        "description": "En caso de insolvencia o impago de VidaCaixa, no existen programas de compensación o garantía para seguros más allá del proceso de liquidación realizado por el Consorcio de Compensación de Seguros. El asegurado podría perder parte o la totalidad de su inversión.",
+        "category": "Insolvencia del asegurador",
         "legal_reference": null
       },
       {
-        "description": "No existen programas de compensación o garantía para seguros más allá del proceso de liquidación del Consorcio de Compensación de Seguros en caso de insolvencia de la aseguradora.",
-        "category": "General",
+        "description": "Riesgos de inversión asumidos por el tomador en caso de rescate: riesgo de mercado (especialmente tipo de interés), riesgo de crédito, riesgo país, riesgo de liquidez y riesgo por inversión en instrumentos financieros derivados.",
+        "category": "Riesgos de mercado en rescate",
         "legal_reference": null
       }
     ],
     "limits_and_restrictions": [
       {
-        "coverage_name": "Capital garantizado a fallecimiento",
+        "coverage_name": "Capital de Fallecimiento Garantizado",
         "limit_type": "minimum_amount",
         "limit_value": "16% de la prima única",
-        "conditions": "El capital decrece anualmente hasta alcanzar el mínimo garantizado de 16% de la prima única"
+        "conditions": "El capital decrece con los años transcurridos desde la contratación hasta alcanzar este mínimo garantizado"
       },
       {
-        "coverage_name": "Valor de rescate total",
-        "limit_type": "penalization",
-        "limit_value": "Posiblemente inferior a la prima pagada",
-        "conditions": "El valor de rescate total se calcula como el importe menor entre el capital de fallecimiento y el valor del seguro calculado en función de la inversión vinculada. Si este valor es mayor que la provisión matemática, se considera la provisión matemática más el 75% de la diferencia entre este valor calculado y la provisión matemática."
+        "coverage_name": "Rescate Total",
+        "limit_type": "maximum_amount",
+        "limit_value": "Menor entre el capital de fallecimiento y el valor del seguro calculado según la inversión vinculada; si este valor supera la provisión matemática, se aplicará la provisión matemática más el 75% de la diferencia",
+        "conditions": "No se garantiza importe mínimo en caso de rescate total; el capital obtenido puede ser inferior a la prima pagada"
       },
       {
-        "coverage_name": "Renta vitalicia mensual",
-        "limit_type": "lifetime",
-        "limit_value": "Vitalicia",
-        "conditions": "La renta se paga de por vida al titular, sin fecha de vencimiento."
+        "coverage_name": "Contratación",
+        "limit_type": "age_range",
+        "limit_value": "60-89 años",
+        "conditions": "Edad del asegurado en el momento de la contratación del seguro"
+      },
+      {
+        "coverage_name": "Periodo de tenencia recomendado",
+        "limit_type": "recommended_holding_period",
+        "limit_value": "32 años (ejemplo para asegurado de 60 años, basado en esperanza de vida)",
+        "conditions": "Recomendación de mantener el producto de forma vitalicia; el rescate anticipado puede suponer pérdidas"
       }
     ],
     "obligations": {
       "general_obligations": [
         "Pago de la prima única en el momento de la contratación",
-        "Comprensión de los riesgos y características del producto antes de la contratación",
-        "Notificación de cualquier cambio en la situación personal que pueda afectar al contrato",
-        "Presentación de reclamaciones ante el Servicio de Atención al Cliente de CaixaBank antes de acudir al Servicio de Reclamaciones de la DGSFP"
+        "Proporcionar información veraz en los cuestionarios de idoneidad y conveniencia previos a la contratación",
+        "Conocer y comprender las características del seguro y los riesgos de la inversión vinculada"
       ],
       "claim_notification_deadline_days": null,
       "claim_obligations": [
-        "Presentar reclamaciones ante el Servicio de Atención al Cliente de CaixaBank antes de acudir al Servicio de Reclamaciones de la DGSFP",
-        "Acreditar la presentación de reclamación previa ante el Servicio de Atención al Cliente y que la misma ha sido desestimada, no admitida o que ha transcurrido el plazo de dos meses sin resolución"
+        "Presentar reclamación previa ante el Servicio de Atención al Cliente de CaixaBank (dirección postal carrer Pintor Sorolla 2-4 València, correo servicio.cliente@caixabank.com, formulario web u oficina)",
+        "Para acudir al Servicio de Reclamaciones de la Dirección General de Seguros y Fondos de Pensiones (DGSFP), acreditar que la reclamación previa ha sido desestimada, no admitida o que han transcurrido dos meses desde su presentación sin resolución"
       ]
     },
     "contract_terms": {
-      "duration": "Vitalicia (sin fecha de vencimiento)",
-      "renewal_type": "No aplicable (contrato vitalicio)",
+      "duration": "Vitalicio (sin fecha de vencimiento prevista)",
+      "renewal_type": "No aplica (contrato de prima única vitalicio, no renovable)",
       "cancellation_notice_days_policyholder": null,
       "cancellation_notice_days_insurer": null,
       "termination_causes": [
-        "Rescate total o parcial por parte del tomador",
-        "Fallecimiento del titular (pago del capital garantizado a beneficiarios)",
-        "Incumplimiento de obligaciones por parte del tomador"
+        "Fallecimiento del asegurado",
+        "Rescate total solicitado por el tomador en cualquier momento (cancelación del contrato a todos los efectos)",
+        "Resolución por el tomador dentro del plazo fijado con devolución de la prima pagada menos la parte consumida"
       ],
       "payment_method": "Prima única",
       "payment_frequency": [
-        "única"
+        "Única"
       ]
     },
     "pricing": {
       "base_premium": null,
       "copay_info": null,
       "pricing_factors": [
-        "Edad del titular (60-89 años)",
-        "Prima única pagada",
-        "Esperanza de vida del titular",
-        "Evolución del mercado financiero (para cálculo de rentabilidad)",
-        "Costes de gestión y operación del producto"
+        "Edad del asegurado (60-89 años)",
+        "Importe de la prima única aportada",
+        "Interés técnico garantizado en el momento de la contratación",
+        "Esperanza de vida del asegurado"
       ],
-      "discounts": [
-        "No se aplican comisiones de entrada ni de salida",
-        "No se aplican comisiones de rendimiento"
-      ]
+      "discounts": null
     },
     "geographic_coverage": {
       "primary_territory": "España",
       "worldwide_coverage": null,
-      "special_conditions_abroad": "No se detallan condiciones especiales para cobertura en el extranjero. El producto está diseñado para ser mantenido en España."
+      "special_conditions_abroad": null
     },
     "source_documents": [
       {

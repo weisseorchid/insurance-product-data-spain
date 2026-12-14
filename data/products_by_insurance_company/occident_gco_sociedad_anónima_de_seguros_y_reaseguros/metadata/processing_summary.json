@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "processed_at": "2026-12-01T13:21:44.124878+00:00",
+  "processed_at": "2026-12-02T11:06:25.783327+00:00",
   "processor": {
     "name": "process_pdfs",
     "version": "1.0.0",
