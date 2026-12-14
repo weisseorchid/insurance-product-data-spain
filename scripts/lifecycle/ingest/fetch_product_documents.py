@@ -21,7 +21,7 @@ recorded, and their provenance is upserted into the company's ``documents.jsonl`
 Already-cached documents are skipped unless ``--force``. Each run appends one ``data/runs.jsonl`` record (``script``, ``started_at``, counts and gap details).
 
 Run with:
-    uv run python -m scripts.fetch_product_documents --company-key C0058 [--product seguro_terceros] [--dry-run]
+    uv run python -m scripts.lifecycle.ingest.fetch_product_documents --company-key C0058 [--product seguro_terceros] [--dry-run]
 """
 
 from __future__ import annotations
@@ -646,7 +646,7 @@ def run(
             if not outcome.success or not outcome.markdown_sha256 or known_bad:
                 reason = "block_page" if is_block else "validation_failed"
                 gap(reason, outcome.error or (outcome.markdown_sha256 or ""))
-                # Only clear markdown on validation/block failures — not converter crashes
+                # Only clear markdown on validation/block failures â€” not converter crashes
                 clear_md = outcome.validation_failed or known_bad or is_block
                 if clear_md:
                     records = _clear_document_markdown(records, doc, product_ids)

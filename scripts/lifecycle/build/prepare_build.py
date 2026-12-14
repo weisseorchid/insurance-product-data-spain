@@ -1,7 +1,7 @@
 """Prepare for package build by ensuring database exists.
 
 This script checks if the database exists and has the current schema, and rebuilds it if not.
-The hatch hook in ``scripts/hatch_build.py`` now does the same during
+The hatch hook in ``scripts/lifecycle/build/hatch_build.py`` now does the same during
 ``uv build``, so this script is optional for package builds. It is still
 useful before editable installs and local tests, which do not run the hook.
 """
@@ -10,9 +10,9 @@ from __future__ import annotations
 
 import sys
 
-from scripts.build_db import build_database
 from scripts.config import PACKAGE_DATA_PATH
-from scripts.hatch_build import db_is_complete, missing_schema_columns
+from scripts.lifecycle.build.build_db import build_database
+from scripts.lifecycle.build.hatch_build import db_is_complete, missing_schema_columns
 
 
 def main() -> int:
@@ -20,7 +20,7 @@ def main() -> int:
     db_path = PACKAGE_DATA_PATH / "insurance.db"
 
     if db_is_complete(db_path):
-        print(f"✓ Database exists: {db_path}")
+        print(f"âœ“ Database exists: {db_path}")
         print(f"  Size: {db_path.stat().st_size / 1024 / 1024:.1f}MB")
     else:
         if not db_path.exists():
@@ -31,10 +31,10 @@ def main() -> int:
         print(f"Database {reason}. Building from JSONL sources...")
         try:
             built_path = build_database()
-            print(f"✓ Database built successfully: {built_path}")
+            print(f"âœ“ Database built successfully: {built_path}")
             print(f"  Size: {built_path.stat().st_size / 1024 / 1024:.1f}MB")
         except Exception as e:
-            print(f"✗ Failed to build database: {e}", file=sys.stderr)
+            print(f"âœ— Failed to build database: {e}", file=sys.stderr)
             return 1
 
     print("\nReady to build package. Run:")

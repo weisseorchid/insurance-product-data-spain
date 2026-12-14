@@ -5,7 +5,7 @@ Applies ``normalize_website`` to ``website`` and ``customer_service.web`` in
 already well-formed are written back byte-identical. Use ``--check`` in CI-like
 contexts to fail if any value would change.
 
-Run with: uv run python -m scripts.normalize_company_websites [--check]
+Run with: uv run python -m scripts.lifecycle.ingest.normalize_company_websites [--check]
 """
 
 from __future__ import annotations

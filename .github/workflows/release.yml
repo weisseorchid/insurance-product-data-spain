@@ -143,7 +143,7 @@ jobs:
           sync: "true"
 
       - name: Build database from JSONL sources
-        run: uv run python -m scripts.build_db
+        run: uv run python -m scripts.lifecycle.build.build_db
 
       - name: Run offline tests
         run: uv run pytest -m 'not live' -v
@@ -180,10 +180,10 @@ jobs:
           node-version: "22"
 
       - name: Build database
-        run: uv run python -m scripts.build_db
+        run: uv run python -m scripts.lifecycle.build.build_db
 
       - name: Generate npm package
-        run: uv run python -m scripts.build_npm
+        run: uv run python -m scripts.lifecycle.build.build_npm
 
       - name: Check npm package
         run: uv run python scripts/ci/check_npm_package.py

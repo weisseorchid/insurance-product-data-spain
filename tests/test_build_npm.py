@@ -16,8 +16,9 @@ from insurance_product_data_sp.core.engine import init_database, set_database_pa
 from insurance_product_data_sp.models import BranchTable, CompanyTable, DistributorTable, ProductTable
 from insurance_product_data_sp.models.products import ProductBranchAssociation
 from insurance_product_data_sp.schemas.insurance_product import InsuranceProduct
-from scripts.build_aggregates import AGGREGATE_SPECS, SUPPRESSION_ENV_VAR
-from scripts.build_npm import (
+from scripts.ci.check_npm_package import check_aggregates, check_forbidden_files, check_manifest
+from scripts.lifecycle.build.build_aggregates import AGGREGATE_SPECS, SUPPRESSION_ENV_VAR
+from scripts.lifecycle.build.build_npm import (
     FORBIDDEN_OUTPUT_NAMES,
     LEGAL_MEDIATOR_CLASSES,
     NATURAL_MEDIATOR_CLASSES,
@@ -30,7 +31,6 @@ from scripts.build_npm import (
     json_dumps,
     sha256_bytes,
 )
-from scripts.ci.check_npm_package import check_aggregates, check_forbidden_files, check_manifest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 NPM_PACKAGE_DIR = REPO_ROOT / "npm"

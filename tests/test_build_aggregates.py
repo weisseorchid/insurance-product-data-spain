@@ -8,7 +8,13 @@ from pathlib import Path
 import pytest
 
 from insurance_product_data_sp.schemas import InsuranceCompanyDetails, InsuranceDistributorDetails
-from scripts.build_aggregates import (
+from scripts.constants.mediators import (
+    LEGAL_MEDIATOR_CLASSES,
+    NATURAL_MEDIATOR_CLASSES,
+    person_type_for_class,
+)
+from scripts.constants.provinces import INE_PROVINCES, PROVINCE_NAME_TO_INE, province_to_ine
+from scripts.lifecycle.build.build_aggregates import (
     AGGREGATE_SPECS,
     DEFAULT_SUPPRESSION_THRESHOLD,
     FORBIDDEN_AGGREGATE_FIELDS,
@@ -22,12 +28,6 @@ from scripts.build_aggregates import (
     year_from_dmy,
     year_from_iso,
 )
-from scripts.constants.mediators import (
-    LEGAL_MEDIATOR_CLASSES,
-    NATURAL_MEDIATOR_CLASSES,
-    person_type_for_class,
-)
-from scripts.constants.provinces import INE_PROVINCES, PROVINCE_NAME_TO_INE, province_to_ine
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 

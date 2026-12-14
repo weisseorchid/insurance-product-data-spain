@@ -192,7 +192,7 @@ The validation will flag any issues when cache is available.
 ## Recommendations
 
 1. **Merge Order:** #22 first, then #21 (bottom-up into main)
-2. **After #22 Merges:** Run `uv run python -m scripts.build_db` before tests
+2. **After #22 Merges:** Run `uv run python -m scripts.lifecycle.build.build_db` before tests
 3. **Monitor:** Check GitHub Actions CI results on both PRs
 4. **Data Quality:** Populate `.cache/` and re-run checks to find bad PDFs
 5. **Future PRs:** Always create from and target `main` to avoid merge confusion

@@ -33,7 +33,7 @@ uv sync --extra dev
 The core package depends only on `pydantic` and `sqlmodel`. Pipeline tools used by `scripts/` (`markitdown`, HTTP clients, LLM SDKs, and so on) are in the `pipeline` extra, which the `dev` extra includes. After syncing, build the database before running tests:
 
 ```bash
-uv run python -m scripts.build_db
+uv run python -m scripts.lifecycle.build.build_db
 ```
 
 #### Use a specific Python version (optional)
@@ -104,12 +104,12 @@ We follow [Semantic Versioning](https://semver.org/). This is a data package,
 so the public contract includes the Python API, the Pydantic models, and the
 npm JSON files and TypeScript types.
 
-- **MAJOR** — a breaking change to that contract, for example a removed or
+- **MAJOR** â€” a breaking change to that contract, for example a removed or
   renamed field, a changed type or primary key, a removed npm export, or
   generated `.d.ts` that is not backward compatible.
-- **MINOR** — a backward-compatible addition, for example a new public API,
+- **MINOR** â€” a backward-compatible addition, for example a new public API,
   an additive model field, or a new npm dataset.
-- **PATCH** — a bug fix, or a data refresh that does not change the schema
+- **PATCH** â€” a bug fix, or a data refresh that does not change the schema
   (updated registry rows, new or corrected product analyses of the same
   shape).
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from scripts.hatch_build import (
+from scripts.lifecycle.build.hatch_build import (
     MIN_DB_BYTES,
     REQUIRED_TABLE_COLUMNS,
     db_has_required_schema,
@@ -75,7 +75,7 @@ def test_sdist_includes_product_tree_and_excludes_runs() -> None:
 
 def test_hatch_hook_is_configured() -> None:
     text = _pyproject()
-    assert 'path = "scripts/hatch_build.py"' in text
+    assert 'path = "scripts/lifecycle/build/hatch_build.py"' in text
     build_system = text[text.index("[build-system]") : text.index("[project]")]
     assert "pydantic>=2.0.0" in build_system
     assert "sqlmodel>=0.0.22" in build_system
@@ -123,7 +123,7 @@ def test_missing_schema_columns_reports_promoted_fields(tmp_path: Path) -> None:
 
 
 def test_prepare_build_rebuilds_outdated_schema(tmp_path, monkeypatch) -> None:
-    import scripts.prepare_build as prepare_build
+    import scripts.lifecycle.build.prepare_build as prepare_build
 
     _write_schema(tmp_path / "insurance.db", omit={"companies": {"status"}})
     called: list[Path] = []

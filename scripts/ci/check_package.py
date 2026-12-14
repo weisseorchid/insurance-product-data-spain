@@ -10,7 +10,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from scripts.hatch_build import missing_schema_columns
+from scripts.lifecycle.build.hatch_build import missing_schema_columns
 
 # Thresholds (not exact counts)
 MIN_COMPANIES = 1000
@@ -136,7 +136,7 @@ def check_sdist(sdist_path: Path) -> tuple[bool, str]:
         has_branches = any(n.endswith("data/insurance_branches.jsonl") for n in names)
         has_products = any("data/products_by_insurance_company/" in n and n.endswith("index.json") for n in names)
         has_notice = any(n.endswith("/NOTICE") or n.endswith("NOTICE") for n in names)
-        has_hook = any(n.endswith("scripts/hatch_build.py") for n in names)
+        has_hook = any(n.endswith("scripts/lifecycle/build/hatch_build.py") for n in names)
         has_runs = any(n.endswith("data/runs.jsonl") or n.endswith("/runs.jsonl") for n in names)
         has_db = any(n.endswith("insurance.db") for n in names)
 
@@ -148,7 +148,7 @@ def check_sdist(sdist_path: Path) -> tuple[bool, str]:
         if not has_notice:
             problems.append("missing NOTICE")
         if not has_hook:
-            problems.append("missing scripts/hatch_build.py")
+            problems.append("missing scripts/lifecycle/build/hatch_build.py")
         if has_runs:
             problems.append("contains data/runs.jsonl (should be excluded)")
         if has_db:
@@ -242,7 +242,7 @@ def test_install_and_counts(wheel_path: Path) -> tuple[bool, str, dict]:
 
 def main() -> int:
     """Run package validation."""
-    print("🔍 Checking package build...")
+    print("ðŸ” Checking package build...")
     print()
 
     repo_root = Path(__file__).parent.parent.parent
@@ -251,7 +251,7 @@ def main() -> int:
     # Find wheel file
     wheel_files = list(dist_dir.glob("*.whl"))
     if not wheel_files:
-        print("❌ No wheel file found in dist/")
+        print("âŒ No wheel file found in dist/")
         print("   Run: uv build")
         return 1
 
@@ -268,7 +268,7 @@ def main() -> int:
     for label, fn in checks:
         print(label)
         ok, message = fn(wheel_path)
-        print(f"  {'✅' if ok else '❌'} {message}")
+        print(f"  {'âœ…' if ok else 'âŒ'} {message}")
         if not ok:
             return 1
         print()
@@ -277,12 +277,12 @@ def main() -> int:
     if sdist_files:
         print("Checking sdist contents...")
         ok, message = check_sdist(sdist_files[0])
-        print(f"  {'✅' if ok else '❌'} {message}")
+        print(f"  {'âœ…' if ok else 'âŒ'} {message}")
         if not ok:
             return 1
         print()
     else:
-        print("⚠️  No sdist in dist/; skipped sdist checks (run `uv build` to produce one)")
+        print("âš ï¸  No sdist in dist/; skipped sdist checks (run `uv build` to produce one)")
         print()
 
     # Test installation and counts
@@ -290,19 +290,19 @@ def main() -> int:
     success, message, counts = test_install_and_counts(wheel_path)
 
     if success:
-        print(f"  ✅ {message}")
+        print(f"  âœ… {message}")
         print(f"     Companies: {counts['companies']}")
         print(f"     Distributors: {counts['distributors']}")
         print(f"     Branches: {counts['branches']}")
         print(f"     Products: {counts['products']}")
     else:
-        print(f"  ❌ {message}")
+        print(f"  âŒ {message}")
         if counts:
             print(f"     Got: Companies={counts.get('companies')}, Distributors={counts.get('distributors')}")
         return 1
     print()
 
-    print("✅ Package validation PASSED")
+    print("âœ… Package validation PASSED")
     return 0
 
 

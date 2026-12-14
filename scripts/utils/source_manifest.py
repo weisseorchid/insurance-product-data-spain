@@ -11,7 +11,7 @@ kinds of records (discriminated by ``record_type``):
 Products and documents are many-to-many: one ``condiciones_generales`` can serve
 several products. Records are sorted by (``record_type``, ``doc_id`` / ``product_name``).
 
-The manifest is the input to ``scripts/fetch_product_documents.py`` and is validated in
+The manifest is the input to ``scripts/lifecycle/ingest/fetch_product_documents.py`` and is validated in
 CI by ``scripts/ci/check_data_integrity.py``. See docs/SOURCE_MANIFEST.md.
 """
 

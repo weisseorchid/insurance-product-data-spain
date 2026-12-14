@@ -6,12 +6,12 @@ validated markdown. Two sources are supported:
 - cache (default when there is no sources/ folder): documents listed in the company's
   documents.jsonl whose PDF is in the document cache (.cache/insurance-docs) are
   converted; the markdown is stored in the cache and markdown_sha256 is updated in
-  documents.jsonl. This is the normal path after scripts.fetch_product_documents
+  documents.jsonl. This is the normal path after scripts.lifecycle.ingest.fetch_product_documents
   (which already converts, so this mostly re-converts with --force or fills gaps).
 - sources (legacy): PDFs in sources/{product}/ are converted and the markdown is saved
   next to them.
 
-Run with: uv run python -m scripts.process_pdfs --company-key C0737 [--source auto|cache|sources] [--force]
+Run with: uv run python -m scripts.lifecycle.extract.process_pdfs --company-key C0737 [--source auto|cache|sources] [--force]
 """
 
 import argparse

@@ -21,7 +21,7 @@ class DatabaseNotFoundError(FileNotFoundError):
             "or you are in a source checkout and the database has not been built yet.\n"
             "Try reinstalling: pip install --force-reinstall insurance-product-data-sp\n"
             "From a source checkout, build the database first: "
-            "uv run python -m scripts.build_db"
+            "uv run python -m scripts.lifecycle.build.build_db"
         )
 
 

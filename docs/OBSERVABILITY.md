@@ -1,6 +1,6 @@
 # Observability: Opik tracing for the extraction pipeline
 
-`scripts/analyze_products.py` can send one trace per analyzed product to [Opik](https://www.comet.com/docs/opik/)
+`scripts/lifecycle/extract/analyze_products.py` can send one trace per analyzed product to [Opik](https://www.comet.com/docs/opik/)
 (Comet Opik Cloud). It is **opt-in**: without the key, or without the optional package, nothing changes.
 
 ## Setup
@@ -17,7 +17,7 @@ OPIK_WORKSPACE=...            # your Comet workspace name
 OPIK_PROJECT_NAME=insurance-product-data-spain   # optional; this is the default
 ```
 
-Then run the pipeline as usual (`uv run python -m scripts.analyze_products --company-key C0737 ...`). Traces
+Then run the pipeline as usual (`uv run python -m scripts.lifecycle.extract.analyze_products --company-key C0737 ...`). Traces
 appear in the project; they are flushed when the process exits.
 
 Tracing is on only if **all** of these hold, otherwise every helper is an inert no-op:
@@ -35,12 +35,12 @@ One trace `analyze_product` per product, created in `analyze_company_products`:
 
 ```
 analyze_product                         metadata: run_id, company_key, product_id, branches, provider_mode,
-├─ route                                          provider_order, git_commit, schema_version, prompt_hash,
-│  ├─ llm_attempt   (type llm)                    input_hash, markdown_hashes, markdown_bytes, provider, model,
-│  ├─ validate                                    fallback_from, fallback_reason, skipped, has_quality_issues
-│  ├─ llm_attempt   (retry or fallback)
-│  └─ validate
-└─ save                                 (only when a new analysis was written)
+â”œâ”€ route                                          provider_order, git_commit, schema_version, prompt_hash,
+â”‚  â”œâ”€ llm_attempt   (type llm)                    input_hash, markdown_hashes, markdown_bytes, provider, model,
+â”‚  â”œâ”€ validate                                    fallback_from, fallback_reason, skipped, has_quality_issues
+â”‚  â”œâ”€ llm_attempt   (retry or fallback)
+â”‚  â””â”€ validate
+â””â”€ save                                 (only when a new analysis was written)
 ```
 
 - `route` records the provider order and which provider answered; a fallback shows both.

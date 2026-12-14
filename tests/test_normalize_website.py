@@ -4,7 +4,7 @@ from typing import Any
 
 import pytest
 
-from scripts.normalize_company_websites import normalize_company_record
+from scripts.lifecycle.ingest.normalize_company_websites import normalize_company_record
 from scripts.utils.companies import load_companies
 from scripts.utils.text_transformations import normalize_website
 

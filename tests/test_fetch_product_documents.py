@@ -1,4 +1,4 @@
-"""Offline tests for scripts/fetch_product_documents.py (all HTTP is mocked)."""
+"""Offline tests for scripts/lifecycle/ingest/fetch_product_documents.py (all HTTP is mocked)."""
 
 import base64
 import json
@@ -9,7 +9,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from scripts import fetch_product_documents as fpd
+from scripts.lifecycle.ingest import fetch_product_documents as fpd
 from scripts.utils.document_cache import DocumentCache
 from tests.test_source_manifest import MAPFRE_RECORDS, write_manifest
 
@@ -461,7 +461,10 @@ def test_cached_known_block_page_becomes_gap_and_clears_markdown(tmp_path, mock_
     (company / "documents.jsonl").write_text("".join(json.dumps(r) + "\n" for r in records), encoding="utf-8")
 
     fetcher, _, _ = make_fetcher({("GET", "https://www.mapfre.es/robots.txt"): ROBOTS_OK})
-    with patch("scripts.fetch_product_documents.load_known_block_page_hashes", return_value={block_hash}):
+    with patch(
+        "scripts.lifecycle.ingest.fetch_product_documents.load_known_block_page_hashes",
+        return_value={block_hash},
+    ):
         stats = fpd.run(
             "C0058",
             manifest_dir=manifest_dir,

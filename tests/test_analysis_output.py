@@ -5,14 +5,14 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 from insurance_product_data_sp.schemas import ProductAnalysis
-from scripts.analyze_products import (
+from scripts.lifecycle.extract.analyze_products import (
     analyze_company_products,
     analyze_single_product,
     get_product_branches,
     partition_usable_markdown,
     save_product_analysis,
 )
-from scripts.analyze_products import (
+from scripts.lifecycle.extract.analyze_products import (
     main as analyze_main,
 )
 from scripts.utils.document_store import MarkdownInput
@@ -162,10 +162,10 @@ def test_analyze_writes_gaps_report_and_exit_codes(tmp_path, monkeypatch):
         encoding="utf-8",
     )
 
-    monkeypatch.setattr("scripts.analyze_products.find_company_folder", lambda key: company)
-    monkeypatch.setattr("scripts.analyze_products.find_company", lambda key: {"denomination": "Foo"})
-    monkeypatch.setattr("scripts.analyze_products.company_display_name", lambda c: "Foo")
-    monkeypatch.setattr("scripts.analyze_products.GeminiClient", FakeClient)
+    monkeypatch.setattr("scripts.lifecycle.extract.analyze_products.find_company_folder", lambda key: company)
+    monkeypatch.setattr("scripts.lifecycle.extract.analyze_products.find_company", lambda key: {"denomination": "Foo"})
+    monkeypatch.setattr("scripts.lifecycle.extract.analyze_products.company_display_name", lambda c: "Foo")
+    monkeypatch.setattr("scripts.lifecycle.extract.analyze_products.GeminiClient", FakeClient)
 
     results = analyze_company_products("X0001", save_summary=False, force_reanalysis=True)
     by_name = {r.product_name: r for r in results}
@@ -182,17 +182,17 @@ def test_analyze_writes_gaps_report_and_exit_codes(tmp_path, monkeypatch):
     assert ("blocked", "block_page") in reasons
     assert ("mixed", "block_page") in reasons
 
-    with patch("scripts.analyze_products.argparse.ArgumentParser.parse_args") as parse:
+    with patch("scripts.lifecycle.extract.analyze_products.argparse.ArgumentParser.parse_args") as parse:
         parse.return_value = SimpleNamespace(
             company_key="X0001", product=None, no_summary=True, dry_run=False, force=True
         )
         monkeypatch.setattr(
-            "scripts.analyze_products.analyze_company_products",
+            "scripts.lifecycle.extract.analyze_products.analyze_company_products",
             lambda **kwargs: [by_name["mixed"]],
         )
         assert analyze_main() == 0
         monkeypatch.setattr(
-            "scripts.analyze_products.analyze_company_products",
+            "scripts.lifecycle.extract.analyze_products.analyze_company_products",
             lambda **kwargs: [by_name["blocked"]],
         )
         assert analyze_main() == 1

@@ -1,8 +1,8 @@
-"""Tests for scripts.sync_data output format."""
+"""Tests for scripts.lifecycle.ingest.sync_data output format."""
 
 from pathlib import Path
 
-import scripts.sync_data as sync_data
+import scripts.lifecycle.ingest.sync_data as sync_data
 from scripts.utils.jsonl import load_jsonl
 
 

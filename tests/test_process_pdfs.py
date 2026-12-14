@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
-from scripts import process_pdfs
+from scripts.lifecycle.extract import process_pdfs
 from scripts.utils.document_cache import DocumentCache
 
 PDF = b"%PDF-1.4\n" + b"x" * 200

@@ -22,8 +22,8 @@ import tempfile
 from pathlib import Path
 
 from insurance_product_data_sp import __version__
-from scripts.build_aggregates import AGGREGATE_SPECS, FORBIDDEN_AGGREGATE_FIELDS
-from scripts.build_npm import (
+from scripts.lifecycle.build.build_aggregates import AGGREGATE_SPECS, FORBIDDEN_AGGREGATE_FIELDS
+from scripts.lifecycle.build.build_npm import (
     DEFAULT_PACKAGE_DIR,
     FORBIDDEN_OUTPUT_NAMES,
     FORBIDDEN_OUTPUT_SUFFIXES,
@@ -272,7 +272,7 @@ def main(argv: list[str] | None = None) -> int:
     errors: list[str] = []
     if not dist_dir.is_dir():
         _error(
-            f"missing {dist_dir}. Generate it with: uv run python -m scripts.build_npm",
+            f"missing {dist_dir}. Generate it with: uv run python -m scripts.lifecycle.build.build_npm",
             errors,
         )
         print("npm package check FAILED")

@@ -50,12 +50,14 @@ README_SNIPPETS = _readme_python_snippets()
 
 @pytest.fixture
 def bundled_db():
-    """Point the stores at the packaged database built by scripts.build_db."""
+    """Point the stores at the packaged database built by scripts.lifecycle.build.build_db."""
     set_database_path(None)
     reload_stores()
     db_path = get_database_path()
     if not db_path.exists():
-        pytest.fail(f"Bundled database not found at {db_path}. Build it with: uv run python -m scripts.build_db")
+        pytest.fail(
+            f"Bundled database not found at {db_path}. Build it with: uv run python -m scripts.lifecycle.build.build_db"
+        )
     yield db_path
     set_database_path(None)
     reload_stores()

@@ -18,7 +18,7 @@ greater than zero and below the threshold ``k`` is kept, but its count is
 replaced with ``null`` and ``suppressed`` is ``true``. Cells are kept rather
 than dropped so a frontend can tell "fewer than k" from "none". The default
 is ``k = 5``. Set it with ``--suppression-threshold`` on
-``scripts.build_npm`` or with the ``IPDS_SUPPRESSION_THRESHOLD`` environment
+``scripts.lifecycle.build.build_npm`` or with the ``IPDS_SUPPRESSION_THRESHOLD`` environment
 variable (the flag wins). The value in use is recorded per dataset in
 ``manifest.json``.
 
@@ -254,7 +254,7 @@ def suppress(count: int, threshold: int) -> tuple[int | None, bool]:
     return count, False
 
 
-def _sort_key(values: Sequence[Any]) -> tuple[tuple[int, str], ...]:
+def _sort_key(values: tuple[Any, ...]) -> tuple[tuple[int, str], ...]:
     """Order keys with ``None`` last and mixed int/str values stable."""
     return tuple(
         (1, "") if value is None else (0, f"{value:>12}" if isinstance(value, int) else str(value)) for value in values

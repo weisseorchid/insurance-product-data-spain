@@ -64,6 +64,7 @@ eval = [
 ]
 dev = [
     "insurance-product-data-sp[pipeline]",
+    "hatchling",
     "pytest>=7.0.0",
     "pytest-cov>=4.0.0",
     "ruff>=0.1.0",
@@ -84,7 +85,7 @@ Issues = "https://github.com/weisseorchid/insurance-product-data-spain/issues"
 path = "insurance_product_data_sp/__version__.py"
 
 [tool.hatch.build.hooks.custom]
-path = "scripts/hatch_build.py"
+path = "scripts/lifecycle/build/hatch_build.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["insurance_product_data_sp"]

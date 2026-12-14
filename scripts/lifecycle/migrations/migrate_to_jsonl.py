@@ -1,6 +1,6 @@
 """One-time migration script to convert existing JSON files to JSONL format.
 
-Run with: uv run python -m scripts.migrate_to_jsonl
+Run with: uv run python -m scripts.lifecycle.migrations.migrate_to_jsonl
 """
 
 from insurance_product_data_sp.core.logging import logger
@@ -24,7 +24,7 @@ def migrate_json_to_jsonl():
         companies = load_json(companies_json)
         if isinstance(companies, list):
             save_jsonl(companies, INSURANCE_COMPANIES_JSONL, sort_key=lambda x: x.get("company_key", ""))
-            logger.info(f"✓ Saved {len(companies)} companies to {INSURANCE_COMPANIES_JSONL}")
+            logger.info(f"âœ“ Saved {len(companies)} companies to {INSURANCE_COMPANIES_JSONL}")
         else:
             logger.error("companies.json is not a list")
     else:
@@ -37,7 +37,7 @@ def migrate_json_to_jsonl():
         distributors = load_json(distributors_json)
         if isinstance(distributors, list):
             save_jsonl(distributors, INSURANCE_DISTRIBUTORS_JSONL, sort_key=lambda x: x.get("distributor_key", ""))
-            logger.info(f"✓ Saved {len(distributors)} distributors to {INSURANCE_DISTRIBUTORS_JSONL}")
+            logger.info(f"âœ“ Saved {len(distributors)} distributors to {INSURANCE_DISTRIBUTORS_JSONL}")
         else:
             logger.error("distributors.json is not a list")
     else:
@@ -50,7 +50,7 @@ def migrate_json_to_jsonl():
         branches = load_json(branches_json)
         if isinstance(branches, list):
             save_jsonl(branches, INSURANCE_BRANCHES_JSONL, sort_key=lambda x: x.get("code", ""))
-            logger.info(f"✓ Saved {len(branches)} branches to {INSURANCE_BRANCHES_JSONL}")
+            logger.info(f"âœ“ Saved {len(branches)} branches to {INSURANCE_BRANCHES_JSONL}")
         else:
             logger.error("branches.json is not a list")
     else:

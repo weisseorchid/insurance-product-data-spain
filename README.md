@@ -144,7 +144,7 @@ from insurance_product_data_sp import companies, distributors, branches, product
 pip install insurance-product-data-sp[pipeline]
 
 # Sync regulatory data and rebuild database
-uv run python -m scripts.sync_data
+uv run python -m scripts.lifecycle.ingest.sync_data
 ```
 
 Narrower extras (`[sync]`, `[ai]`) remain available if you only need part of the pipeline.
@@ -158,7 +158,7 @@ git clone https://github.com/weisseorchid/insurance-product-data-spain.git
 cd insurance-product-data-spain
 uv sync --extra dev
 
-uv run python -m scripts.build_db
+uv run python -m scripts.lifecycle.build.build_db
 uv run pytest
 uv run ruff check .
 uv run ruff format .

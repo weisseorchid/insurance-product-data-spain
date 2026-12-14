@@ -12,7 +12,7 @@ This script takes an insurance company key (e.g., C0737) and:
 6. Writes metadata/analysis_summary.json, merging into an existing summary on
    a --product (or other partial) run so earlier products are not dropped
 
-Run with: uv run python -m scripts.analyze_products --company-key C0737 [--provider auto|gemini|mistral]
+Run with: uv run python -m scripts.lifecycle.extract.analyze_products --company-key C0737 [--provider auto|gemini|mistral]
 """
 
 import argparse
@@ -230,7 +230,7 @@ def get_product_markdown_inputs(company_folder: Path, product_name: str) -> list
     if missing:
         logger.warning(
             f"{len(missing)} document(s) of {product_name} have no cached markdown "
-            f"(run scripts.fetch_product_documents or scripts.process_pdfs): "
+            f"(run scripts.lifecycle.ingest.fetch_product_documents or scripts.lifecycle.extract.process_pdfs): "
             + ", ".join(str(r.get("filename")) for r in missing)
         )
     return found

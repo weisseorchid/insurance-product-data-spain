@@ -13,8 +13,8 @@ This differs from **regulatory products** (Ramos/Modalidades) from the DGSFP API
 ## Pipeline
 
 ```
-sync_data → write data/sources/<company_key>.jsonl → fetch_product_documents (robots, rate limit, validation)
-          → [process_pdfs --source cache] → analyze_products (with validation & retry) → build_db
+sync_data â†’ write data/sources/<company_key>.jsonl â†’ fetch_product_documents (robots, rate limit, validation)
+          â†’ [process_pdfs --source cache] â†’ analyze_products (with validation & retry) â†’ build_db
 ```
 
 The source manifest and fetcher are described in [SOURCE_MANIFEST.md](SOURCE_MANIFEST.md). The legacy
@@ -67,33 +67,33 @@ To add a newly discovered block-page markdown hash, append it to `data/quality/k
 
 ```bash
 # 1. Sync regulatory data
-uv run python -m scripts.sync_data
+uv run python -m scripts.lifecycle.ingest.sync_data
 
 # 2. Create company folder (creates for all companies)
-uv run python -m scripts.sync_folders
+uv run python -m scripts.lifecycle.ingest.sync_folders
 
 # 3. Describe the products and documents in data/sources/M0083.jsonl (see SOURCE_MANIFEST.md), then fetch
-uv run python -m scripts.fetch_product_documents --company-key M0083 --dry-run
-uv run python -m scripts.fetch_product_documents --company-key M0083
+uv run python -m scripts.lifecycle.ingest.fetch_product_documents --company-key M0083 --dry-run
+uv run python -m scripts.lifecycle.ingest.fetch_product_documents --company-key M0083
 
 # 4. (Optional) re-convert cached PDFs to markdown (the fetcher already converts)
-uv run python -m scripts.process_pdfs --company-key M0083
+uv run python -m scripts.lifecycle.extract.process_pdfs --company-key M0083
 
 # 5. Run AI analysis
-uv run python -m scripts.analyze_products --company-key M0083
+uv run python -m scripts.lifecycle.extract.analyze_products --company-key M0083
 
 # 6. Rebuild database -- ensure there are no local open connections for this to work!
-uv run python -m scripts.build_db
+uv run python -m scripts.lifecycle.build.build_db
 ```
 
 ## Folder Structure
 
 ```
 data/products_by_insurance_company/{company_name}/
-├── index.json              # Product catalog
-├── analysis/               # AI analysis output (JSON per product)
-├── metadata/               # Processing summaries
-└── sources/{product_name}/ # PDFs and markdown
+â”œâ”€â”€ index.json              # Product catalog
+â”œâ”€â”€ analysis/               # AI analysis output (JSON per product)
+â”œâ”€â”€ metadata/               # Processing summaries
+â””â”€â”€ sources/{product_name}/ # PDFs and markdown
 ```
 
 ### index.json Format (Schema v1)
@@ -139,12 +139,12 @@ See [PRODUCT_SCHEMA.md](PRODUCT_SCHEMA.md) for complete schema documentation.
 
 | Script | Purpose |
 |--------|---------|
-| `scripts.sync_data` | Fetch regulatory data, rebuild database |
-| `scripts.sync_folders` | Create company folders |
-| `scripts.fetch_product_documents --company-key KEY` | Fetch documents listed in `data/sources/KEY.jsonl` (polite, validated) |
-| `scripts.process_pdfs --company-key KEY` | Convert PDFs to markdown (with validation) |
-| `scripts.analyze_products --company-key KEY` | AI analysis of products (with validation & retry) |
-| `scripts.build_db` | Build SQLite database from JSON |
+| `scripts.lifecycle.ingest.sync_data` | Fetch regulatory data, rebuild database |
+| `scripts.lifecycle.ingest.sync_folders` | Create company folders |
+| `scripts.lifecycle.ingest.fetch_product_documents --company-key KEY` | Fetch documents listed in `data/sources/KEY.jsonl` (polite, validated) |
+| `scripts.lifecycle.extract.process_pdfs --company-key KEY` | Convert PDFs to markdown (with validation) |
+| `scripts.lifecycle.extract.analyze_products --company-key KEY` | AI analysis of products (with validation & retry) |
+| `scripts.lifecycle.build.build_db` | Build SQLite database from JSON |
 | `scripts.ci.check_data_integrity` | Check committed data for quality issues |
 | `scripts.ci.check_repo_hygiene --base origin/main` | Check PR for blob size/extension violations |
 

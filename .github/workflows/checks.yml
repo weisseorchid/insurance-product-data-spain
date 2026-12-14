@@ -102,7 +102,7 @@ jobs:
           sync: "true"
 
       - name: Build database from JSONL sources
-        run: uv run python -m scripts.build_db
+        run: uv run python -m scripts.lifecycle.build.build_db
 
       - name: Run tests with coverage
         run: |

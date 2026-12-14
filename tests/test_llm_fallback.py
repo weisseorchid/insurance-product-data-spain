@@ -11,8 +11,6 @@ from google.genai import errors as genai_errors
 from pydantic import ValidationError
 
 from insurance_product_data_sp.schemas import ProductAnalysis
-from scripts.analyze_products import analyze_company_products
-from scripts.analyze_products import main as analyze_main
 from scripts.clients.gemini import GeminiClient
 from scripts.clients.llm import (
     AnalysisRouter,
@@ -22,6 +20,8 @@ from scripts.clients.llm import (
     classify_error,
 )
 from scripts.clients.mistral import DEFAULT_MISTRAL_MODEL, MistralClient
+from scripts.lifecycle.extract.analyze_products import analyze_company_products
+from scripts.lifecycle.extract.analyze_products import main as analyze_main
 
 ANALYSIS_JSON = {
     "product_summary": {"product_type": "Hogar", "description_es": "x", "insurance_company": "Foo"},
@@ -92,15 +92,15 @@ def company(tmp_path, monkeypatch):
         ),
         encoding="utf-8",
     )
-    monkeypatch.setattr("scripts.analyze_products.find_company_folder", lambda key: folder)
-    monkeypatch.setattr("scripts.analyze_products.find_company", lambda key: {"denomination": "Foo"})
-    monkeypatch.setattr("scripts.analyze_products.company_display_name", lambda c: "Foo")
+    monkeypatch.setattr("scripts.lifecycle.extract.analyze_products.find_company_folder", lambda key: folder)
+    monkeypatch.setattr("scripts.lifecycle.extract.analyze_products.find_company", lambda key: {"denomination": "Foo"})
+    monkeypatch.setattr("scripts.lifecycle.extract.analyze_products.company_display_name", lambda c: "Foo")
     return folder
 
 
 def use_router(monkeypatch, *clients: FakeProvider, mode: str = "auto") -> None:
     monkeypatch.setattr(
-        "scripts.analyze_products.build_router",
+        "scripts.lifecycle.extract.analyze_products.build_router",
         lambda provider, gemini_factory=None: AnalysisRouter(list(clients), mode=mode),
     )
 
@@ -221,7 +221,10 @@ def test_without_mistral_key_there_is_no_fallback(company, monkeypatch, tmp_path
     gemini = FakeProvider("gemini", "gemini-test", error=gemini_error(429, "RESOURCE_EXHAUSTED"))
     router = build_router("auto", gemini_factory=lambda: gemini, mistral_factory=mistral_factory)
     assert [c.provider for c in router.clients] == ["gemini"]
-    monkeypatch.setattr("scripts.analyze_products.build_router", lambda provider, gemini_factory=None: router)
+    monkeypatch.setattr(
+        "scripts.lifecycle.extract.analyze_products.build_router",
+        lambda provider, gemini_factory=None: router,
+    )
 
     results = analyze_company_products("X0001", save_summary=False, force_reanalysis=True)
 
@@ -334,7 +337,7 @@ def test_provider_mistral_forces_mistral(company, monkeypatch, tmp_path):
     monkeypatch.setenv("MISTRAL_API_KEY", "test-key-not-real")
     gemini_factory = MagicMock(side_effect=AssertionError("Gemini must not be built"))
     mistral = FakeProvider("mistral", "mistral-test")
-    monkeypatch.setattr("scripts.analyze_products.GeminiClient", gemini_factory)
+    monkeypatch.setattr("scripts.lifecycle.extract.analyze_products.GeminiClient", gemini_factory)
     monkeypatch.setattr("scripts.clients.mistral.MistralClient", lambda: mistral)
 
     with patch("sys.argv", ["analyze_products", "-k", "X0001", "--provider", "mistral", "--force", "--no-summary"]):

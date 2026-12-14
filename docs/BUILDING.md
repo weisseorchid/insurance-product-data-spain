@@ -9,7 +9,7 @@ To build the package locally:
 ```bash
 # 1. (Optional) Build the database from JSONL sources first.
 #    The hatch build hook will do this automatically if the file is missing.
-uv run python -m scripts.build_db
+uv run python -m scripts.lifecycle.build.build_db
 
 # 2. Build the sdist and wheel. Bare `uv build` is safe: the hook either
 #    includes a complete insurance.db in the wheel or fails the build.
@@ -20,7 +20,7 @@ unzip -l dist/*.whl | grep -E 'insurance.db|NOTICE'
 uv run python scripts/ci/check_package.py
 ```
 
-`uv build --wheel` after `scripts.build_db` is still valid and slightly faster, because the hook can reuse the database already on disk. Do not use a wheel produced without this hook (or without a passing `check_package.py` run): an older `uv build` path produced a 23 KB wheel with no database.
+`uv build --wheel` after `scripts.lifecycle.build.build_db` is still valid and slightly faster, because the hook can reuse the database already on disk. Do not use a wheel produced without this hook (or without a passing `check_package.py` run): an older `uv build` path produced a 23 KB wheel with no database.
 
 ## Why This Workflow?
 
@@ -52,7 +52,7 @@ Product records and analyses live under `data/products_by_insurance_company/` an
 
 `data/runs.jsonl` is a local/CI run log. It is not included in the sdist or the wheel.
 
-### 2. Database Build (`scripts/build_db.py`)
+### 2. Database Build (`scripts/lifecycle/build/build_db.py`)
 
 The build script:
 1. Reads JSONL files
@@ -83,39 +83,39 @@ The sdist includes:
 
 It does **not** include the built database. Installing from the sdist rebuilds the database via the hook.
 
-The hook lives in `scripts/hatch_build.py`. On a wheel build it:
+The hook lives in `scripts/lifecycle/build/hatch_build.py`. On a wheel build it:
 
 1. Reuses `insurance.db` if the file exists and is at least 10 MB.
-2. Otherwise runs `scripts.build_db` (this is what happens when the wheel is built from the sdist).
+2. Otherwise runs `scripts.lifecycle.build.build_db` (this is what happens when the wheel is built from the sdist).
 3. Fails the build if a complete database still cannot be produced.
 
 This is why a hook exists: a guard that only checked for a pre-built database would make bare `uv build` *always* fail, because that command builds the wheel from the sdist, which has no `.db`. Rebuilding from the sources shipped in the sdist is the simplest way to make `uv build` either produce a correct wheel or fail loudly.
 
-`[build-system] requires` lists `pydantic` and `sqlmodel` so the isolated build environment can run `scripts.build_db`. `loguru` is not required for the hook; `insurance_product_data_sp.core.logging` falls back to the standard library if it is missing.
+`[build-system] requires` lists `pydantic` and `sqlmodel` so the isolated build environment can run `scripts.lifecycle.build.build_db`. `loguru` is not required for the hook; `insurance_product_data_sp.core.logging` falls back to the standard library if it is missing.
 
-Editable installs do not run the hook. From a checkout, run `uv run python -m scripts.build_db` before importing the stores or running tests.
+Editable installs do not run the hook. From a checkout, run `uv run python -m scripts.lifecycle.build.build_db` before importing the stores or running tests.
 
 ### 4. CI Workflow
 
 CI is split across two workflows, both of which run on every pull request and every push to `main`:
 
-- `.github/workflows/checks.yml` — code validation: hygiene, secrets, lockfile, lint (3.12), and tests (3.10, 3.11, 3.12).
-- `.github/workflows/package.yml` — packaging: `data-integrity`, `build-and-test-package`, `test-package-install`, and `npm-package`.
+- `.github/workflows/checks.yml` â€” code validation: hygiene, secrets, lockfile, lint (3.12), and tests (3.10, 3.11, 3.12).
+- `.github/workflows/package.yml` â€” packaging: `data-integrity`, `build-and-test-package`, `test-package-install`, and `npm-package`.
 
 A third workflow, `.github/workflows/release.yml`, runs on a `v*` tag (and as a dry run via `workflow_dispatch`). It does not run on pull requests. See [Release Process](#release-process).
 
 GitHub Actions automatically:
 1. Checks out code (includes JSONL files and the product tree)
 2. Installs dependencies (`uv sync --frozen --all-extras`, which includes the `pipeline` extra)
-3. Builds the database for the test jobs: `uv run python -m scripts.build_db`
+3. Builds the database for the test jobs: `uv run python -m scripts.lifecycle.build.build_db`
 4. Runs tests (against the built database)
 5. Builds the sdist and wheel with `uv build` (the hook rebuilds the database inside the isolated build)
 6. Verifies the wheel contains the database (`scripts/ci/check_package.py`)
-7. Generates the npm data package (`uv run python -m scripts.build_npm`), checks the manifest and gzip size budget, typechecks a small TypeScript consumer, and runs `npm pack --dry-run`
+7. Generates the npm data package (`uv run python -m scripts.lifecycle.build.build_npm`), checks the manifest and gzip size budget, typechecks a small TypeScript consumer, and runs `npm pack --dry-run`
 
 ## Dependencies
 
-The core install (`pip install insurance-product-data-sp`) is `pydantic` and `sqlmodel` plus the bundled database. Pipeline tools used only by `scripts/` — `markitdown[pdf]`, `requests`, `beautifulsoup4`, `loguru`, `google-genai`, `mistralai`, and `python-dotenv` — are in the optional `pipeline` extra.
+The core install (`pip install insurance-product-data-sp`) is `pydantic` and `sqlmodel` plus the bundled database. Pipeline tools used only by `scripts/` â€” `markitdown[pdf]`, `requests`, `beautifulsoup4`, `loguru`, `google-genai`, `mistralai`, and `python-dotenv` â€” are in the optional `pipeline` extra.
 
 ```bash
 # Library users
@@ -152,10 +152,10 @@ uv run pre-commit run --all-files
 uv run python scripts/ci/check_repo_hygiene.py
 uv run python scripts/ci/check_data_integrity.py
 uv lock --check
-uv run python -m scripts.build_db
+uv run python -m scripts.lifecycle.build.build_db
 uv build
 uv run python scripts/ci/check_package.py
-uv run python -m scripts.build_npm
+uv run python -m scripts.lifecycle.build.build_npm
 uv run python scripts/ci/check_npm_package.py
 npx --yes -p typescript@5.7.3 tsc --noEmit -p tests/npm_consumer/tsconfig.json
 uv run pytest -m 'not live' -v
@@ -197,7 +197,7 @@ uv run pytest -m 'not live' -v
    - Database built fresh from JSONL
    - Multi-version Python matrix (3.10, 3.11, 3.12)
 
-8. **npm package** (`scripts.build_npm` and `scripts/ci/check_npm_package.py`)
+8. **npm package** (`scripts.lifecycle.build.build_npm` and `scripts/ci/check_npm_package.py`)
    - Builds `npm/dist/` from the SQLite database (JSON payloads, manifest, types, helper)
    - Manifest hashes and sizes must match the files on disk
    - Distributors are omitted unless the package was built with `--include-distributors`
@@ -214,11 +214,11 @@ uv run pytest -m 'not live' -v
 git clone https://github.com/weisseorchid/insurance-product-data-spain
 cd insurance-product-data-spain
 uv sync --extra dev
-uv run python -m scripts.build_db  # Build database first (editable installs skip the hook)
+uv run python -m scripts.lifecycle.build.build_db  # Build database first (editable installs skip the hook)
 pip install -e .
 ```
 
-**If you install from sdist**: The sdist includes JSONL sources and the product tree, not the built database. `pip install dist/*.tar.gz` runs the hatch hook, which rebuilds the database during the wheel build. You do not need to run `scripts.build_db` by hand for that path.
+**If you install from sdist**: The sdist includes JSONL sources and the product tree, not the built database. `pip install dist/*.tar.gz` runs the hatch hook, which rebuilds the database during the wheel build. You do not need to run `scripts.lifecycle.build.build_db` by hand for that path.
 
 ## Development Workflow
 
@@ -231,7 +231,7 @@ cd insurance-product-data-spain
 uv sync --extra dev
 
 # Build database (required for running code/tests against a checkout)
-uv run python -m scripts.build_db
+uv run python -m scripts.lifecycle.build.build_db
 ```
 
 ### Making Changes
@@ -239,7 +239,7 @@ uv run python -m scripts.build_db
 **If you modify JSONL data or product analyses**:
 ```bash
 # Rebuild database
-uv run python -m scripts.build_db
+uv run python -m scripts.lifecycle.build.build_db
 
 # Run tests to verify
 uv run pytest -m 'not live' -v
@@ -269,8 +269,8 @@ are committed. `package.json` limits `"files"` to `dist`.
 The payload is built from the same SQLite database as the Python wheel:
 
 ```bash
-uv run python -m scripts.build_db
-uv run python -m scripts.build_npm
+uv run python -m scripts.lifecycle.build.build_db
+uv run python -m scripts.lifecycle.build.build_npm
 uv run python scripts/ci/check_npm_package.py
 # Optional: typecheck the committed consumer fixture (needs Node)
 npx --yes -p typescript@5.7.3 tsc --noEmit -p tests/npm_consumer/tsconfig.json
@@ -278,7 +278,7 @@ npx --yes -p typescript@5.7.3 tsc --noEmit -p tests/npm_consumer/tsconfig.json
 cd npm && npm pack --dry-run
 ```
 
-`scripts.build_npm` reads Pydantic models through the library stores and writes
+`scripts.lifecycle.build.build_npm` reads Pydantic models through the library stores and writes
 compact, key-sorted JSON, a `manifest.json` (version, `generated_at`, counts,
 SHA-256 and byte size of every file), TypeScript types, and a tiny ESM helper.
 Types are generated by a small Python emitter from `model_json_schema()` so the
@@ -289,8 +289,8 @@ Distributors are omitted by default. To include them locally (not the CI
 default):
 
 ```bash
-uv run python -m scripts.build_npm --include-distributors=legal-only
-uv run python -m scripts.build_npm --include-distributors=all
+uv run python -m scripts.lifecycle.build.build_npm --include-distributors=legal-only
+uv run python -m scripts.lifecycle.build.build_npm --include-distributors=all
 ```
 
 `legal-only` keeps known legal-person mediator classes and drops natural
@@ -300,7 +300,7 @@ persons and unclassified rows. Source markdown, PDFs, `runs.jsonl`,
 ### Anonymous aggregates
 
 Every build also writes ten small flat datasets to `npm/dist/aggregates/<name>.json`
-(see `scripts/build_aggregates.py` and the table in [npm/README.md](../npm/README.md#aggregates)).
+(see `scripts/lifecycle/build/build_aggregates.py` and the table in [npm/README.md](../npm/README.md#aggregates)).
 They count distributors and insurers by province, year, class, insurer and branch,
 so a frontend can chart the market without the raw distributor rows. The raw rows
 stay out of the package: distributors are still `counts.distributors: 0`.
@@ -311,8 +311,8 @@ with a flag or an environment variable (the flag wins); the value used is writte
 `manifest.json` for each dataset:
 
 ```bash
-uv run python -m scripts.build_npm --suppression-threshold=10
-IPDS_SUPPRESSION_THRESHOLD=10 uv run python -m scripts.build_npm
+uv run python -m scripts.lifecycle.build.build_npm --suppression-threshold=10
+IPDS_SUPPRESSION_THRESHOLD=10 uv run python -m scripts.lifecycle.build.build_npm
 ```
 
 Province names are mapped to two-digit INE codes by `scripts/constants/provinces.py`.
@@ -349,11 +349,11 @@ publishes). Its jobs:
 3. `verify-version` checks that the tag is `v` plus the version in
    `__version__.py`, and that `npm/package.json` has the same version
    (`scripts/ci/check_release_version.py`).
-4. `build-python` builds the database (`scripts.build_db`), runs
+4. `build-python` builds the database (`scripts.lifecycle.build.build_db`), runs
    `pytest -m 'not live'`, builds the sdist and wheel, and runs
    `scripts/ci/check_package.py`.
-5. `build-npm` builds the npm package (`scripts.build_db` then
-   `scripts.build_npm`), runs `scripts/ci/check_npm_package.py`, typechecks the
+5. `build-npm` builds the npm package (`scripts.lifecycle.build.build_db` then
+   `scripts.lifecycle.build.build_npm`), runs `scripts/ci/check_npm_package.py`, typechecks the
    TypeScript consumer, and runs `npm pack --dry-run`.
 6. `publish-pypi` publishes the wheel and sdist to PyPI from the `pypi`
    environment, using OIDC (`pypa/gh-action-pypi-publish`, no stored token). A
@@ -382,7 +382,7 @@ commit registry secrets.
 These steps are manual and only need doing once, before the first workflow
 publish to each registry.
 
-**Repository settings.** In *Settings* → *Actions* → *General* → *Workflow
+**Repository settings.** In *Settings* â†’ *Actions* â†’ *General* â†’ *Workflow
 permissions*, tick *Allow GitHub Actions to create and approve pull requests*.
 Without it the `release-please` job fails when it tries to open the release PR.
 If the `pypi` or `npm` environment limits deployment branches or tags, allow
@@ -399,7 +399,7 @@ environment URLs:
 **npm trusted publisher.** `@winzu/insurance-product-data-spain@0.1.0` is
 already on the registry, so a trusted publisher can be configured now. Open
 [the package page](https://www.npmjs.com/package/@winzu/insurance-product-data-spain),
-go to *Package settings* → *Trusted Publisher*, choose GitHub Actions, and
+go to *Package settings* â†’ *Trusted Publisher*, choose GitHub Actions, and
 enter:
 
 - Organization or user: `weisseorchid`
@@ -450,8 +450,8 @@ anyway, from the repository root, with `main` checked out and clean:
 ```bash
 git pull
 uv sync
-uv run python -m scripts.build_db
-uv run python -m scripts.build_npm
+uv run python -m scripts.lifecycle.build.build_db
+uv run python -m scripts.lifecycle.build.build_npm
 uv run python scripts/ci/check_npm_package.py
 cd npm
 npm pack --dry-run
@@ -459,7 +459,7 @@ npm login
 npm publish --access public
 ```
 
-`scripts.build_db` is required: the npm generator reads `insurance.db`, which
+`scripts.lifecycle.build.build_db` is required: the npm generator reads `insurance.db`, which
 is not in git. On WSL, `npm login` may fail to open a browser (`Set the
 BROWSER environment variable to your desired browser`). Do not press Enter
 on the prompt; copy the printed `https://www.npmjs.com/login?next=/login/cli/...`
@@ -487,7 +487,7 @@ If you see "Cannot delete database file - file is locked":
 The hatch hook should have failed the build rather than emit an empty wheel. If you still have a small wheel:
 
 ```bash
-# Confirm the build used the hook (scripts/hatch_build.py) and failed or passed cleanly
+# Confirm the build used the hook (scripts/lifecycle/build/hatch_build.py) and failed or passed cleanly
 ls -lh insurance_product_data_sp/data/insurance.db
 rm -rf dist
 uv build
@@ -503,7 +503,7 @@ The built database might be corrupt or incomplete. Try:
 ```bash
 # Remove database and rebuild
 rm insurance_product_data_sp/data/insurance.db
-uv run python -m scripts.build_db
+uv run python -m scripts.lifecycle.build.build_db
 
 # Check database was created
 ls -lh insurance_product_data_sp/data/insurance.db

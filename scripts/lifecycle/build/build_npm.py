@@ -10,15 +10,15 @@ to include them. Legal-only keeps known legal-person mediator classes and
 drops natural persons and unclassified rows.
 
 Anonymous aggregates of distributors and companies are always written under
-``aggregates/`` (see ``scripts/build_aggregates.py``). Distributor cells with
+``aggregates/`` (see ``scripts/lifecycle/build/build_aggregates.py``). Distributor cells with
 fewer than ``--suppression-threshold`` (default 5) entries are suppressed.
 
 Usage::
 
-    uv run python -m scripts.build_db
-    uv run python -m scripts.build_npm
-    uv run python -m scripts.build_npm --include-distributors=legal-only
-    uv run python -m scripts.build_npm --suppression-threshold=10
+    uv run python -m scripts.lifecycle.build.build_db
+    uv run python -m scripts.lifecycle.build.build_npm
+    uv run python -m scripts.lifecycle.build.build_npm --include-distributors=legal-only
+    uv run python -m scripts.lifecycle.build.build_npm --suppression-threshold=10
 """
 
 from __future__ import annotations
@@ -66,14 +66,14 @@ from insurance_product_data_sp.schemas.insurance_product import (
     ProductSummary,
     SourceDocument,
 )
-from scripts.build_aggregates import (
+from scripts.config import PROJECT_ROOT
+from scripts.constants.mediators import LEGAL_MEDIATOR_CLASSES, NATURAL_MEDIATOR_CLASSES
+from scripts.lifecycle.build.build_aggregates import (
     AGGREGATE_SPECS,
     AggregateResult,
     compute_aggregates,
     resolve_suppression_threshold,
 )
-from scripts.config import PROJECT_ROOT
-from scripts.constants.mediators import LEGAL_MEDIATOR_CLASSES, NATURAL_MEDIATOR_CLASSES
 
 PACKAGE_NAME = "@winzu/insurance-product-data-spain"
 DEFAULT_PACKAGE_DIR = PROJECT_ROOT / "npm"
@@ -339,7 +339,7 @@ def _jsdoc(text: str, indent: str = "") -> str:
     return f"{indent}/**\n{body}\n{indent} */"
 
 
-def _unique_union(parts: Sequence[str]) -> str:
+def _unique_union(parts: Iterable[str]) -> str:
     """Join unique TypeScript union members, preserving order."""
     seen: set[str] = set()
     unique: list[str] = []

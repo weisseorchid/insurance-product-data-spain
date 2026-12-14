@@ -11,7 +11,7 @@ from sqlmodel import Session, create_engine, select
 from insurance_product_data_sp.core.db import reload_stores
 from insurance_product_data_sp.core.engine import set_database_path
 from insurance_product_data_sp.models import BranchTable, CompanyTable, DistributorTable
-from scripts.build_db import build_database
+from scripts.lifecycle.build.build_db import build_database
 
 
 def _write_jsonl(path: Path, rows: list[dict]) -> None:
@@ -63,7 +63,7 @@ def built_fixture_db(tmp_path, monkeypatch):
         ],
     )
 
-    import scripts.build_db as build_mod
+    import scripts.lifecycle.build.build_db as build_mod
     import scripts.utils.companies as companies_mod
 
     monkeypatch.setattr(build_mod, "BASE_STORAGE_PATH", data_dir)

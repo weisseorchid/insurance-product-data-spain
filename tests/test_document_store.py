@@ -6,7 +6,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from scripts import analyze_products, process_pdfs
+from scripts.lifecycle.extract import analyze_products, process_pdfs
 from scripts.utils.document_cache import DocumentCache
 from scripts.utils.document_store import load_documents, markdown_inputs_from_documents, upsert_document
 

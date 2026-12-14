@@ -19,7 +19,7 @@ INSURANCE_COMPANIES_JSONL: Path = BASE_STORAGE_PATH / "insurance_companies.jsonl
 INSURANCE_DISTRIBUTORS_JSONL: Path = BASE_STORAGE_PATH / "insurance_distributors.jsonl"
 INSURANCE_BRANCHES_JSONL: Path = BASE_STORAGE_PATH / "insurance_branches.jsonl"
 
-# Package data path (SQLite database built by scripts.build_db)
+# Package data path (SQLite database built by scripts.lifecycle.build.build_db)
 PACKAGE_DATA_PATH: Path = PROJECT_ROOT / "insurance_product_data_sp" / "data"
 
 # API settings

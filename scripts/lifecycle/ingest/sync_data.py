@@ -4,7 +4,7 @@ Main script to sync insurance data from the Spanish regulator website.
 This script fetches insurance companies and distributors from the Spanish regulator website
 and saves the data as JSONL in data/. It then rebuilds the package SQLite database.
 
-Run with: uv run python -m scripts.sync_data
+Run with: uv run python -m scripts.lifecycle.ingest.sync_data
 """
 
 from typing import Any
@@ -20,7 +20,6 @@ from insurance_product_data_sp.schemas.insurance_distributors import (
     InsuranceDistributorBase,
     InsuranceDistributorDetails,
 )
-from scripts.build_db import build_database
 from scripts.config import (
     INSURANCE_COMPANIES_JSONL,
     INSURANCE_DISTRIBUTORS_JSONL,
@@ -31,6 +30,7 @@ from scripts.fetchers import (
     get_insurance_companies,
     get_insurance_distributors,
 )
+from scripts.lifecycle.build.build_db import build_database
 from scripts.utils.jsonl import save_jsonl
 
 

@@ -70,6 +70,7 @@ def test_no_script_reads_legacy_companies_json_directly():
     for path in (REPO_ROOT / "scripts").rglob("*.py"):
         if path.name in {"config.py", "companies.py", "migrate_to_jsonl.py"}:
             continue
-        if "INSURANCE_COMPANIES_JSON\n" in path.read_text() or 'insurance_companies.json"' in path.read_text():
+        source = path.read_text(encoding="utf-8")
+        if "INSURANCE_COMPANIES_JSON\n" in source or 'insurance_companies.json"' in source:
             offenders.append(str(path))
     assert offenders == []

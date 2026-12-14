@@ -88,7 +88,7 @@ jobs:
       - name: Install and verify package
         run: |
           uv pip install dist/*.whl
-          python -c "from insurance_product_data_sp import companies, distributors, branches, products; assert len(companies) > 1000; assert len(distributors) > 50000; assert len(branches) > 0; print(f'✓ Package smoke test passed: {len(companies)} companies, {len(distributors)} distributors, {len(branches)} branches, {len(products)} products')"
+          python -c "from insurance_product_data_sp import companies, distributors, branches, products; assert len(companies) > 1000; assert len(distributors) > 50000; assert len(branches) > 0; print(f'âœ“ Package smoke test passed: {len(companies)} companies, {len(distributors)} distributors, {len(branches)} branches, {len(products)} products')"
 
   npm-package:
     runs-on: ubuntu-latest
@@ -110,10 +110,10 @@ jobs:
         run: uv sync --frozen --all-extras
 
       - name: Build database
-        run: uv run python -m scripts.build_db
+        run: uv run python -m scripts.lifecycle.build.build_db
 
       - name: Generate npm package
-        run: uv run python -m scripts.build_npm
+        run: uv run python -m scripts.lifecycle.build.build_npm
 
       - name: Check npm package
         run: uv run python scripts/ci/check_npm_package.py

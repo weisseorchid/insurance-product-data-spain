@@ -3,7 +3,7 @@
 This creates folders for each insurance company based on data/insurance_companies.jsonl.
 This is a legacy script that may be useful for organizing raw data.
 
-Run with: uv run python -m scripts.sync_folders
+Run with: uv run python -m scripts.lifecycle.ingest.sync_folders
 """
 
 from pathlib import Path

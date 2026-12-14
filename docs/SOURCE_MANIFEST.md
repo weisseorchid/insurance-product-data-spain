@@ -1,7 +1,7 @@
 # Source Manifest (per insurer)
 
 The source manifest records, in git, **where each product's public documents come from**, so that
-documents can be (re-)fetched reproducibly by `scripts/fetch_product_documents.py`. The PDFs and
+documents can be (re-)fetched reproducibly by `scripts/lifecycle/ingest/fetch_product_documents.py`. The PDFs and
 markdown themselves never go into git: they live in the gitignored cache (`.cache/insurance-docs`),
 and their provenance goes into the company's `documents.jsonl`.
 
@@ -86,9 +86,9 @@ A plain-URL document looks like:
 
 ```bash
 # List what would be fetched (no network)
-uv run python -m scripts.fetch_product_documents --company-key C0058 --dry-run
+uv run python -m scripts.lifecycle.ingest.fetch_product_documents --company-key C0058 --dry-run
 # Fetch (one product, default 3 s between requests per host)
-uv run python -m scripts.fetch_product_documents --company-key C0058 --product seguro_terceros
+uv run python -m scripts.lifecycle.ingest.fetch_product_documents --company-key C0058 --product seguro_terceros
 ```
 
 The fetcher:
@@ -130,7 +130,7 @@ environment (`.env` is gitignored). Without it every Mapfre document is recorded
 
 ## Downstream
 
-- `scripts/process_pdfs.py --source cache` (default when there is no legacy `sources/` folder)
+- `scripts/lifecycle/extract/process_pdfs.py --source cache` (default when there is no legacy `sources/` folder)
   converts cached PDFs listed in `documents.jsonl` and updates `markdown_sha256`.
-- `scripts/analyze_products.py` reads each product's markdown from `documents.jsonl` + the cache
+- `scripts/lifecycle/extract/analyze_products.py` reads each product's markdown from `documents.jsonl` + the cache
   (legacy `sources/{product}/*.md` is still used if present).

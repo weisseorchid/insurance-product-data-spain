@@ -10,7 +10,7 @@ This document describes how the project fetches regulatory data from the Spanish
 | Company details | `GetAseguradora` | Company `insurance_branches` |
 | Distributors | `GetMediadoresBusqueda` | `data/insurance_distributors.jsonl` |
 
-`scripts.sync_data` writes only these JSONL files (plus a rebuilt SQLite database). It does not write the legacy `insurance_companies.json` / `insurance_distributors.json` arrays. `scripts.build_db` and the package consume JSONL and the database; a leftover local `.json` file is read only as a fallback if the JSONL is missing.
+`scripts.lifecycle.ingest.sync_data` writes only these JSONL files (plus a rebuilt SQLite database). It does not write the legacy `insurance_companies.json` / `insurance_distributors.json` arrays. `scripts.lifecycle.build.build_db` and the package consume JSONL and the database; a leftover local `.json` file is read only as a fallback if the JSONL is missing.
 
 **Note**: DGSFP provides **regulatory authorization data** (which lines of business a company can sell), not commercial product catalogs.
 

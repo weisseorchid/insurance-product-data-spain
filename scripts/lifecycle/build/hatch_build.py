@@ -14,7 +14,7 @@ the sdist. If a complete database still cannot be produced, the build fails.
 wheel or fail loudly.
 
 Editable installs do not run this hook; from a checkout run
-``python -m scripts.build_db`` before importing the stores.
+``python -m scripts.lifecycle.build.build_db`` before importing the stores.
 """
 
 from __future__ import annotations
@@ -23,10 +23,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-try:
-    from hatchling.builders.hooks.plugin.interface import BuildHookInterface
-except ImportError:  # pragma: no cover - hatchling is present in the build env
-    BuildHookInterface = object  # type: ignore[assignment,misc]
+from hatchling.builders.hooks.plugin.interface import BuildHookInterface
 
 MIN_DB_BYTES = 10 * 1024 * 1024
 DB_RELATIVE = Path("insurance_product_data_sp") / "data" / "insurance.db"
@@ -59,7 +56,7 @@ class CustomBuildHook(BuildHookInterface):
             raise RuntimeError(
                 f"Refusing to build a wheel without a complete database: {db_path} "
                 f"is {size} bytes (minimum {MIN_DB_BYTES}). From a git checkout, "
-                "run `uv run python -m scripts.build_db` and confirm that "
+                "run `uv run python -m scripts.lifecycle.build.build_db` and confirm that "
                 "data/insurance_companies.jsonl, data/insurance_distributors.jsonl, "
                 "data/insurance_branches.jsonl, and data/products_by_insurance_company/ "
                 "are present."
@@ -97,10 +94,10 @@ def db_is_complete(db_path: Path) -> bool:
 
 
 def build_database_from_sources(root: Path) -> None:
-    """Run ``scripts.build_db`` with the project root on ``sys.path``."""
+    """Run ``scripts.lifecycle.build.build_db`` with the project root on ``sys.path``."""
     root_str = str(root)
     if root_str not in sys.path:
         sys.path.insert(0, root_str)
-    from scripts.build_db import build_database
+    from scripts.lifecycle.build.build_db import build_database
 
     build_database()

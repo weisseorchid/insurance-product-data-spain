@@ -166,11 +166,11 @@ HAVING COUNT(pba.branch_code) > 1;
 Products in the old format (with `product_branch` string field and `prduct_id` typo) can be migrated using:
 
 ```bash
-python scripts/migrate_product_schema_v1.py
+python scripts/lifecycle/migrations/migrate_product_schema_v1.py
 ```
 
 This script:
-1. Fixes the `prduct_id` → `product_id` typo
+1. Fixes the `prduct_id` â†’ `product_id` typo
 2. Converts `product_branch` to `branches` list
 3. Adds `company_key`, `fetched_at`, and other schema v1 fields
 4. Links documents from `documents.jsonl`
